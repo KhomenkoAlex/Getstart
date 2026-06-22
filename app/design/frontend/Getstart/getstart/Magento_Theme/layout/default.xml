@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<page layout="3columns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="columns.top.wrapper" remove="true"/>
+        <!-- Header -->
+        <referenceContainer name="page.wrapper">
+            <block name="subheader" template="Magento_Theme::html/header/subheader.phtml" before="-"></block>
+        </referenceContainer>
+        <move element="topmenu_generic" destination="page.wrapper" after="header.container"/>
+        <referenceBlock name="logo">
+            <arguments>
+                <argument name="logo_width" xsi:type="number">180</argument>
+                <argument name="logo_height" xsi:type="number">48</argument>
+            </arguments>
+        </referenceBlock>
+
+        <referenceBlock name="topmenu_desktop">
+            <arguments>
+                <argument name="menu_links_view_model" xsi:type="object">Fluid\MenuLink\ViewModel\MenuLinks</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="topmenu_mobile">
+            <arguments>
+                <argument name="menu_links_view_model" xsi:type="object">Fluid\MenuLink\ViewModel\MenuLinks</argument>
+            </arguments>
+        </referenceBlock>
+        <move element="cart-drawer" destination="page.wrapper"/>
+        <move element="topmenu_mobile" destination="page.wrapper"/>
+
+        <!-- Footer -->
+        <referenceBlock name="footer-content">
+            <block class="Magento\Cms\Block\Block" name="footer_cards">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer-cards</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <referenceBlock name="footer-static-links">
+            <block class="Magento\Cms\Block\Block" name="footer_info">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer-info</argument>
+                </arguments>
+            </block>
+
+            <block class="Magento\Cms\Block\Block" name="footer_contact">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer-contact</argument>
+                </arguments>
+            </block>
+
+            <block class="Magento\Cms\Block\Block" name="footer_work">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer-work</argument>
+                </arguments>
+            </block>
+
+            <block class="Magento\Cms\Block\Block" name="footer_social">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">footer-social</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <!-- Remove reviews -->
+        <referenceBlock name="reviews.tab" remove="true" />
+        <referenceBlock name="product.review.form" remove="true" />
+        <referenceBlock name="customer-account-navigation-product-reviews-link" remove="true" />
+        <referenceBlock name="review_view" remove="true" />
+    </body>
+</page>

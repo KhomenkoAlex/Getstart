@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+>
+    <body>
+        <referenceContainer name="page.wrapper">
+            <container name="checkout-footer-container" before="before.body.end" label="Page Footer Container" htmlTag="footer" htmlClass="page-footer">
+                <container name="checkout-footer" htmlTag="div" htmlClass="footer content">
+                    <block class="Magento\Cms\Block\Block" name="footer_cards">
+                        <arguments>
+                            <argument name="block_id" xsi:type="string">footer-cards</argument>
+                        </arguments>
+                    </block>
+                </container>
+            </container>
+        </referenceContainer>
+
+        <move element="footer-copyright" destination="checkout-footer" before="-" />
+
+        <referenceBlock name="topmenu_generic" remove="true"/>
+    </body>
+</page>

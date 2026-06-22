@@ -1,0 +1,56 @@
+<?php
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Checkout\ViewModel\Checkout\ShippingSummary;
+use Hyva\Checkout\ViewModel\Checkout\AddressRenderer;
+
+$viewModel = $viewModels->require(ShippingSummary::class);
+$addressRenderer = $viewModels->require(AddressRenderer::class);
+
+$address = $viewModel->getShippingAddress();
+$carrier = $viewModel->getShippingCarrier();
+?>
+<div class="p-6">
+    <?php if ($address->getFirstname() || $address->getLastname()): ?>
+        <div class="pb-6">
+            <header class="border-b border-wolvendeSilver pb-1 mb-1.5 sm:pb-2.5 sm:mb-3">
+                <h2 class="text-xl font-semibold sm:text-h2">
+                    <?= $escaper->escapeHtml((__('Ship To'))) ?>
+                </h2>
+            </header>
+
+            <address class="address">
+                <?= /* @noEscape */ $addressRenderer->renderCustomerAddress($address) ?>
+            </address>
+        </div>
+    <?php else: ?>
+        <p>
+            <?= $escaper->escapeHtml(__('No shipping address set.')) ?>
+        </p>
+    <?php endif ?>
+
+    <?php if ($carrier): ?>
+    <div>
+        <header class="border-b border-wolvendeSilver pb-1 mb-1.5 sm:pb-2.5 sm:mb-3">
+            <h2 class="text-xl font-semibold sm:text-h2">
+                <?= $escaper->escapeHtml((__('Shipping Method'))) ?>
+            </h2>
+        </header>
+
+        <p class="break-all">
+            <?= $escaper->escapeHtml($carrier) ?>
+        </p>
+    </div>
+    <?php else: ?>
+        <p>
+            <?= $escaper->escapeHtml(__('No shipping method selected.')) ?>
+        </p>
+    <?php endif ?>
+</div>

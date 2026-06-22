@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd"
+      layout="admin-1column">
+    <update handle="editor"/>
+    <body>
+      <!--  <referenceContainer name="content">
+            <block class="Fluid\PaymentIcon\Block\Adminhtml\Collection\Grid\Edit" name="collection_collection_edit"/>
+        </referenceContainer>-->
+        <referenceContainer name="content">
+            <uiComponent name="fluid_paymenticon_form"/>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,20 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 596 115" width="596" height="115">
+    <path fill="#ffeb4d" d="m2.8 58.9l8.9-8.9h54.9v14.2h-49.6v13.3h-14.2z"/>
+    <path fill="#fff" d="m70.1 103.1l-8.8 8.9h-58.5v-14.2h53.2v-12.4h14.1z"/>
+    <path fill="#fff" d="m144.5 64.2h-26.6v47.8h-14.1v-47.8h-26.6v-14.2h67.3z"/>
+    <path fill-rule="evenodd" fill="#fff"
+          d="m218.9 58.9v53.1h-14.2v-23.5h-38.9v23.5h-14.2v-53.1l8.8-8.9h49.6zm-14.1 5.3h-39v10.2h39z"/>
+    <path fill-rule="evenodd" fill="#fff"
+          d="m293.3 74.8l-6.7 6.6 6.7 6.7v23.9h-14.2v-23.5h-39v23.5h-14.1v-62h58.4l8.9 8.9zm-14.2-10.6h-39v10.2h39z"/>
+    <path fill="#fff" d="m367.6 64.2h-26.5v47.8h-14.2v-47.8h-26.6v-14.2h67.3z"/>
+    <path fill="#fff"
+          d="m388.9 64.2v10.2h53.1v14.1h-53.1v9.3h53.1v14.2h-58.4l-8.9-8.9v-44.2l8.9-8.9h58.4v14.2z"/>
+    <path fill-rule="evenodd" fill="#fff"
+          d="m516.4 74.8l-6.6 6.6 6.6 6.7v23.9h-14.2v-23.5h-38.9v23.5h-14.2v-62h58.4l8.9 8.9zm-14.2-10.6h-38.9v10.2h38.9z"/>
+    <path fill="#ffeb4d" d="m481 2h30.6l4.6 4.3v7.5h-7.4v-4.9h-27.8z"/>
+    <path fill="#fff" d="m481 18.1l4.7-4.3h23.1v6.8h-20.4v11.4h-7.4c0 0 0-13.9 0-13.9z"/>
+    <path fill-rule="evenodd" fill="#fff"
+          d="m551.7 17.2l3.5 3.2v11.6h-7.5v-11.4h-20.3v11.4h-7.5v-30h30.6l4.7 4.3c0 0 0 7.7 0 7.7zm-4-8.3h-20.4v4.9h20.4z"/>
+    <path fill-rule="evenodd" fill="#fff"
+          d="m594.1 6.3v21.4l-4.7 4.3h-25.9l-4.6-4.3v-21.4l4.6-4.3h25.9zm-7.4 2.6h-20.3v16.3h20.3z"/>
+</svg>

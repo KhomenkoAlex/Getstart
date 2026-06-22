@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Catalog\Helper\Output as CatalogOutputHelper;
+use Magento\Catalog\Block\Product\View\Attributes;
+use Magento\Catalog\Model\Product;
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundHelper
+
+/** @var Escaper $escaper */
+/** @var CatalogOutputHelper $output */
+/** @var Attributes $block */
+
+
+/** @var CatalogOutputHelper $catalogOutputHelper */
+$catalogOutputHelper = $this->helper(CatalogOutputHelper::class);
+
+/** @var Product $product */
+$product = $block->getProduct();
+?>
+
+<div class="w-full mb-6
+            md:min-w-400px md:pb-4 md:px-3 md:w-1/2 md:mb-0 md:flex-1">
+
+    <?php if ($attributes = $block->getAdditionalData()): ?>
+        <?php foreach ($attributes as $attribute): ?>
+            <?php if ($attribute['code'] === 'analogs'): ?>
+                <h3 class="text-xl font-bold mb-3"><?= $escaper->escapeHtml(__('Analog numbers')) ?></h3>
+
+                <div class="numbers-analogues relative mb-6"
+                     x-data="{listOpen: false, itemsLength: $el.querySelectorAll('.analogs-wrap div').length}"
+                     :class="{'active' : listOpen}">
+                    <div class="text-base max-h-260px overflow-auto">
+                        <?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']) ?>
+                    </div>
+                    <template x-if="itemsLength > 2">
+                        <a href="#"
+                           class="action btn btn-secondary inline-flex text-sm py-1 px-3 mt-3"
+                           @click.prevent="listOpen = !listOpen">
+                            <span class="hidden"
+                                  :class="{'!inline' : !listOpen}"><?= $escaper->escapeHtml(__('Show more')) ?></span>
+                            <span class="hidden"
+                                  :class="{'!inline' : listOpen}"><?= $escaper->escapeHtml(__('Show less')) ?></span>
+                        </a>
+                    </template>
+                </div>
+            <?php elseif ($attribute['code'] === 'application'): ?>
+                <h3 class="text-xl font-bold mb-3"><?= $escaper->escapeHtml(__('Application in')) ?></h3>
+
+                <div class="relative mb-6">
+                    <div class="app-list text-base max-h-260px overflow-auto">
+                        <?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']) ?>
+                    </div>
+                </div>
+            <?php elseif ($attribute['code'] === 'sku'): ?>
+                <h3 class="text-xl font-bold mb-3"><?= $escaper->escapeHtml(__('Find components')) ?></h3>
+
+                <a class="action btn btn-secondary inline-flex text-sm py-1 px-3 mb-6" target="_blank"
+                   href="<?php echo $this->getUrl('', array('_direct'=>'catalogsearch/result/', '_query'=>'q=' . $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']))); ?>">
+                    <?= $escaper->escapeHtml(__('Find')) ?>
+                </a>
+            <?php endif;?>
+        <?php endforeach; ?>
+    <?php endif;?>
+</div>

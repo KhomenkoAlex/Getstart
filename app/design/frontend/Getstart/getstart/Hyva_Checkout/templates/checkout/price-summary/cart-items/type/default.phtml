@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var FormatterViewModel $formatterViewModel */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Checkout\ViewModel\Checkout\Formatter as FormatterViewModel;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+$formatterViewModel = $viewModels->require(FormatterViewModel::class);
+
+$quoteItem = $block->getData('quote_item');
+$options = $quoteItem['options'] ?? null;
+?>
+<?php if ($options): ?>
+    <table class="leading-relaxed text-sm table-auto">
+        <tbody>
+            <?php foreach ($options as $option): ?>
+                <tr>
+                    <td>
+                        <?= $escaper->escapeHtml(__($option['label'])) ?>:
+                    </td>
+
+                    <td class="pl-4">
+                        <?= /* @noEscape */ __($option['value']) ?>
+                    </td>
+                </tr>
+            <?php endforeach ?>
+        </tbody>
+    </table>
+<?php endif ?>

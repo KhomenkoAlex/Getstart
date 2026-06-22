@@ -1,0 +1,80 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductAttributes;
+use Hyva\Theme\ViewModel\ProductCompare;
+use Hyva\Theme\ViewModel\ProductPage;
+use Hyva\Theme\ViewModel\Wishlist;
+use Magento\Catalog\Model\Product;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ProductPage $productViewModel */
+$productViewModel = $viewModels->require(ProductPage::class);
+/** @var ProductAttributes $attributesViewModel */
+$attributesViewModel = $viewModels->require(ProductAttributes::class);
+/** @var Product $product */
+$product = $productViewModel->getProduct();
+
+?>
+<div class="w-full mb-6
+            md:min-w-400px md:pb-4 md:px-3 md:w-1/2 md:mb-0 md:flex-1">
+    <?php if ($block->getChildHtml("alert.urls")): ?>
+        <div class="flex flex-col sm:flex-row justify-between mb-4">
+            <?= $block->getChildHtml("alert.urls") ?>
+        </div>
+    <?php endif; ?>
+
+    <h3 class="text-xl font-bold mb-3"><?= $escaper->escapeHtml(__('Characteristics')) ?></h3>
+
+    <div id="product-details"
+         itemprop="description"
+         class="mb-3">
+        <?= $block->getChildHtml('product.info.attributes') ?>
+    </div>
+
+    <?php if ($shortDescription = $productViewModel->getShortDescription()) { ?>
+        <div class="mb-4 leading-relaxed product-description prose"><?= /* @noEscape */ $shortDescription ?></div>
+    <?php } ?>
+
+    <?= $block->getChildHtml('product.info.form') ?>
+
+    <div class="flex items-center justify-between mb-3">
+        <?= $block->getChildHtml("product.info.price") ?>
+        <?= $block->getChildHtml("product.info.stockstatus") ?>
+    </div>
+
+    <div class="flex mb-4">
+        <?php if ($product->isSaleable()): ?>
+            <div class="flex mr-auto">
+                <?= $block->getChildHtml("product.info.quantity") ?>
+                <?= $block->getChildHtml("product.info.addtocart") ?>
+            </div>
+
+            <?= $block->getChildHtml('product.info.addtowishlist'); ?>
+            <?= $block->getChildHtml('product.info.addtocompare'); ?>
+            <?= $block->getChildHtml('product.info.emailtofriend'); ?>
+            <?= $block->getChildHtml('product.info.additional.actions'); ?>
+        <?php endif; ?>
+    </div>
+
+    <?php if ($product->isSaleable()): ?>
+        <div class="flex mt-4 justify-end">
+            <?= $block->getChildHtml('addtocart.shortcut.buttons') ?>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($tierPriceBlock = $block->getChildHtml("product.price.tier")): ?>
+        <div class="py-4 my-2 tier-price-container">
+            <?= /** @noEscape */ $tierPriceBlock ?>
+        </div>
+    <?php endif; ?>
+
+    <?= $block->getChildHtml("product.info.additional") ?>
+</div>

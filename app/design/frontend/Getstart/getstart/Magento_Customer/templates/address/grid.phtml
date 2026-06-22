@@ -1,0 +1,141 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Customer\Block\Address\Grid;
+use Magento\Framework\Escaper;
+
+/** @var Grid $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+$isCompany = false;
+?>
+
+<div class="block block-addresses-list my-4 bg-mainColor2 rounded-3px py-4 px-5">
+    <div class="mb-4 text-xl font-semibold sm:text-mob-xxl block-title">
+<?= $escaper->escapeHtml(__('Address Book')) ?></div>
+    <div class="block-content grid-cols-3 grid-cols-2 lg:grid-cols-6 lg:grid-cols-5" x-data="initAddresses()">
+        <?php if ($additionalAddresses = $block->getAdditionalAddresses()): ?>
+            <?php $n = 0; ?>
+            <?php foreach ($additionalAddresses as $address): ?>
+                <?php $n++ ?>
+                <?php if ($address->getCompany()): ?>
+                    <?php $isCompany = true ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
+
+            <div class="card grid <?= $isCompany ? 'grid-cols-3' : 'grid-cols-2' ?> lg:<?= $isCompany ? 'grid-cols-6' : 'grid-cols-5' ?> my-6">
+                <?php if ($isCompany): ?>
+                    <div class="font-bold p-2">
+                        <?= $escaper->escapeHtml(
+                            __('Company')
+                        ) ?></div>
+                <?php endif; ?>
+                <div class="hidden font-bold lg:block p-2">
+                    <?= $escaper->escapeHtml(__('Name')) ?>
+                </div>
+                <div class="hidden font-bold lg:block p-2">
+                    <?= $escaper->escapeHtml(__('Street Address')) ?>
+                </div>
+                <div class="font-bold p-2">
+                    <?= $escaper->escapeHtml(__('City')) ?>
+                </div>
+                <div class="hidden font-bold lg:block p-2">
+                    <?= $escaper->escapeHtml(__('Country')) ?>
+                </div>
+                <div class="font-bold p-2"></div>
+                <?php $i = 0; ?>
+                <?php foreach ($additionalAddresses as $address): ?>
+                    <?php $i++ ?>
+                    <?php if ($address->getCompany() || $isCompany): ?>
+                        <div class="p-2 <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                            <?= $escaper->escapeHtml($address->getCompany()) ?></div>
+                    <?php endif; ?>
+                    <div class="hidden lg:block p-2 <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                        <?= $escaper->escapeHtml($address->getLastname()) ?>,
+                        <?= $escaper->escapeHtml($address->getFirstname()) ?>
+                    </div>
+                    <div class="hidden lg:block p-2 <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                        <?= $escaper->escapeHtml($block->getStreetAddress($address)) ?>
+                    </div>
+                    <div class=" p-2 <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                        <?= $escaper->escapeHtml($address->getCity()) ?>
+                    </div>
+                    <div class="hidden lg:block p-2 <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                        <?= $escaper->escapeHtml($block->getCountryByCode($address->getCountryId())) ?>
+                    </div>
+                    <div class="p-2 text-right <?= $i % 2 === 0 ? '' : ' bg-white' ?>">
+                        <a class="inline-flex align-top transition-all mr-3 hover:text-mainColor1"
+                            title="<?= $escaper->escapeHtmlAttr(__('Edit')) ?>"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Edit')) ?>"
+                            href="<?= $escaper->escapeUrl($block->getUrl(
+                                'customer/address/edit',
+                                ['id' => $address->getId()]
+                            )) ?>">
+                            <?= $heroicons->wolvendePencilHtml('', 22, 22); ?>
+                        </a>
+                        <a class="inline-flex align-top transition-all mr-3 hover:text-mainColor1"
+                           title="<?= $escaper->escapeHtmlAttr(__('Delete')) ?>"
+                           aria-label="<?= $escaper->escapeHtmlAttr(__('Delete')) ?>"
+                           @click.prevent="deleteAddressById(<?= $escaper->escapeJs($address->getId()) ?>)" href="#">
+                            <?= $heroicons->wolvendeTrashHtml('', 18, 20); ?>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if ($block->getChildHtml('pager')): ?>
+                <div class="customer-addresses-toolbar toolbar bottom">
+                    <?= $block->getChildHtml('pager') ?>
+                </div>
+            <?php endif; ?>
+
+        <?php else: ?>
+            <p class="empty">
+                <?= $escaper->escapeHtml(__('You have no other address entries in your address book.')) ?>
+            </p>
+        <?php endif ?>
+
+        <script>
+            function initAddresses() {
+                return {
+                    deleteAddressById(id) {
+                        if (window.confirm(
+                            '<?= $escaper->escapeJs(__('Are you sure you want to delete this address?')) ?>'
+                        )) {
+                            hyva.postForm(
+                                {
+                                    "action": '<?= $escaper->escapeJs($block->getDeleteUrl()) ?>',
+                                    "data": {
+                                        "id": id
+                                    }
+                                }
+                            );
+                        }
+                    }
+                }
+            }
+        </script>
+    </div>
+</div>
+
+<div class="actions-toolbar">
+    <div class="primary">
+        <a href="<?= $escaper->escapeUrl($block->getUrl('customer/address/new')) ?>"
+           class="btn btn-primary block w-full uppercase text-center">
+            <span>
+                <?= $escaper->escapeHtml(__('Add New Address')) ?>
+            </span>
+        </a>
+    </div>
+    <div class="secondary">
+        <a class="action back"
+           href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>">
+            <span>
+                <?= $escaper->escapeHtml(__('Back')) ?>
+            </span>
+        </a>
+    </div>
+</div>

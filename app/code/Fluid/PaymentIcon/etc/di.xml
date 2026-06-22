@@ -1,0 +1,68 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../lib/internal/Magento/Framework/ObjectManager/etc/config.xsd">
+    <preference for="Fluid\PaymentIcon\Api\Data\PaymentIconInterface" type="Fluid\PaymentIcon\Model\PaymentIcon" />
+    <preference for="Fluid\PaymentIcon\Api\PaymentIconRepositoryInterface" type="Fluid\PaymentIcon\Model\PaymentIconRepository" />
+    <preference for="Fluid\PaymentIcon\Api\Data\PaymentIconSearchResultsInterface" type="Fluid\PaymentIcon\Model\PaymentIconSearchResults" />
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="fluid_paymenticon_paymenticon_listing_data_source" xsi:type="string">Fluid\PaymentIcon\Model\ResourceModel\PaymentIcon\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Fluid\PaymentIcon\Model\ResourceModel\PaymentIcon\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fluid_payment_icon</argument>
+            <argument name="resourceModel" xsi:type="string">Fluid\PaymentIcon\Model\ResourceModel\PaymentIcon</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="PaymentIconImageUploader" type="Magento\Catalog\Model\ImageUploader">
+        <arguments>
+            <argument name="baseTmpPath" xsi:type="string">paymenticon/tmp/logos</argument>
+            <argument name="basePath" xsi:type="string">paymenticon/logos</argument>
+            <argument name="allowedExtensions" xsi:type="array">
+                <item name="jpg" xsi:type="string">jpg</item>
+                <item name="jpeg" xsi:type="string">jpeg</item>
+                <item name="gif" xsi:type="string">gif</item>
+                <item name="png" xsi:type="string">png</item>
+                <item name="svg" xsi:type="string">svg</item>
+            </argument>
+            <argument name="allowedMimeTypes" xsi:type="array">
+                <item name="svg" xsi:type="string">image/svg</item>
+                <item name="svg-xml" xsi:type="string">image/svg+xml</item>
+                <item name="jpg" xsi:type="string">image/jpg</item>
+                <item name="jpeg" xsi:type="string">image/jpeg</item>
+                <item name="gif" xsi:type="string">image/gif</item>
+                <item name="png" xsi:type="string">image/png</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Cms\Model\Wysiwyg\Images\Storage">
+        <arguments>
+            <argument name="extensions" xsi:type="array">
+                <item name="allowed" xsi:type="array">
+                    <item name="svg" xsi:type="string">image/svg</item>
+                    <item name="svg-xml" xsi:type="string">image/svg+xml</item>
+                    <item name="webp" xsi:type="string">image/webp</item>
+                </item>
+                <item name="image_allowed" xsi:type="array">
+                    <item name="svg" xsi:type="string">image/svg</item>
+                    <item name="svg-xml" xsi:type="string">image/svg+xml</item>
+                    <item name="webp" xsi:type="string">image/webp</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Fluid\PaymentIcon\Controller\Adminhtml\PaymentIcon\Image\Upload">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">PaymentIconImageUploader</argument>
+        </arguments>
+    </type>
+    <type name="Fluid\PaymentIcon\Controller\Adminhtml\PaymentIcon\Save">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">PaymentIconImageUploader</argument>
+        </arguments>
+    </type>
+</config>

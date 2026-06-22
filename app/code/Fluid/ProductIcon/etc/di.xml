@@ -1,0 +1,43 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../lib/internal/Magento/Framework/ObjectManager/etc/config.xsd">
+    <preference for="Fluid\ProductIcon\Api\Data\ProductIconInterface" type="Fluid\ProductIcon\Model\ProductIcon" />
+    <preference for="Fluid\ProductIcon\Api\ProductIconRepositoryInterface" type="Fluid\ProductIcon\Model\ProductIconRepository" />
+    <preference for="Fluid\ProductIcon\Api\Data\ProductIconSearchResultsInterface" type="Fluid\ProductIcon\Model\ProductIconSearchResults" />
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="fluid_producticon_producticon_listing_data_source" xsi:type="string">Fluid\ProductIcon\Model\ResourceModel\ProductIcon\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="Fluid\ProductIcon\Model\ResourceModel\ProductIcon\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fluid_product_icon</argument>
+            <argument name="resourceModel" xsi:type="string">Fluid\ProductIcon\Model\ResourceModel\ProductIcon</argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="ProductIconImageUploader" type="Magento\Catalog\Model\ImageUploader">
+        <arguments>
+            <argument name="baseTmpPath" xsi:type="string">producticon/tmp/logos</argument>
+            <argument name="basePath" xsi:type="string">producticon/logos</argument>
+            <argument name="allowedExtensions" xsi:type="array">
+                <item name="jpg" xsi:type="string">jpg</item>
+                <item name="jpeg" xsi:type="string">jpeg</item>
+                <item name="gif" xsi:type="string">gif</item>
+                <item name="png" xsi:type="string">png</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Fluid\ProductIcon\Controller\Adminhtml\Producticon\Image\Upload">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">ProductIconImageUploader</argument>
+        </arguments>
+    </type>
+    <type name="Fluid\ProductIcon\Controller\Adminhtml\Producticon\Save">
+        <arguments>
+            <argument name="imageUploader" xsi:type="object">ProductIconImageUploader</argument>
+        </arguments>
+    </type>
+</config>

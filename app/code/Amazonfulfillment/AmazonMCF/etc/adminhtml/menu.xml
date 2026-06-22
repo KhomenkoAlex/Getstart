@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Amazonfulfillment_AmazonMCF::amazonmcf" title="Amazon MCF" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="20" dependsOnModule="Amazonfulfillment_AmazonMCF" resource="Amazonfulfillment_AmazonMCF::amazonmcf"/>
+        <add id="Amazonfulfillment_AmazonMCF::setup" title="Setup" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="10" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/setup/" resource="Amazonfulfillment_AmazonMCF::setup"/>
+        <add id="Amazonfulfillment_AmazonMCF::sku_mapping" title="SKU mapping" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="15" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/skumapping/" resource="Amazonfulfillment_AmazonMCF::sku_mapping"/>
+        <add id="Amazonfulfillment_AmazonMCF::shipping_rate" title="Shipping rates" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="25" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/shippingrate/" resource="Amazonfulfillment_AmazonMCF::shipping_rate"/>
+        <add id="Amazonfulfillment_AmazonMCF::shipmentstatus" title="Settings" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="25" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/shipmentstatus/" resource="Amazonfulfillment_AmazonMCF::shipment_status"/>
+        <add id="Amazonfulfillment_AmazonMCF::help" title="Help" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="30" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/help/" resource="Amazonfulfillment_AmazonMCF::help"/>
+        <add id="Amazonfulfillment_AmazonMCF::log" title="Logs" translate="title" module="Amazonfulfillment_AmazonMCF" sortOrder="30" parent="Amazonfulfillment_AmazonMCF::amazonmcf" action="amazonmcf/log/" resource="Amazonfulfillment_AmazonMCF::log"/>
+    </menu>
+</config>

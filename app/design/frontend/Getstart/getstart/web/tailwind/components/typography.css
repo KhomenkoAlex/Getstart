@@ -1,0 +1,23 @@
+@import url(//fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap);
+
+@layer utilities {
+    .text-sans-serif {
+        font-family: "Montserrat", Arial, sans-serif;
+    }
+}
+
+html {
+    @apply antialiased;
+}
+
+body {
+    @apply text-sm text-sans-serif text-mainBlack tracking-normal font-normal md:text-base;
+}
+
+a {
+    @apply transition-all duration-300;
+
+    svg {
+        @apply transition-all duration-300;
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "name": "fluid/module-configurable-product",
+    "description": "N/A",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "config": {
+        "sort-packages": true
+    },
+    "version": "0.1.0",
+    "require": {
+        "php": "~7.3.0||~7.4.0",
+        "magento/module-configurable-product": "100.4.*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Fluid\\ConfigurableProduct\\": ""
+        }
+    }
+}
+

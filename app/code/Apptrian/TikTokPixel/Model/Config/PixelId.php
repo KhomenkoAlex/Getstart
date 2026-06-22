@@ -1,0 +1,36 @@
+<?php
+/**
+ * @category  Apptrian
+ * @package   Apptrian_TikTokPixel
+ * @author    Apptrian
+ * @copyright Copyright (c) Apptrian (http://www.apptrian.com)
+ * @license   http://www.apptrian.com/license Proprietary Software License EULA
+ */
+ 
+namespace Apptrian\TikTokPixel\Model\Config;
+
+use Magento\Framework\Exception\LocalizedException;
+
+class PixelId extends \Magento\Framework\App\Config\Value
+{
+    /**
+     * Validate and prepare data before saving config value.
+     *
+     * @return $this
+     * @throws \Magento\Framework\Exception\LocalizedException
+     */
+    public function beforeSave()
+    {
+        $value = $this->getValue();
+        
+        $pattern = '/^[\p{L}\p{N}_,;:!&#\+\*\$\?\|\'\.\-]+$/iu';
+        $validator = preg_match($pattern, $value);
+        
+        if (!$validator) {
+            $message = __('Please correct TikTok Pixel ID: "%1".', $value);
+            throw new LocalizedException($message);
+        }
+        
+        return $this;
+    }
+}

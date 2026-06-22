@@ -1,0 +1,77 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\CustomerRegistration;
+use Magento\Customer\Block\Account\Customer;
+use Magento\Customer\Model\Account\Redirect;
+use Magento\Framework\Escaper;
+
+/** @var Customer $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var CustomerRegistration $customerRegistration */
+$customerRegistration = $viewModels->require(CustomerRegistration::class);
+?>
+
+<div x-data="{ open: false }" class="btn-myaccount relative inline-block ml-15px sm:ml-6 lg:ml-10">
+    <a
+        href="<?= $escaper->escapeHtmlAttr($escaper->escapeUrl($block->getUrl('customer/account'))) ?>"
+        id="customer-menu"
+        class="block"
+        @click.prevent="open = true"
+        :aria-expanded="open ? 'true' : 'false'"
+        title="<?= $escaper->escapeHtmlAttr(__('My account')) ?>"
+        aria-label="<?= $escaper->escapeHtmlAttr(__('My account')) ?>"
+    >
+        <?= $heroicons->wolvendeAccountHtml(
+            'w-25px h-25px lg:h-30px lg:w-30px hover:text-iconHover',
+            30,
+            30,
+            ['aria-hidden' => 'true']
+        ); ?>
+    </a>
+    <nav class="absolute z-20 text-mainBlack mt-1 right-0 top-full w-170px overflow-auto origin-top-left rounded-3px shadow-lg bg-container-lighter"
+         x-cloak x-show="open"
+         @click.outside="open = false"
+         aria-labelledby="customer-menu"
+    >
+        <?php if ($block->customerLoggedIn()): ?>
+            <a class="block transition-all px-1.5 py-2 lg:pt-1.5 lg:pb-5px lg:px-3 hover:bg-mainColor2"
+               href="<?= $escaper->escapeUrl($block->getUrl('customer/account/edit')) ?>">
+                <?= $escaper->escapeHtml(__('My account')); ?>
+            </a>
+            <a class="block transition-all px-1.5 py-2 lg:pt-1.5 lg:pb-5px lg:px-3 hover:bg-mainColor2"
+               href="<?= $escaper->escapeUrl($block->getUrl('sales/order/history')) ?>">
+                <?= $escaper->escapeHtml(__('Order History')); ?>
+            </a>
+            <a class="block transition-all px-1.5 py-2 lg:pt-1.5 lg:pb-5px lg:px-3 hover:bg-mainColor2"
+               href="<?= $escaper->escapeUrl($block->getUrl('customer/account/logout')) ?>">
+                <?= $escaper->escapeHtml(__('Sign Out')); ?>
+            </a>
+        <?php else: ?>
+            <a class="block transition-all px-1.5 py-2 lg:pt-1.5 lg:pb-5px lg:px-3 hover:bg-mainColor2"
+               onclick="hyva.setCookie && hyva.setCookie(
+                   '<?= /** @noEscape */ Redirect::LOGIN_REDIRECT_URL ?>',
+                   window.location.href,
+                   1
+               )"
+               href="<?= $escaper->escapeUrl($block->getUrl('customer/account/index')) ?>">
+                <?= $escaper->escapeHtml(__('Sign In')); ?>
+            </a>
+            <?php if ($customerRegistration->isAllowed()): ?>
+                <a class="block transition-all px-1.5 py-2 lg:pt-1.5 lg:pb-5px lg:px-3 hover:bg-mainColor2"
+                   href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>"
+                >
+                    <?= $escaper->escapeHtml(__('Create an Account')); ?>
+                </a>
+            <?php endif; ?>
+        <?php endif; ?>
+    </nav>
+</div>

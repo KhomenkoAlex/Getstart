@@ -1,0 +1,70 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var Hyva\Theme\ViewModel\StoreConfig $storeConfig */
+$storeConfig = $viewModels->require(Hyva\Theme\ViewModel\StoreConfig::class);
+$showMiniCart = $storeConfig->getStoreConfig(\Magento\Checkout\Block\Cart\Sidebar::XML_PATH_CHECKOUT_SIDEBAR_DISPLAY);
+$storePhoneNumber = $storeConfig->getStoreConfig('general/store_information/phone') ?? '';
+?>
+
+<div class="relative z-50 border-b border-headreBorder brightness-110 w-full bg-mainColor1 text-white">
+    <div class="container flex w-full px-4 mx-auto items-center text-white md:px-5 md:py-1">
+        <!--Phone-->
+        <div id="phone"
+             class="flex items-center relative text-base lg:hidden">
+            <?= $heroicons->getstartPhonefHtml(
+                "w-4 h-4 mr-2",
+                30,
+                30
+            ) ?>
+
+            <ul class="flex flex-1">
+                <li class="mr-3 whitespace-nowrap">
+                    <a class="hover:text-iconHover" href="tel:<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                        <?= $escaper->escapeHtml($storePhoneNumber); ?>
+                    </a>
+            </ul>
+        </div>
+
+        <div class="mr-3 lg:hidden">
+            <a class="hover:text-iconHover"
+               aria-label="<?= $escaper->escapeHtml(__('Contact us in Telegram')) ?>"
+               title="<?= $escaper->escapeHtml(__('Contact us in Telegram')) ?>"
+               href="//t.me/+38<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                <?= $heroicons->telegramHtml(
+                    "w-20px h-20px",
+                    30,
+                    30
+                ) ?>
+            </a>
+        </div>
+
+        <div class="mr-3 lg:hidden">
+            <a class="hover:text-iconHover"
+               title="<?= $escaper->escapeHtml(__('Contact us in Viber')) ?>"
+               aria-label="<?= $escaper->escapeHtml(__('Contact us in Viber')) ?>"
+               href="viber://chat?number=+38<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                <?= $heroicons->viberHtml(
+                    "w-20px h-20px",
+                    30,
+                    30
+                ) ?>
+            </a>
+        </div>
+
+        <?= $block->getChildHtml() ?>
+    </div>
+</div>

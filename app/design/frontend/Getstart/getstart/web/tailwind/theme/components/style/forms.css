@@ -1,0 +1,114 @@
+form,
+fieldset {
+    .field {
+        @apply mt-4;
+
+        &.required {
+            label {
+                span {
+                    &:after {
+                         content: ' *';
+                     }
+                }
+            }
+        }
+
+        label {
+            @apply mb-2.25 md:mb-1.5 block;
+        }
+
+        &.choice {
+             @apply mt-4;
+
+             + .choice {
+                 @apply mt-2;
+             }
+         }
+    }
+
+    /* Reserve space for single line form validation messages */
+    .field.field-reserved {
+
+    }
+
+    .field.field-reserved ul:last-of-type {
+        @apply -mb-6 pb-1 /* The sum has to match the value set above for field.field-reserved */
+    }
+
+    .field.field-reserved ul {
+        @apply text-sm
+    }
+
+    label {
+        @apply mb-2.25 md:mb-1.5 block;
+    }
+
+    .field.choice {
+        @apply flex items-center
+    }
+
+    .field.choice input {
+        @apply mr-4
+    }
+
+    .field.choice label {
+        @apply mb-0
+    }
+
+    .field.field-error .messages {
+        @apply text-red-500
+    }
+
+    legend {
+        @apply text-primary text-xl mb-3
+    }
+
+    legend + br {
+        @apply hidden
+    }
+}
+
+fieldset ~ fieldset {
+    @apply mt-8
+}
+
+[type="checkbox"],
+[type="radio"] {
+    &:focus {
+        @apply ring-transparent ring-offset-transparent;
+     }
+}
+
+[type="radio"] {
+    @apply w-16px h-16px appearance-none rounded-circle bg-white border border-inputBorder;
+
+    &:checked {
+        @apply bg-white border-5 border-mainColor1;
+
+        &:hover,
+        &:focus {
+            @apply bg-white border-mainColor1;
+        }
+    }
+}
+
+[type="checkbox"] {
+    @apply w-14px h-14px appearance-none rounded-sm bg-white border border-inputBorder;
+
+    &:checked {
+         @apply bg-mainColor1 border-mainColor1;
+
+        &:hover,
+        &:focus {
+            @apply bg-mainColor1 border-mainColor1;
+        }
+    }
+}
+
+div#hyva-checkout-main {
+    div.required > label > span {
+        &:after {
+            @apply text-mainBlack text-inherit static;
+        }
+    }
+}

@@ -1,0 +1,12 @@
+<?php
+/** @var \Alex\NovaPoshta\Block\City $block */
+    $region = $block->getData('region');
+    $cityOptions = $block->getRegionOptions($region);
+?>
+
+<?php foreach ($cityOptions as $ref => $cityDescription): ?>
+    <div class="nova-item"
+         x-show="$el.textContent.toLowerCase().startsWith(value.toLowerCase())"
+         @click.prevent="getContent($event.target.dataset.code, $event.target.textContent, value = '')"
+         data-code="<?=$ref; ?>"><?= $cityDescription; ?></div>
+<?php endforeach;?>

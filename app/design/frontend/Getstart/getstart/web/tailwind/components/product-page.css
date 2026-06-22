@@ -1,0 +1,65 @@
+.page-product-configurable {
+    .price-container {
+        @apply hidden;
+
+        &.enable {
+            @apply block;
+         }
+    }
+}
+
+.out-of-stock-holder {
+    #product-addtocart-button {
+        @apply pointer-events-none opacity-50;
+    }
+}
+
+#gallery img[loading="lazy"] {
+    @apply hidden;
+}
+
+.catalog-product-view {
+    #maincontent {
+        @apply pt-3 m-0;
+    }
+
+    .option-box {
+        &:not(.is-saleable) {
+            @apply opacity-50 overflow-hidden relative;
+
+            &:after {
+                content: "";
+                @apply absolute w-full -rotate-45 left-0 top-1/2 border-2 border-wolvendeGray;
+             }
+         }
+    }
+}
+
+.page-product-bundle {
+    .price-final_price {
+        .price-from,
+        .price-to {
+
+            .price-container {
+                @apply text-gray-700 block mb-4;
+
+                .price-label {
+                    @apply block text-lg font-medium;
+                }
+
+                .price {
+                    @apply block font-semibold text-2xl text-gray-800 leading-tight;
+                }
+            }
+
+            .old-price {
+                .price-container {
+                    .price,
+                    .price-label {
+                        @apply text-gray-500 font-normal inline text-base;
+                    }
+                }
+            }
+        }
+    }
+}

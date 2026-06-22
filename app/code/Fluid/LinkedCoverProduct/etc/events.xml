@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!--    Cart events-->
+    <event name="checkout_cart_product_add_after">
+        <observer name="fluid_linkedcoverproduct_applyspecialprice"
+                  instance="Fluid\LinkedCoverProduct\Observer\ApplySpecialPrice"/>
+    </event>
+    <event name="sales_quote_remove_item">
+        <observer name="fluid_linkedcoverproduct_remove"
+                  instance="Fluid\LinkedCoverProduct\Observer\RemoveLinkedCoverProduct" />
+    </event>
+</config>

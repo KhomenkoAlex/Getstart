@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category  Apptrian
+ * @package   Apptrian_TikTokPixel
+ * @author    Apptrian
+ * @copyright Copyright (c) Apptrian (http://www.apptrian.com)
+ * @license   http://www.apptrian.com/license Proprietary Software License EULA
+ */
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="apptrian-script-src" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-script-src" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-script-src-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-script-src-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-script-src-graph" type="host">graph.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-script-src-analytics" type="host">analytics.tiktok.com</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="apptrian-connect-src" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-connect-src" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-connect-src-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-connect-src-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-connect-src-graph" type="host">graph.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-connect-src-analytics" type="host">analytics.tiktok.com</value>
+            </values>
+        </policy>
+        <policy id="img-src">
+            <values>
+                <value id="apptrian-img-src" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-img-src" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-img-src-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-img-src-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-img-src-graph" type="host">graph.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-img-src-analytics" type="host">analytics.tiktok.com</value>
+            </values>
+        </policy>
+        <policy id="media-src">
+            <values>
+                <value id="apptrian-media-src" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-media-src" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-media-src-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-media-src-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-media-src-graph" type="host">graph.tiktok.com</value>
+            </values>
+        </policy>
+        <policy id="form-action">
+            <values>
+                <value id="apptrian-form-action" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-form-action" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-form-action-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-form-action-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-form-action-graph" type="host">graph.tiktok.com</value>
+            </values>
+        </policy>
+        <policy id="frame-src">
+            <values>
+                <value id="apptrian-frame-src" type="host">www.apptrian.com</value>
+                <value id="apptrian-tiktok-pixel-frame-src" type="host">tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-frame-src-www" type="host">www.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-frame-src-connect" type="host">connect.tiktok.net</value>
+                <value id="apptrian-tiktok-pixel-frame-src-graph" type="host">graph.tiktok.com</value>
+                <value id="apptrian-tiktok-pixel-frame-src-bytedance" type="host">bytedance:</value>
+                <value id="apptrian-tiktok-pixel-frame-src-sslocal" type="host">sslocal:</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Checkout\Block\Onepage\Success;
+
+/** @var Success $block */
+/** @var Escaper $escaper */
+?>
+<div class="checkout-success container p-0">
+    <?php if ($block->getOrderId()): ?>
+        <?php if ($block->getCanViewOrder()): ?>
+            <p>
+                <?= $escaper->escapeHtml(
+                    __(
+                        'Your order # is: %1.',
+                        sprintf(
+                            '<a href="%s" class="order-number"><strong>%s</strong></a>',
+                            $escaper->escapeUrl($block->getViewOrderUrl()),
+                            $block->getOrderId()
+                        )
+                    ),
+                    ['a', 'strong']
+                ) ?>
+            </p>
+        <?php  else: ?>
+            <p><?= $escaper->escapeHtml(__('Your order # is: <span>%1</span>.', $block->getOrderId()), ['span']) ?></p>
+        <?php endif;?>
+        <p>
+            <?= $escaper->escapeHtml(
+                __('We\'ll email you an order confirmation with details and tracking info.')
+            ) ?>
+        </p>
+    <?php endif; ?>
+
+    <?= $block->getAdditionalInfoHtml() ?>
+
+    <div class="my-4">
+        <a class="btn btn-primary inline-flex max-sm:text-center max-sm:w-full" href="<?= $escaper->escapeUrl($block->getContinueUrl()) ?>">
+            <span><?= $escaper->escapeHtml(__('Continue')) ?></span>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\LayeredNavigation\Block\Navigation\State;
+
+/** @var State $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+<?php $filters = $block->getActiveFilters() ?>
+<?php if (!empty($filters)): ?>
+<div class="filter-current card border-b border-mainBorder last:border-0 pb-2" x-data="{ open: true }">
+    <div class="filter-options-title select-none flex justify-between py-2 items-center cursor-pointer border-mainBorder transition-colors duration-300 border-b
+                hover:text-mainColor1"
+         @click="open = !open">
+        <strong class="title text-base md:text-xl font-semibold"><?= $escaper->escapeHtml(__('Active filtering')) ?></strong>
+        <span class="">
+            <?= $heroicons->chevronDownHtml(
+                'transition-transform transform duration-300 ease-in-out',
+                20,
+                20,
+                [":class" => "{ 'rotate-180': open }"]
+            ); ?>
+        </span>
+    </div>
+    <div class="items pt-1" x-show="open">
+        <?php foreach ($filters as $filter): ?>
+            <div class="item flex justify-between items-center pb-2">
+                <span>
+                    <span class="filter-label font-semibold pb-1 block"><?= $escaper->escapeHtml(__($filter->getName())) ?></span>
+                    <span class="filter-value text-sm block">
+                        <?= $escaper->escapeHtml($block->stripTags($filter->getLabel())) ?>
+                    </span>
+                </span>
+                <span>
+                    <a class="action action-delete transition-all min-w-24px
+                              flex justify-center items-center p-1.25
+                              hover:text-mainColor1"
+                       href="<?= $escaper->escapeUrl($filter->getRemoveUrl()) ?>"
+                       aria-label="<?= /* @noEscape */ $escaper->escapeHtmlAttr(__('Remove This Item')) ?>"
+                       title="<?= /* @noEscape */ $escaper->escapeHtmlAttr(__('Remove This Item')) ?>">
+                        <?= $heroicons->wolvendeTrashHtml('', 16, 18); ?>
+                    </a>
+                </span>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php if ($block->getLayer()->getState()->getFilters()): ?>
+        <div class="block-actions filter-actions pt-2">
+            <a href="<?= $escaper->escapeUrl($block->getClearUrl()) ?>"
+               class="text-xs underline hover:no-underline"><?= $escaper->escapeHtml(__('Clear All')) ?></a>
+        </div>
+    <?php endif; ?>
+</div>
+<?php endif; ?>

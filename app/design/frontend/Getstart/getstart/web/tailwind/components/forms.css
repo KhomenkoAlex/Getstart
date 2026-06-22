@@ -1,0 +1,51 @@
+/**
+ * different styles can be found at https://tailwindcss-forms.vercel.app/
+ **/
+.form-input,
+.form-email,
+.form-select,
+.form-multiselect,
+.form-textarea,
+textarea {
+    @apply border border-inputBorder max-md:leading-5.5 text-base rounded-3px;
+
+    &:focus {
+        @apply border border-inputBorder shadow-0;
+    }
+}
+
+.form-select {
+    @apply rounded-3px w-full h-38px bg-select bg-select-position bg-5 pr-7.5;
+}
+
+.form-input,
+.form-email,
+.form-textarea,
+form-textarea {
+    @apply placeholder-wolvendePlaceholder py-1.75;
+}
+
+.show-password {
+    ~ .form-input {
+        @apply pr-10;
+    }
+
+    svg {
+        @apply transition-colors duration-300;
+    }
+
+    &:hover {
+        svg {
+            @apply text-mainColor1;
+        }
+     }
+}
+
+form,
+fieldset {
+    .field {
+        &:first-of-type {
+            @apply mt-0;
+         }
+    }
+}

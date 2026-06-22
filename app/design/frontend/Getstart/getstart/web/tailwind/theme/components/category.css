@@ -1,0 +1,86 @@
+/* Category pages */
+
+.catalog-category-view {
+    .page-main {
+        @apply m-0;
+    }
+
+    .page-title-holder {
+        @apply text-center justify-center mb-2 md:mb-3;
+    }
+
+    .category-description {
+        [data-content-type="row"] {
+            > div {
+                @apply m-0 p-0;
+            }
+        }
+    }
+
+    .stock-status {
+        @apply m-0;
+    }
+
+    .ruk-rating-snippet-count {
+        @apply !hidden;
+    }
+
+    .products-list {
+        .product-info {
+            @apply md:text-left h-auto;
+        }
+
+        .button-block {
+            @apply md:justify-start;
+        }
+    }
+
+    .product-item {
+        .product-item-photo {
+            img {
+                @apply w-full;
+            }
+        }
+    }
+}
+
+#category-view-top {
+    @apply bg-mainColor2;
+
+    > .container {
+        @apply flex items-center;
+    }
+
+    .page-title-holder {
+        @apply m-0 px-0 py-3;
+    }
+
+    .category-image {
+        @apply max-w-25% w-110px mb-0 mr-6;
+
+        ~ .page-title-holder {
+            @apply justify-start text-left;
+        }
+    }
+}
+
+.category-view {
+    @apply pb-6 md:pb-9;
+    .sidebar .block.filter {}
+}
+
+/* Compare pages */
+
+.catalog-product_compare-index {
+    .compare-cell {
+        [data-content-type="row"] {
+            &[data-appearance="contained"] {
+                @apply px-0;
+            }
+
+            > div {
+                @apply p-0 m-0;
+            }
+        }
+    }
+}

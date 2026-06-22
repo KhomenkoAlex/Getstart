@@ -1,0 +1,63 @@
+// /**
+//  * Copyright © Magento, Inc. All rights reserved.
+//  * See COPYING.txt for license details.
+//  */
+
+//
+//  Email extend styles
+//  _____________________________________________
+
+//  This file should be used for theme-specific styles for emails that extend or modify the styles in _email.less
+//  This will allow you to edit email styles without copying and editing the _email.less file
+
+//  Custom fonts are declared here, rather than in _email-base.less, as it allows for custom fonts to be changed/removed
+//  in custom themes.
+
+//  Importing fonts from an external CSS file, rather than embedding @font-face declarations inside the <style> tag,
+//  as the latter will cause font rendering issues if the web fonts are inaccessible.
+
+@import url("@{baseUrl}css/email-fonts.css");
+
+//
+//  Theme variables
+//  _____________________________________________
+
+
+@mainColor1: #048c04;
+@mainBlack: #343735;
+@wolvendeGray: #bfbebe;
+@wolvendeSilver: #f8f5f5;
+@wolvendeGold: #d9bb6e;
+@wolvendeRed: #f11c1c;
+@wolvendeblack: #1e1e1e;
+@layout__max-width: 1440px;
+@layout-indent__width: 20px;
+
+//
+//  Fonts
+//  ---------------------------------------------
+
+//  Styles
+@font-style__base: normal;
+@font-style__emphasis: italic;
+@font-display_option: swap;
+
+
+body {
+    font-family: "Raleway", Arial ,sans-serif;
+}
+
+.header {
+    background: @mainColor1;
+    text-align: center;
+    padding-bottom: 5px;
+}
+
+table {
+    color: @mainBlack;
+}
+
+a {
+    color: @mainBlack;
+    text-decoration: underline;
+}

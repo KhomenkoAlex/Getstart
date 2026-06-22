@@ -1,0 +1,29 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Cart\Item\Renderer\Actions\MoveToWishlist;
+
+/** @var MoveToWishlist $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+?>
+<?php if ($block->isAllowInCart() && $block->isProductVisibleInSiteVisibility()): ?>
+    <a href="#"
+       class="towishlist action transition-all -mt-px hover:text-mainColor1"
+       aria-label="<?= $escaper->escapeHtml(__('Move to Wishlist')) ?>"
+       title="<?= $escaper->escapeHtml(__('Move to Wishlist')) ?>"
+       x-data="{}"
+       @click.prevent='hyva.postForm(<?= /* @noEscape */ $block->getMoveFromCartParams() ?>)'
+    >
+        <?= $heroicons->heartHtml('w-6 h-6') ?>
+        <span class="sr-only">
+            <?= $escaper->escapeHtml(__('Move to Wishlist')) ?>
+        </span>
+    </a>
+<?php endif ?>

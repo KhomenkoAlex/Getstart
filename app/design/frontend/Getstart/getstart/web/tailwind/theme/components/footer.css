@@ -1,0 +1,51 @@
+.page-footer {
+    @apply bg-footerGray;
+}
+
+.footer-list {
+    [data-content-type="row"] {
+        &[data-appearance="contained"] {
+            @apply p-0;
+        }
+
+        > div {
+            @apply m-0 p-0;
+        }
+    }
+
+    li {
+        @apply mt-3.25;
+
+        &:first-child {
+             @apply mt-0;
+        }
+
+        em {
+            @apply not-italic whitespace-nowrap;
+        }
+    }
+
+    a {
+        @apply hover:underline;
+    }
+}
+
+.footer-social {
+    ul {
+        @apply flex justify-center sm:justify-start;
+
+        li {
+            @apply px-6.75 sm:pl-5 lg:pl-10 sm:pr-0;
+        }
+    }
+
+    svg {
+        @apply w-39px h-39px sm:h-30px sm:w-30px text-white hover:scale-110 hover:text-iconHover;
+    }
+}
+
+.cards-block {
+    svg {
+        @apply inline-block align-top;
+    }
+}

@@ -1,0 +1,165 @@
+.customer-account-login,
+.customer-account-create,
+.customer-account-forgotpassword,
+.checkout-onepage-success {
+    .page-main {
+        @apply mt-3.25 mb-0 md:mt-7 md:mb-12;
+
+        .container,
+        .columns {
+            @apply max-w-1262px;
+        }
+    }
+}
+
+/* My Account */
+
+@layer components {
+    .actions-toolbar .primary button {
+        @apply btn btn-primary;
+    }
+}
+
+.actions-toolbar {
+    .primary {
+        @apply mr-3 md:mr-6;
+
+        > button,
+        > a {
+            @apply mr-0;
+        }
+    }
+
+    a.back {
+        @apply text-secondary-darker underline;
+
+        &:hover {
+             @apply no-underline;
+         }
+    }
+}
+
+.account {
+    #maincontent {
+        @apply mt-0 pt-3;
+
+        .account-form {
+            .field {
+                @apply mt-4;
+            }
+        }
+    }
+
+    .page-title-holder {
+        @apply mb-3 max-md:hidden;
+    }
+
+    .columns {
+        @apply gap-0 grid-cols-1 max-md:pb-8.5 md:gap-x-5 md:grid-cols-account-mobile lg:grid-cols-account items-start;
+
+        aside.sidebar {
+            @apply max-md:order-2;
+        }
+        .sidebar.sidebar-main {
+            @apply order-1 max-md:-mx-2.5;
+        }
+
+        .main {
+            @apply border border-mainBorder p-3.5 rounded-3px
+                   md:p-5;
+        }
+    }
+
+    .form-input,
+    .form-email,
+    .form-textarea {
+        @apply w-full;
+    }
+
+    .product-item-inner {
+        @apply flex flex-col flex-1 rounded-b-3px bg-mainColor2 px-2.5 pb-3;
+    }
+
+    .product-item-actions {
+        @apply text-right;
+    }
+}
+
+.account-nav {
+    @apply text-base font-bold p-0 m-0 bg-mainColor2 rounded-3px overflow-hidden max-md:mb-4;
+
+    ul {
+        li {
+            strong,
+            a {
+                @apply transition-all flex justify-between text-mainBlack px-4 py-2.5
+                       hover:text-white hover:bg-mainColor1;
+            }
+
+            strong {
+                @apply bg-mainColor1 text-white;
+            }
+
+            &.current {
+                 > a {
+                     @apply p-0 block;
+                 }
+             }
+        }
+    }
+}
+
+.form-address-edit {
+    .message {
+        @apply mt-4;
+    }
+}
+
+.account-nav-title {
+    @apply md:hidden px-2.5 py-3 border-0;
+
+    .title {
+        @apply text-mob-xxl;
+    }
+}
+
+.account-nav-content {
+    @apply p-0;
+}
+
+.actions-toolbar {
+    @apply mt-6 flex items-center;
+}
+
+.orders-history {
+    @apply pb-5 overflow-auto;
+}
+
+#my-orders-table {
+    @apply w-full;
+
+    .table-caption {
+        @apply mb-4 text-xl font-semibold sm:text-mob-xxl text-left;
+    }
+
+    th,
+    td {
+        @apply p-0 pb-1.5 pr-2;
+    }
+
+    th {
+        @apply whitespace-nowrap text-left;
+    }
+
+    .action {
+        @apply mr-1.5 inline-block whitespace-nowrap hover:underline;
+    }
+}
+
+/* Success Page */
+
+.checkout-onepage-success {
+    .page-title-holder {
+        @apply mb-2.75 md:mb-0.75;
+    }
+}

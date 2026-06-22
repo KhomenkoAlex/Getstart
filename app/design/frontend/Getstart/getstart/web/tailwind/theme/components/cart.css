@@ -1,0 +1,17 @@
+/* Cart Page */
+
+.checkout-cart-index {
+    .page-main {
+        @apply mt-3.25 mb-3.75 md:my-6;
+    }
+
+    .page-title-holder {
+        @apply mb-3.75 md:mb-7;
+    }
+}
+
+#shopping-cart-table {
+    .product-image-photo {
+
+    }
+}

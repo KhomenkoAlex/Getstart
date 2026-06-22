@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Checkout\Model\Form\EntityFieldInterface;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var EntityFieldInterface $field */
+/** @var HeroiconsOutline $iconsViewModel */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+$iconsViewModel = $viewModels->require(HeroiconsOutline::class);
+$element = $block->getData('element');
+?>
+<?php if ($element): ?>
+    <div class="flex gap-2 items-center tooltip"
+         x-data="{ tooltipVisible: false }"
+         role="tooltip"
+    >
+        <div x-on:mouseenter.self="tooltipVisible = true"
+             x-on:mouseleave.self="tooltipVisible = false"
+             x-on:click.outside.away="tooltipVisible = false"
+             class="relative hover:cursor-pointer"
+        >
+            <?= $iconsViewModel->questionMarkCircleHtml('w-6 h-6 transition-all duration-300 text-mainBlack hover:text-mainColor1 icon') ?>
+
+            <template x-if="tooltipVisible">
+                <div class="absolute right-0 pt-3 pointer-events-none w-80 z-10">
+                    <div class="px-3 py-2 bg-mainColor2 relative rounded-md">
+                        <div class="h-3 w-3 bg-mainColor2 rotate-45 transform origin-bottom-left absolute right-2.5 -top-3"></div>
+                        <?= $escaper->escapeHtml(__($element->getTooltip())) ?>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+<?php endif ?>

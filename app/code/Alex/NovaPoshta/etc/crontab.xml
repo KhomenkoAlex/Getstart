@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="novaposhta_city_update" instance="Alex\NovaPoshta\Cron\UpdateNpCities" method="run">
+            <schedule>30 0 * * *</schedule>
+        </job>
+        <job name="novaposhta_office_update" instance="Alex\NovaPoshta\Cron\UpdateNpOffices" method="run">
+            <schedule>30 1 * * *</schedule>
+        </job>
+    </group>
+</config>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../../Backend/etc/menu.xsd">
+    <menu>
+        <add id="Fluid_PaymentIcon::collection" title="Payment Icons" module="Fluid_PaymentIcon" parent="Magento_Backend::content"
+             sortOrder="30" resource="Fluid_PaymentIcon::collection"/>
+        <add id="Fluid_PaymentIcon::collection_list" title="Payment Icon" module="Fluid_PaymentIcon" sortOrder="10" parent="Fluid_PaymentIcon::collection"
+             action="fluid_paymenticon/paymenticon/index" resource="Fluid_PaymentIcon::collection_list"/>
+    </menu>
+</config>

@@ -1,0 +1,78 @@
+# Logfile created on 2023-01-13 15:57:08 +0200 by logger.rb/v1.4.2
+  INFO ---------------------------------------------------------------------------
+  INFO START 2023-01-13 15:57:08 +0200 cap staging deploy
+  INFO ---------------------------------------------------------------------------
+ DEBUG [bfec218b] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [bfec218b] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [bfec218b] Finished in 1.590 seconds with exit status 1 (failed).
+  WARN [0;31mSkipping pending changes check on 157.245.32.51 (no REVISION file found)[0m
+ DEBUG [f2bdc0fc] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [f2bdc0fc] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [f2bdc0fc] Finished in 0.203 seconds with exit status 1 (failed).
+  INFO [6f173cd9] Running /usr/bin/env mkdir -p /tmp as master_hncwhhuwsz@157.245.32.51
+ DEBUG [6f173cd9] Command: /usr/bin/env mkdir -p /tmp
+  INFO [6f173cd9] Finished in 0.207 seconds with exit status 0 (successful).
+ DEBUG Uploading /tmp/git-ssh-79d6d03a745f1522a204.sh 0.0%
+  INFO Uploading /tmp/git-ssh-79d6d03a745f1522a204.sh 100.0%
+  INFO [09b59335] Running /usr/bin/env chmod 700 /tmp/git-ssh-79d6d03a745f1522a204.sh as master_hncwhhuwsz@157.245.32.51
+ DEBUG [09b59335] Command: /usr/bin/env chmod 700 /tmp/git-ssh-79d6d03a745f1522a204.sh
+  INFO [09b59335] Finished in 0.292 seconds with exit status 0 (successful).
+  INFO [b207f27f] Running /usr/bin/env git ls-remote git@example.com:me/my_repo.git HEAD as master_hncwhhuwsz@157.245.32.51
+ DEBUG [b207f27f] Command: ( export GIT_ASKPASS="/bin/echo" GIT_SSH="/tmp/git-ssh-79d6d03a745f1522a204.sh" ; /usr/bin/env git ls-remote git@example.com:me/my_repo.git HEAD )
+  INFO ---------------------------------------------------------------------------
+  INFO START 2023-01-13 15:59:19 +0200 cap staging deploy
+  INFO ---------------------------------------------------------------------------
+ DEBUG [f72f00bd] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [f72f00bd] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [f72f00bd] Finished in 1.366 seconds with exit status 1 (failed).
+  WARN [0;31mSkipping pending changes check on 157.245.32.51 (no REVISION file found)[0m
+ DEBUG [e39a34e5] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [e39a34e5] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [e39a34e5] Finished in 0.205 seconds with exit status 1 (failed).
+  INFO [a3860a24] Running /usr/bin/env mkdir -p /tmp as master_hncwhhuwsz@157.245.32.51
+ DEBUG [a3860a24] Command: /usr/bin/env mkdir -p /tmp
+  INFO [a3860a24] Finished in 0.612 seconds with exit status 0 (successful).
+ DEBUG Uploading /tmp/git-ssh-a54366f8b5b112d50e5c.sh 0.0%
+  INFO Uploading /tmp/git-ssh-a54366f8b5b112d50e5c.sh 100.0%
+  INFO [32e97107] Running /usr/bin/env chmod 700 /tmp/git-ssh-a54366f8b5b112d50e5c.sh as master_hncwhhuwsz@157.245.32.51
+ DEBUG [32e97107] Command: /usr/bin/env chmod 700 /tmp/git-ssh-a54366f8b5b112d50e5c.sh
+  INFO [32e97107] Finished in 0.317 seconds with exit status 0 (successful).
+  INFO [45b5be41] Running /usr/bin/env git ls-remote git@github.com:FluidDigitalGit/Wolvende.git HEAD as master_hncwhhuwsz@157.245.32.51
+ DEBUG [45b5be41] Command: ( export GIT_ASKPASS="/bin/echo" GIT_SSH="/tmp/git-ssh-a54366f8b5b112d50e5c.sh" ; /usr/bin/env git ls-remote git@github.com:FluidDigitalGit/Wolvende.git HEAD )
+ DEBUG [45b5be41] 	Warning: Permanently added 'github.com,140.82.121.3' (ECDSA) to the list of known hosts.
+ DEBUG [45b5be41] 	git@github.com: Permission denied (publickey).
+ DEBUG [45b5be41] 	fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+  INFO ---------------------------------------------------------------------------
+  INFO START 2023-01-13 16:02:29 +0200 cap staging deploy
+  INFO ---------------------------------------------------------------------------
+ DEBUG [7fe6f03d] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [7fe6f03d] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [7fe6f03d] Finished in 1.880 seconds with exit status 1 (failed).
+  WARN [0;31mSkipping pending changes check on 157.245.32.51 (no REVISION file found)[0m
+ DEBUG [179906ea] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as master_hncwhhuwsz@157.245.32.51
+ DEBUG [179906ea] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]
+ DEBUG [179906ea] Finished in 0.330 seconds with exit status 1 (failed).
+  INFO [d924451f] Running /usr/bin/env mkdir -p /tmp as master_hncwhhuwsz@157.245.32.51
+ DEBUG [d924451f] Command: /usr/bin/env mkdir -p /tmp
+  INFO [d924451f] Finished in 0.260 seconds with exit status 0 (successful).
+ DEBUG Uploading /tmp/git-ssh-1c9bfd9d27167699bddf.sh 0.0%
+  INFO Uploading /tmp/git-ssh-1c9bfd9d27167699bddf.sh 100.0%
+  INFO [9de242b4] Running /usr/bin/env chmod 700 /tmp/git-ssh-1c9bfd9d27167699bddf.sh as master_hncwhhuwsz@157.245.32.51
+ DEBUG [9de242b4] Command: /usr/bin/env chmod 700 /tmp/git-ssh-1c9bfd9d27167699bddf.sh
+  INFO [9de242b4] Finished in 0.520 seconds with exit status 0 (successful).
+  INFO [6196a04a] Running /usr/bin/env git ls-remote git@github.com:FluidDigitalGit/Wolvende.git HEAD as master_hncwhhuwsz@157.245.32.51
+ DEBUG [6196a04a] Command: ( export GIT_ASKPASS="/bin/echo" GIT_SSH="/tmp/git-ssh-1c9bfd9d27167699bddf.sh" ; /usr/bin/env git ls-remote git@github.com:FluidDigitalGit/Wolvende.git HEAD )
+ DEBUG [6196a04a] 	Warning: Permanently added the ECDSA host key for IP address '140.82.121.4' to the list of known hosts.
+ DEBUG [6196a04a] 	git@github.com: Permission denied (publickey).
+ DEBUG [6196a04a] 	fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+  INFO ---------------------------------------------------------------------------
+  INFO START 2023-01-13 16:10:15 +0200 cap staging deploy
+  INFO ---------------------------------------------------------------------------
+ DEBUG [92558aa2] Running [ -f /applications/dccghuddga/public_html/current/REVISION ] as accounts@wolvende.com@157.245.32.51
+ DEBUG [92558aa2] Command: [ -f /applications/dccghuddga/public_html/current/REVISION ]

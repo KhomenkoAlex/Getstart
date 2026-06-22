@@ -1,0 +1,17 @@
+<?php declare(strict_types=1);
+
+use Magento\Checkout\Block\Registration;
+use Magento\Framework\Escaper;
+
+/** @var Registration $block */
+/** @var Escaper $escaper */
+?>
+<div class="container p-0 pt-4.25">
+    <p class="mb-1.75"><?= $escaper->escapeHtml(__('You can track your order status by creating an account.')) ?></p>
+    <p class="mb-1.75"><?= $escaper->escapeHtml(__('Email Address:')) ?> <?= $escaper->escapeHtml($block->getEmailAddress()) ?></p>
+    <div class="my-4">
+        <a class="btn btn-secondary inline-block max-sm:text-center max-sm:w-full" href="<?= $escaper->escapeUrl($block->getCreateAccountUrl()) ?>">
+            <span><?= $escaper->escapeHtml(__('Create Account')) ?></span>
+        </a>
+    </div>
+</div>

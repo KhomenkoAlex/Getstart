@@ -1,0 +1,21 @@
+<?php
+
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Info;
+use Magento\Wishlist\Model\Item;
+
+/** @var Info $block */
+/** @var Escaper $escaper */
+
+/** @var Item $item */
+$item = $block->getItem();
+$product = $item->getProduct();
+?>
+<span class="product-item-name font-bold text-xl bg-mainColor2 rounded-t-3px p-2.5 pb-3">
+    <a href="<?= $escaper->escapeUrl($block->getProductUrl($item)) ?>"
+       title="<?= $escaper->escapeHtmlAttr($product->getName()) ?>"
+       class="product-item-link
+              hover:underline">
+        <?= $escaper->escapeHtml($product->getName()) ?>
+    </a>
+</span>

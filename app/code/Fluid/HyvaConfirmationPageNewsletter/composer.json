@@ -1,0 +1,23 @@
+{
+    "name": "fluid/hyva-minicart-newsletter",
+    "description": "Fluid MiniCart Newsletter module for Hyva theme",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "authors": [
+        {
+            "name": "Alex Khomenko",
+            "email": "alexk@fluidcommerce.co.uk"
+        }
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Fluid\\HyvaConfirmationPageNewsletter\\": ""
+        }
+    },
+    "require": {
+        "hyva-themes/magento2-theme-module": "*"
+    }
+}

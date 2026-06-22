@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Catalog\Helper\Output as CatalogOutputHelper;
+use Magento\Catalog\Block\Product\View\Attributes;
+use Magento\Catalog\Model\Product;
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundHelper
+
+/** @var Escaper $escaper */
+/** @var CatalogOutputHelper $output */
+/** @var Attributes $block */
+
+
+/** @var CatalogOutputHelper $catalogOutputHelper */
+$catalogOutputHelper = $this->helper(CatalogOutputHelper::class);
+
+/** @var Product $product */
+$product = $block->getProduct();
+?>
+
+<?php if ($attributes = $block->getAdditionalData()): ?>
+    <?php foreach ($attributes as $attribute): ?>
+        <?php if ($attribute['code'] === 'sku'): ?>
+            <div class="absolute z-10 left-0 top-0 py-1.5 px-2.5 bg-white bg-opacity-80 font-bold" itemprop="model">
+                <?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']) ?>
+            </div>
+        <?php elseif ($attribute['code'] === 'manufacturer'): ?>
+            <?php
+                $brandCode = strtolower(str_replace(" ", "-",$catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code'])));
+                $brandUrl = 'images/brands-logo/' . $brandCode . '-logo.png';
+            ?>
+
+            <div class="brand-logo absolute right-0 bottom-0 z-10 text-center font-bold text-mainColor1 p-2 bg-white bg-opacity-80 w-150px max-w-33% pointer-events-none">
+                <img class="max-h-90px"
+                     src="<?php echo $this->getViewFileUrl($brandUrl); ?>"
+                     alt="<?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']) ?>">
+            </div>
+            <span class="hidden" itemprop="manufacturer" ><?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $attribute['value'], $attribute['code']) ?></span>
+        <?php endif;?>
+    <?php endforeach; ?>
+<?php endif;?>

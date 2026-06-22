@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles" />
+    <update handle="amazon_header"/>
+    <body>
+        <referenceContainer name="page.main.actions">
+            <block class="Amazonfulfillment\AmazonMCF\Block\Adminhtml\Index" name="add-store" after="store_switcher" template="Amazonfulfillment_AmazonMCF::add-store.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="content">
+            <block class="Amazonfulfillment\AmazonMCF\Block\Adminhtml\Index" name="amazonmcf-setup" template="Amazonfulfillment_AmazonMCF::index.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

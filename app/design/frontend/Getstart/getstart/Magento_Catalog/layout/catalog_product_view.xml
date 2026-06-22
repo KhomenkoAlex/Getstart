@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<page layout="1column" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product.info">
+            <block class="Magento\Catalog\Block\Product\View\Attributes" name="product.info.attributes"
+                   template="Magento_Catalog::product/view/info-attributes.phtml"/>
+        </referenceBlock>
+        <referenceBlock name="product.media">
+            <block class="Magento\Catalog\Block\Product\View\Attributes" name="product.media.attributes"
+                   template="Magento_Catalog::product/view/product-subinfo.phtml"/>
+        </referenceBlock>
+        <referenceBlock name="description">
+            <arguments>
+                <argument name="sort_order" xsi:type="number">20</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.detail.page">
+            <block class="Magento\Catalog\Block\Product\View\Attributes" name="product.additional.info"
+                   template="Magento_Catalog::product/view/product-additional.phtml"/>
+            <block class="Magento\Cms\Block\Block" name="benefits_block">
+                <arguments>
+                    <argument name="block_id" xsi:type="string">benefits-block</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <move element="page.main.title" destination="columns.top" as="product.title" />
+    </body>
+</page>

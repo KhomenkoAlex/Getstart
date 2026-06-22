@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Fluid\ProductAlert\Api\ProductAlertStockRepositoryInterface"
+                type="Fluid\ProductAlert\Model\ProductAlertStockRepository"/>
+    <type name="Magento\Customer\Helper\View">
+        <plugin name="FluidProductAlertCustomerViewHelper" type="Fluid\ProductAlert\Plugin\Customer\Helper\View"/>
+    </type>
+    <type name="Magento\ProductAlert\Block\Email\Stock">
+        <arguments>
+            <argument name="data" xsi:type="array">
+                <item name="template" xsi:type="string">Fluid_ProductAlert::email/stock.phtml</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\ProductAlert\Model\EmailFactory">
+        <arguments>
+            <argument name="instanceName" xsi:type="string">Fluid\ProductAlert\Model\Email</argument>
+        </arguments>
+    </type>
+</config>

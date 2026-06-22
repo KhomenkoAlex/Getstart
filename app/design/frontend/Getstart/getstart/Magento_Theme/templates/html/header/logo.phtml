@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Theme\Block\Html\Header\Logo;
+use Hyva\Theme\ViewModel\Logo\LogoSizeResolver;
+
+/** @var Logo $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var LogoSizeResolver $logoSizeResolver */
+
+$storeName = $block->getThemeName() ?: $block->getLogoAlt();
+
+$logoSizeResolver = $viewModels->require(LogoSizeResolver::class);
+$logoWidth = $logoSizeResolver && $logoSizeResolver->getWidth()
+    ? $logoSizeResolver->getWidth()
+    : $block->getLogoWidth();
+$logoHeight = $logoSizeResolver && $logoSizeResolver->getHeight()
+    ? $logoSizeResolver->getHeight()
+    : $block->getLogoHeight();
+
+/** @var \Hyva\Theme\ViewModel\Logo\LogoPathResolver $logoPathResolver */
+$logoPathResolver = $block->getData('logoPathResolver');
+$logoSrc = $logoPathResolver && method_exists($logoPathResolver, 'getLogoSrc')
+    ? $logoPathResolver->getLogoSrc($block->getData('logo_file'))
+    : $block->getLogoSrc();
+?>
+<div class="logo-block max-md:grow md:pr-6.5 sm:w-auto max-xsm:max-w-155px">
+    <a class="logo flex items-center justify-center text-xl font-medium tracking-wide text-gray-800
+        no-underline hover:no-underline font-title"
+       href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"
+       title="<?= $escaper->escapeHtmlAttr($storeName) ?>"
+       aria-label="store logo">
+        <img src="<?= $escaper->escapeUrl($logoSrc) ?>"
+             title="<?= $escaper->escapeHtmlAttr($block->getLogoAlt()) ?>"
+             alt="<?= $escaper->escapeHtmlAttr($block->getLogoAlt()) ?>"
+            <?= $logoWidth ?
+                'width="' . $escaper->escapeHtmlAttr($logoWidth) . '"' :
+                'width="215"' ?>
+            <?= $logoHeight ?
+                'height="' . $escaper->escapeHtmlAttr($logoHeight) . '"' :
+                'height="41"' ?>
+        />
+        <?= $escaper->escapeHtml($storeName) ?>
+    </a>
+</div>

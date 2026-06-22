@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+use Hyva\Checkout\ViewModel\Navigation;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+$viewModel = $viewModels->require(Navigation::class);
+$next = $viewModel->getConfig()->getStepAfter();
+?>
+<?php if ($next === null): ?>
+    <button type="button"
+            class="btn btn-primary w-full checkout py-2.5"
+            x-spread="buttonPlaceOrder()"
+            x-bind="buttonPlaceOrder()"
+    >
+        <?= $escaper->escapeHtml(__('Place Order')) ?>
+    </button>
+<?php endif ?>

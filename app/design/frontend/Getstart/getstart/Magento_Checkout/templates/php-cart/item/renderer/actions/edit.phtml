@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit;
+use Magento\Framework\Escaper;
+
+/** @var Edit $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsSolid $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+<?php if ($block->isProductVisibleInSiteVisibility()): ?>
+    <a class="action action-edit transition-all -mt-px
+              hover:text-mainColor1"
+       href="<?= $escaper->escapeUrl($block->getConfigureUrl()) ?>"
+       title="<?= $escaper->escapeHtmlAttr(__('Edit item parameters')) ?>"
+       aria-label="<?= $escaper->escapeHtmlAttr(__('Edit item parameters')) ?>"
+    >
+        <?= $heroicons->wolvendePencilHtml('max-md:w-5', 24, 24); ?>
+        <span class="sr-only"><?= $escaper->escapeHtml(__('Edit')) ?></span>
+    </a>
+<?php endif ?>

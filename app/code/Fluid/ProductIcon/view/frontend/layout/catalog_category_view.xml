@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<page layout="3columns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="product_list_item">
+            <action method="setTemplate" ifconfig="fluid_product_labels/settings/enabled">
+                <argument name="template" xsi:type="string">Fluid_ProductIcon::product/list/item.phtml</argument>
+            </action>
+            <block class="Magento\Catalog\Block\Product\AbstractProduct" name="product.icons.catalog" as="product_icons_catalog"
+                   template="Fluid_ProductIcon::product/list/product_icons_catalog.phtml" ifconfig="fluid_product_labels/settings/enabled" />
+        </referenceBlock>
+    </body>
+</page>

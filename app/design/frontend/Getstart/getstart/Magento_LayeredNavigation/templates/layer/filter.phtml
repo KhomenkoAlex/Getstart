@@ -1,0 +1,41 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\LocaleFormatter;
+use Magento\Catalog\Helper\Data;
+use Magento\Framework\Escaper;
+use Magento\LayeredNavigation\Block\Navigation\FilterRenderer;
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundHelper
+
+/** @var FilterRenderer $block */
+/** @var Escaper $escaper */
+/** @var LocaleFormatter $localeFormatter */
+
+$catalogHelper = $this->helper(Data::class);
+
+/** @var array $filterItems */
+?>
+<?php foreach ($filterItems as $filterItem): ?>
+    <?php if ($filterItem->getCount() > 0): ?>
+        <a href="<?= $escaper->escapeUrl($filterItem->getUrl()) ?>"
+           class="flex justify-between py-1
+                  transition-all duration-300
+                  hover:text-mainColor1">
+            <span><?= /* @noEscape */ $filterItem->getLabel() ?></span>
+            <?php if ($catalogHelper->shouldDisplayProductCountOnLayer()): ?>
+                <span class="count">(<?= /* @noEscape */ $localeFormatter->formatNumber((int)$filterItem->getCount()) ?>)</span>
+            <?php endif; ?>
+        </a>
+    <?php else: ?>
+        <span class="flex justify-between py-1
+                     transition-all duration-300
+                     hover:text-mainColor1">
+                <span><?= /* @noEscape */ $filterItem->getLabel() ?></span>
+            <?php if ($catalogHelper->shouldDisplayProductCountOnLayer()): ?>
+                <span class="count">(<?= /* @noEscape */ $localeFormatter->formatNumber((int)$filterItem->getCount()) ?>)</span>
+            <?php endif; ?>
+        </span>
+    <?php endif; ?>
+<?php endforeach ?>

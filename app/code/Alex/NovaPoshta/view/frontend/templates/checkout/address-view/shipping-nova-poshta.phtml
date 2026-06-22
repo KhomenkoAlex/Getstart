@@ -1,0 +1,172 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Checkout\ViewModel\Checkout\AddressView\AddressListInterface;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\Modal;
+use Magento\Customer\Api\Data\AddressInterface;
+use Magento\Customer\Api\Data\AddressSearchResultsInterface;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Checkout\Magewire\Checkout\AddressView\ShippingDetails\AddressList as Magewire;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Magewire $magewire */
+/** @var AddressSearchResultsInterface $shippingAddressList */
+/** @var AddressInterface $shippingAddress */
+/** @var HeroiconsOutline $heroiconsViewModel */
+/** @var Escaper $escaper */
+/** @var AddressListInterface $addressList */
+
+/** @var \Alex\NovaPoshta\ViewModel\NovaPoshta $viewModel */
+
+$viewModel = $viewModels->require( Alex\NovaPoshta\ViewModel\NovaPoshta::class);
+
+?>
+
+<script>
+    'use strict';
+
+    function initNovaPoshta() {
+        return {
+            changeRegion: function (value, entity_code) {
+                let isContentLoaded = false
+                window.fetch(`${BASE_URL}novaposhta/region/save/region/` + value)
+                    .then(response => response.text())
+                    .then(content => {
+                        isContentLoaded = true
+                        document.getElementById("shipping-warehouse-city").innerHTML = content;
+                        // hyva.replaceDomElement('#shipping-warehouse-city', "<option>test</option>")
+                    })
+                    .catch(console.error)
+                console.log("Hi");
+                console.log(value);
+
+
+
+            },
+            changeCity: function (value, entity_code) {
+                let isContentLoaded = false
+                window.fetch(`${BASE_URL}novaposhta/city/save/city/` + value)
+                    .then(response => response.text())
+                    .then(content => {
+                        isContentLoaded = true
+                        document.getElementById("shipping-warehouse-office").innerHTML = content;
+                        // hyva.replaceDomElement('#shipping-warehouse-office', content)
+                    })
+                    .catch(console.error)
+                console.log("Hi");
+                console.log(value);
+            },
+            changeOffice: function (target, entity_code) {
+                let isContentLoaded = false;
+                let value = target.value;
+                let name = target.selectedOptions[0].innerText;
+
+                window.fetch(`${BASE_URL}novaposhta/office/save/office/` + name)
+                    .then(response => response.text())
+                    .then(content => {
+                        isContentLoaded = true
+                        hyva.replaceDomElement('#dom-element-id', content)
+                    })
+                    .catch(console.error)
+                console.log("Hi");
+                console.log(value);
+            }
+        }
+    }
+
+    const shippingMethod = (event) => {
+        // event.detail.data contains the entire sectionData
+        const methodCode = event.detail.method;
+
+        console.log('my test');
+        console.log(methodCode);
+
+    };
+    window.addEventListener('checkout:shipping:method-activate', event => shippingMethod(event));
+</script>
+
+<?php
+
+$regions = $viewModel->getRegions();
+$cities = $viewModel->getCities();
+$offices = [];
+
+?>
+
+
+
+<div x-data="initNovaPoshta()" class="col-span-12 field-wrapper field-type-select field field-reserved field-warehouse md:col-span-6" wire:key="field-wrapper-shipping-address-warehouse">
+    <div class="block font-medium text-gray-700 required">
+        <label for="shipping-warehouse-region" class="label label-warehouse_region">
+            <span>Warehouse Region</span>
+        </label>
+        <div class="flex items-center gap-4">
+            <select id="shipping-warehouse-region"
+                    type="select"
+                    name="warehouse_region"
+                    data-form="shipping"
+                    data-attribute="warehouse_region"
+                    class="block w-full form-input renderer-select warehouse_region"
+                    data-order="20"
+                    data-attribute-address="true"
+                    data-magewire-is-valid="1"
+                    @change="changeRegion($event.target.value, 'region')"
+            >
+                <?php foreach ($regions as $region): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($region['value']) ?>"><?= $region['label'] ?></option>
+                <?php endforeach ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="block font-medium text-gray-700 required">
+        <label for="shipping-warehouse-city" class="label label-warehouse_city">
+    <span>Warehouse City</span>
+        </label>
+        <div class="flex items-center gap-4">
+            <select id="shipping-warehouse-city"
+                    type="select"
+                    name="warehouse_city"
+                    data-form="shipping"
+                    data-attribute="warehouse_city"
+                    class="block w-full form-input renderer-select warehouse_city"
+                    data-order="20"
+                    data-attribute-address="true"
+                    data-magewire-is-valid="1"
+                    @change="changeCity($event.target.value, 'city')"
+            >
+                <?php foreach ($cities as $city): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($city['value']) ?>"><?= $city['label'] ?></option>
+                <?php endforeach ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="block font-medium text-gray-700 required">
+        <label for="shipping-warehouse-office" class="label label-warehouse_office">
+            <span>Warehouse Office</span>
+        </label>
+        <div class="flex items-center gap-4">
+            <select id="shipping-warehouse-office"
+                    type="select"
+                    name="warehouse_office"
+                    data-form="shipping"
+                    data-attribute="warehouse_office"
+                    class="block w-full form-input renderer-select warehouse_office"
+                    data-order="20"
+                    data-attribute-address="true"
+                    data-magewire-is-valid="1"
+                    @change="changeOffice($event.target, 'office')"
+            >
+                <?php foreach ($offices as $office): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($office['value']) ?>"><?= $office['label'] ?></option>
+                <?php endforeach ?>
+            </select>
+        </div>
+    </div>
+</div>

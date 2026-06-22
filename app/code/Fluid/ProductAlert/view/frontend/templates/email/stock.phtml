@@ -1,0 +1,63 @@
+<?php
+
+// phpcs:disable Generic.Files.LineLength
+
+/** @var \Fluid\ProductAlert\Block\Email\Stock $block */
+/** @var \Fluid\ProductAlert\ViewModel\Stock $viewModel */
+/** @var \Magento\Framework\Escaper $escaper */
+
+$viewModel = $block->getData('view_model');
+$productParents = $block->getData('product_parents') ?? [];
+$imageHelper = $this->helper('Magento\Catalog\Helper\Image');
+?>
+<?php if ($products = $block->getProducts()): ?>
+    <table class="email-items">
+        <tbody>
+            <?php foreach ($products as $simple): ?>
+                <?php
+                    $configurable = $block->getConfigurableProductBySimpleId((int) $simple->getId());
+                    $product = $configurable ?? $simple;
+                ?>
+                <tr>
+                    <td class="col" colspan="2">
+                        <div class="row center">
+                            <p><?= $escaper->escapeHtml(__("The item %1 in size %2 is now available.", $product->getName(), $simple->getAttributeText('product_size'))); ?></p>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding-right: 15px;" class="col image">
+                        <div class="pim-image">
+                            <img src="<?= $imageHelper->init($product, 'product_page_image_small')
+                                ->setImageFile($product->getSmallImage())
+                                ->resize(175)
+                                ->getUrl();
+                            ?>" alt="<?= $product->getName()?>">
+                        </div>
+                    </td>
+                    <td class="item-info">
+                        <p style="font-weight:bold;" class="product-name">
+                            <?= $escaper->escapeHtml($product->getName()); ?>
+                        </p>
+                        <?= $viewModel->getItemOptionsHtml($simple, $configurable); ?>
+                        <div style="font-size: 0.8rem;" class="item-price">
+                            <?= $viewModel->getProductPriceHtml($simple, ['zone' => \Magento\Framework\Pricing\Render::ZONE_EMAIL]); ?>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="buttons uppercase center" colspan="2">
+                        <a style="display: inline-block; background: #000; color: #fff; padding: 0.5rem 2.25rem; font-size: 1rem; line-height: 1.275rem; text-transform: uppercase;" href="<?= $escaper->escapeUrl($product->getProductUrl()); ?>" class="button" target="_blank"><?= $escaper->escapeHtml(__("Shop now")); ?></a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <div style="padding-top: 15px;" class="row center">
+        <p><?= $escaper->escapeHtml(__("Don't miss it!")); ?></p>
+    </div>
+    <div class="center">
+        <p><?= $escaper->escapeHtml(__("Have a nice day")); ?></p>
+        <p><?= $escaper->escapeHtml(__("The %1 team", $viewModel->getStoreName())); ?></p>
+    </div>
+<?php endif; ?>

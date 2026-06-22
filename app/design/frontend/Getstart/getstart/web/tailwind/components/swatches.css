@@ -1,0 +1,27 @@
+.catalog-product-view {
+    .swatch-attribute {
+        .swatch-attribute-options {
+            .swatch-option {
+                @apply mr-1.5 last:mr-0 mb-0.75 px-4 min-w-75px h-44px sm:h-50px 2xl:min-w-88px md:mr-4 xl:mr-8.5 2xl:mr-13.5;
+            }
+        }
+    }
+}
+
+.swatch-attribute {
+    .swatch-attribute-options {
+        @apply flex flex-row flex-wrap;
+
+        .swatch-option {
+            @apply mx-1.5 mb-0.75 px-4 h-33px sm:h-44px justify-center !bg-cover md:mr-4 xl:mx-3 2xl:mx-4;
+
+            &.text-swatch {
+                @apply border-wolvendeGray;
+
+                &.swatch-active {
+                    @apply border-wolvendeGold;
+                 }
+             }
+        }
+    }
+}

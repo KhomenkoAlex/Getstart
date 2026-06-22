@@ -1,0 +1,88 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\ReCaptcha;
+use Magento\Framework\Escaper;
+use Magento\Newsletter\Block\Subscribe;
+
+/** @var Subscribe $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var ReCaptcha $recaptcha */
+/** @var HeroiconsOutline $heroicons */
+
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+// Do not replace this with $viewModels->require(ReCaptcha::class); that might break the dependency
+// on the Magento_ReCaptchaNewsletter module
+$recaptcha = $block->getData('viewModelRecaptcha');
+?>
+<form class="flex flex-wrap items-center justify-center form subscribe"
+      action="<?= $escaper->escapeUrl($block->getFormActionUrl()) ?>"
+      method="post"
+      x-data="initNewsletterForm()"
+      @submit.prevent="submitForm()"
+      id="newsletter-validate-detail">
+
+    <h2 class="text-xl font-semibold my-2 mr-2 md:mob-xxl md:mr-4.5">
+        <label class="m-0" for="newsletter-subscribe"><?= $escaper->escapeHtml(__('Subscribe to the newsletter')) ?></label>
+    </h2>
+
+    <div class="flex justify-center md:justify-start md:whitespace-nowrap sm:flex-nowrap">
+        <input name="email"
+            type="email"
+            required
+            id="newsletter-subscribe"
+            class="form-input grow flex-1 w-full rounded-l rounded-r-none px-4 py-2 text-base leading-normal transition appearance-none text-grey-800
+                focus:outline-none focus:border-transparent
+                lg:text-xl
+                max-md:px-3 max-md:py-1.5"
+            placeholder="<?= $escaper->escapeHtmlAttr(__('Enter your e-mail')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <?= $recaptcha ? $recaptcha->getInputHtml(ReCaptcha::RECAPTCHA_FORM_ID_NEWSLETTER) : '' ?>
+        <button class="action search btn btn-primary rounded-l-none
+                       max-md:px-2.5 max-md:py-1.5">
+            <?= $escaper->escapeHtml(__('Підписатися')) ?>
+        </button>
+    </div>
+
+    <div>
+        <template x-if="displayErrorMessage">
+            <p class="flex items-center text-red">
+                <span class="inline-block w-8 h-8 mr-3">
+                    <?= $heroicons->exclamationCircleHtml(); ?>
+                </span>
+                <template x-for="errorMessage in errorMessages">
+                    <span x-html="errorMessage"></span>
+                </template>
+            </p>
+        </template>
+    </div>
+</form>
+<div class="w-full">
+    <?= $recaptcha ? $recaptcha->getLegalNoticeHtml(ReCaptcha::RECAPTCHA_FORM_ID_NEWSLETTER) : '' ?>
+</div>
+<script>
+    function initNewsletterForm() {
+        return {
+            errors: 0,
+            hasCaptchaToken: 0,
+            displayErrorMessage: false,
+            errorMessages: [],
+            setErrorMessages(messages) {
+                this.errorMessages = [messages]
+                this.displayErrorMessage = this.errorMessages.length
+            },
+            submitForm() {
+                // Do not rename $form, the variable is expected to be declared in the recaptcha output
+                const $form = document.querySelector('#newsletter-validate-detail');
+                <?= $recaptcha ? $recaptcha->getValidationJsHtml(ReCaptcha::RECAPTCHA_FORM_ID_NEWSLETTER) : '' ?>
+
+                if (this.errors === 0) {
+                    $form.submit();
+                }
+            }
+        }
+    }
+</script>

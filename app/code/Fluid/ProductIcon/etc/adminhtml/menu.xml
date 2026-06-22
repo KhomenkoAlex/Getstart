@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="../../../Backend/etc/menu.xsd">
+    <menu>
+        <add id="Fluid_ProductIcon::collection" title="Product Icons" module="Fluid_ProductIcon" parent="Magento_Catalog::catalog"
+             sortOrder="30" resource="Fluid_ProductIcon::collection"/>
+        <add id="Fluid_ProductIcon::collection_list" title="Product Icon" module="Fluid_ProductIcon" sortOrder="10" parent="Fluid_ProductIcon::collection"
+             action="fluid_producticon/producticon/index" resource="Fluid_ProductIcon::collection_list"/>
+    </menu>
+</config>

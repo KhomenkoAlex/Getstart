@@ -1,0 +1,141 @@
+/* Checkout Page */
+
+.checkout-onepage {
+    form,
+    fieldset {
+        .field {
+            @apply mt-0;
+        }
+
+        .field-wrapper {
+            @apply mb-5.25;
+        }
+    }
+
+    .field-country_id {
+        @apply hidden;
+    }
+
+    .page-header {
+        @apply bg-mainColor1;
+    }
+
+    .header.content {
+        @apply container flex w-full p-4 mx-auto mt-0 items-center text-white max-md:flex-wrap md:px-5 lg:justify-between;
+
+        .logo-block {
+            @apply max-w-none;
+        }
+
+        .logo {
+            @apply justify-start;
+        }
+    }
+
+    .btn-myaccount {
+        @apply ml-auto;
+    }
+
+    .page-main {
+
+    }
+
+    .column-main,
+    .column-center {
+        .title-block {
+            @apply border-b border-mainBorder pb-1 mb-3 sm:pb-2.5 sm:mb-4;
+        }
+    }
+
+    .reward_warning_notification {
+        @apply md:col-span-12;
+    }
+
+    .page-footer {
+        @apply bg-footerGray2 brightness-110 text-white;
+
+        span {
+            @apply text-base mr-3 max-md:w-full max-md:mr-0 max-md:mb-2 max-md:text-center;
+        }
+    }
+
+    .footer.content {
+        @apply container flex items-center justify-between py-2.5 px-5 mx-auto max-md:flex-wrap;
+    }
+
+    .cards-block {
+        @apply max-md:w-full max-md:text-center;
+    }
+
+    .nova-list {
+        > div {
+            @apply border-t-2 border-mainColor2 first:border-t-0 transition-colors duration-300 cursor-pointer px-2 py-1 hover:bg-mainColor2;
+
+            &:empty {
+                @apply hidden;
+             }
+        }
+    }
+
+    #search-dropdown {
+        &.top-position {
+            @apply mt-0 mb-2;
+
+            .search-field-holder {
+                @apply mt-0 mb-2;
+            }
+
+            #search-field {
+                @apply order-1 mb-0;
+            }
+         }
+    }
+    #current-content {
+        > div:not([style="display: none;"]) {
+            ~ .empty-note {
+                @apply hidden;
+            }
+        }
+    }
+}
+
+div#hyva-checkout-main {
+    #quote-summary {
+        > .price-summary {
+            @apply w-full bg-mainColor2 rounded-3px p-5
+                   md:p-4;
+
+            > :not([hidden]) {
+                ~ :not([hidden]) {
+                    @apply mt-0;
+                }
+            }
+
+            .total-segments {
+                .shipping,
+                .tax {
+                    @apply hidden;
+                }
+            }
+        }
+    }
+}
+
+section#payment {
+    @apply mb-6;
+}
+
+.hyva_checkout-index-index {
+    .btn {
+        @apply border-2;
+    }
+
+    .btn-secondary {
+        @apply bg-white border-2 rounded-3px border-mainColor1 text-mainColor1;
+
+        &:hover,
+        &:focus {
+            @apply bg-mainColor1 text-white;
+        }
+    }
+}

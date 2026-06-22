@@ -1,0 +1,171 @@
+<?php
+/**
+ * Hyvä Themes - https://hyva.io
+ * Copyright © Hyvä Themes 2020-present. All rights reserved.
+ * This product is licensed per Magento install
+ * See https://hyva.io/license
+ */
+
+declare(strict_types=1);
+
+// phpcs:disable Magento2.Files.LineLength.MaxExceeded
+
+use Magento\Checkout\Block\Cart\Item\Renderer;
+use Magento\Framework\Escaper;
+
+/** @var Renderer $block */
+/** @var Escaper $escaper */
+/** @var $viewLinkedProduct \Fluid\LinkedCoverProduct\ViewModel\LinkedProduct */
+
+$item = $block->getItem();
+$product = $item->getProduct();
+$isVisibleProduct = $product->isVisibleInSiteVisibility();
+$viewLinkedProduct = $block->getData('viewModel');
+
+$item = $block->getItem();
+$product = $item->getProduct();
+$isVisibleProduct = $product->isVisibleInSiteVisibility();
+
+?>
+<tbody class="cart item bg-white even:bg-container-darker">
+<tr class="item-info align-top flex flex-wrap lg:table-row">
+    <td data-th="<?= $escaper->escapeHtml(__('Item')) ?>" class="col item p-3 sm:p-6 text-left w-full lg:w-auto">
+        <?php if ($block->hasProductUrl()): ?>
+        <a href="<?= $escaper->escapeUrl($block->getProductUrl()) ?>"
+           title="<?= $escaper->escapeHtmlAttr($block->getProductName()) ?>"
+           tabindex="-1"
+           class="product-item-photo shrink-0 inline-block mb-3 align-top">
+            <?php else: ?>
+            <span class="product-item-photo shrink-0 inline-block mb-3 align-top">
+            <?php endif;?>
+            <?= $block->getImage($block->getProductForThumbnail(), 'cart_page_product_thumbnail')
+                ->setTemplate('Magento_Catalog::product/image.phtml')
+                ->toHtml() ?>
+            <?php if ($block->hasProductUrl()): ?>
+        </a>
+    <?php else: ?>
+        </span>
+    <?php endif; ?>
+        <div class="product-item-details grow">
+            <strong class="product-item-name break-all">
+                <?php if ($block->hasProductUrl()): ?>
+                    <a href="<?= $escaper->escapeUrl($block->getProductUrl()) ?>"><?= $escaper->escapeHtml($block->getProductName()) ?></a>
+                <?php else: ?>
+                    <?= $escaper->escapeHtml($block->getProductName()) ?>
+                <?php endif; ?>
+            </strong>
+            <?php if ($options = $block->getOptionList()): ?>
+                <dl class="item-options w-full break-all mt-4 pb-2 text-sm clearfix">
+                    <?php foreach ($options as $option): ?>
+                        <?php $formatedOptionValue = $block->getFormatedOptionValue($option) ?>
+                        <dt class="font-bold float-left clear-left mr-2 mb-2"><?= $escaper->escapeHtml($option['label']) ?>:</dt>
+                        <dd class="float-left">
+                            <?php if (isset($formatedOptionValue['full_view'])): ?>
+                                <?= $escaper->escapeHtml($formatedOptionValue['full_view']) ?>
+                            <?php else: ?>
+                                <?= $escaper->escapeHtml($formatedOptionValue['value'], ['span', 'a']) ?>
+                            <?php endif; ?>
+                        </dd>
+                    <?php endforeach; ?>
+                </dl>
+            <?php endif;?>
+            <?php if ($messages = $block->getMessages()): ?>
+                <?php foreach ($messages as $message): ?>
+                    <div class= "cart item message <?= $escaper->escapeHtmlAttr($message['type']) ?>">
+                        <div><?= $escaper->escapeHtml($message['text']) ?></div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+            <?php $addInfoBlock = $block->getProductAdditionalInformationBlock(); ?>
+            <?php if ($addInfoBlock): ?>
+                <?= $addInfoBlock->setItem($item)->toHtml() ?>
+            <?php endif;?>
+
+            <div class="price-holder flex items-center">
+                <div class="field qty !mt-0 mr-auto">
+                    <div class="control qty">
+                        <label class="m-0" for="cart-<?= $escaper->escapeHtmlAttr($item->getId()) ?>-qty">
+                            <span class="label sr-only"><?= $escaper->escapeHtml(__('Qty')) ?></span>
+                            <input id="cart-<?= $escaper->escapeHtmlAttr($item->getId()) ?>-qty"
+                                   name="cart[<?= $escaper->escapeHtmlAttr($item->getId()) ?>][qty]"
+                                   value="<?= $escaper->escapeHtmlAttr($block->getQty()) ?>"
+                                   type="number"
+                                   size="4"
+                                   step="any"
+                                   title="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>"
+                                   class="qty form-input px-2 py-2 w-20 text-center"
+                                   required="required"
+                                   min="0"
+                                   data-role="cart-item-qty"/>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="price-box">
+                    <?= $block->getRowTotalHtml($item) ?>
+                </div>
+
+                <div class="flex justify-end gap-4 pl-5">
+                    <?= /* @noEscape */ $block->getActions($item) ?>
+                </div>
+            </div>
+        </div>
+    </td>
+
+    <td class="col subtotal p-6 sm:p-6 block w-full lg:w-auto lg:table-cell">
+        <!-- Linked Products START -->
+        <?php if ($viewLinkedProduct->isEnabled()):?>
+            <?php $linkedProducts = $viewLinkedProduct->getLinkedProducts($product) ?>
+            <?php if (!empty($linkedProducts)): ?>
+                <div class="linked-products flex flex-col gap-y-3.5">
+                    <?php foreach ($linkedProducts as $linkedProduct): ?>
+                        <div class="linked-product p-3 sm:p-4 border rounded flex items-start gap-x-3.5 bg-white">
+                            <?php if ($viewLinkedProduct->hasProductUrl($linkedProduct)): ?>
+                            <a href="<?= /* @escapeNotVerified */
+                            $viewLinkedProduct->getProductUrl($linkedProduct) ?>"
+                               title="<?= $block->escapeHtml($linkedProduct->getName()) ?>"
+                               tabindex="-1"
+                               class="linked-product__image w-16 sm:w-32">
+                                <?php else: ?>
+                                <span class="linked-product__image w-16 sm:w-32">
+                        <?php endif; ?>
+                        <?= $viewLinkedProduct->getImage($linkedProduct, 'cart_page_product_thumbnail')->toHtml() ?>
+                        <?php if ($viewLinkedProduct->hasProductUrl($linkedProduct)): ?>
+                            </a>
+                        <?php else: ?>
+                            </span>
+                        <?php endif; ?>
+
+                            <div class="linked-product__details flex-1">
+                                <div class="linked-product__name font-bold pb-1.5">
+                                    <a class="hover:underline" href="<?= $viewLinkedProduct->getProductUrl($linkedProduct) ?>"><?= $block->escapeHtml($linkedProduct->getName()) ?></a>
+                                </div>
+
+                                <div class="linked-product__price text-sm pb-1.5">
+                                    <?php if ($viewLinkedProduct->getNewPrice($linkedProduct) !== ''):?>
+                                        <span class="linked-product__old-price line-through text-slate-800 mr-2.5"><?= $viewLinkedProduct->formatPrice($linkedProduct->getFinalPrice()); ?></span>
+                                        <span class="linked-product__new-price"><?= $viewLinkedProduct->formatPrice($viewLinkedProduct->getNewPrice($linkedProduct)) ?></span>
+                                    <?php else:?>
+                                        <span class="linked-product__new-price"><?= $viewLinkedProduct->formatPrice($linkedProduct->getFinalPrice()); ?></span>
+                                    <?php endif;?>
+                                </div>
+                                <div class="linked-product__view font-bold">
+                                    <a class="underline hover:no-underline" href="<?= $viewLinkedProduct->getProductUrl($linkedProduct) ?>"><?= __('View Info') ?></a>
+                                </div>
+                            </div>
+
+                            <?php $postData = $viewLinkedProduct->getAddToCartPostParams($product, $linkedProduct); ?>
+                            <button class="inline-flex ml-auto xl:mt-0 btn btn-primary tocart"
+                                    data-post='<?php /* @escapeNotVerified */ echo $postData; ?>'
+                                    type="button" title="<?php /* @escapeNotVerified */ echo __('Add') ?>">
+                                <span><?php /* @escapeNotVerified */ echo __('Add') ?></span>
+                            </button>
+                        </div>
+                    <?php endforeach;?>
+                </div>
+            <?php endif;?>
+        <?php endif;?>
+        <!-- Linked Products END -->
+    </td>
+</tr>
+</tbody>

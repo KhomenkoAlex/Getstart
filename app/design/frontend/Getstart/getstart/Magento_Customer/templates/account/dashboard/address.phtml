@@ -1,0 +1,69 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Customer\Block\Account\Dashboard\Address;
+use Magento\Framework\Escaper;
+
+/** @var Address $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+<div class="block block-dashboard-addresses">
+    <div class="block-title my-4 flex justify-between items-center bg-mainColor2 rounded-3px py-4 px-5">
+        <span class="text-xl font-semibold sm:text-mob-xxl block"><?= $escaper->escapeHtml(__('Address Book')) ?></span>
+        <a class="action edit inline-block underline hover:no-underline"
+           href="<?= $escaper->escapeUrl($block->getAddressBookUrl()) ?>"><span><?= $escaper->escapeHtml(
+               __('Manage Addresses')
+           ) ?></span></a>
+    </div>
+    <div class="block-content">
+        <div class="flex flex-wrap justify-between -m-2">
+            <div class="lg:w-1/2 w-full p-2 hidden">
+                <div class="flex sm:flex-row flex-col h-full bg-mainColor2 rounded-3px p-4">
+                    <div class="grow">
+                        <h2 class="text-lg font-semibold title-font font-medium mb-3">
+                            <span><?= $escaper->escapeHtml(__('Default Billing Address')) ?></span>
+                        </h2>
+                        <address>
+                            <?= $block->getPrimaryBillingAddressHtml() ?>
+                        </address>
+                        <a
+                            class="mt-3 w-full inline-flex items-center md:text-sm
+                                hover:text-mainColor1"
+                            href="<?= $escaper->escapeUrl($block->getPrimaryBillingAddressEditUrl()) ?>"
+                            data-ui-id="default-billing-edit-link"><span><?= $escaper->escapeHtml(
+                                __('Edit Address')
+                            ) ?></span>
+                            <?= $heroicons->arrowRightHtml('ml-2', 16, 16); ?>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full p-2 lg:w-full">
+                <div class="flex sm:flex-row flex-col h-full bg-mainColor2 rounded-3px p-4">
+                    <div class="grow">
+                        <h2 class="text-lg font-semibold title-font font-medium mb-3">
+                            <span><?= $escaper->escapeHtml(__('Default Shipping Address')) ?></span>
+                        </h2>
+                        <address>
+                            <?= $block->getPrimaryShippingAddressHtml() ?>
+                        </address>
+                        <a
+                            class="mt-3 w-full inline-flex items-center md:text-sm
+                                hover:text-mainColor1"
+                            href="<?= $escaper->escapeUrl($block->getPrimaryShippingAddressEditUrl()) ?>"
+                            data-ui-id="default-billing-edit-link"><span><?= $escaper->escapeHtml(
+                                __('Edit Address')
+                            ) ?></span>
+                            <?= $heroicons->arrowRightHtml('ml-2', 16, 16); ?>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

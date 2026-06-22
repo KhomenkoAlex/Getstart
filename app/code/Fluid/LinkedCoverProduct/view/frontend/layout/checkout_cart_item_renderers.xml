@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.item.renderers">
+            <block class="Magento\Checkout\Block\Cart\Item\Renderer" name="checkout.cart.item.renderers.default.linked.product" as="default" template="Fluid_LinkedCoverProduct::php-cart/item/default.phtml">
+                <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions" name="checkout.cart.item.renderers.default.actions.linked.product" as="actions">
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit" name="checkout.cart.item.renderers.default.actions.edit.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/edit.phtml"/>
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove" name="checkout.cart.item.renderers.default.actions.remove.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/remove.phtml"/>
+                </block>
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Fluid\LinkedCoverProduct\ViewModel\LinkedProduct</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Checkout\Block\Cart\Item\Renderer" name="checkout.cart.item.renderers.simple.linked" as="simple" template="Fluid_LinkedCoverProduct::php-cart/item/default.phtml">
+                <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions" name="checkout.cart.item.renderers.simple.actions.linked.product" as="actions">
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit" name="checkout.cart.item.renderers.simple.actions.edit.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/edit.phtml"/>
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove" name="checkout.cart.item.renderers.simple.actions.remove.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/remove.phtml"/>
+                </block>
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Fluid\LinkedCoverProduct\ViewModel\LinkedProduct</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Bundle\Block\Checkout\Cart\Item\Renderer" name="checkout.cart.item.renderers.bundle.linked" as="bundle" template="Fluid_LinkedCoverProduct::php-cart/item/default.phtml">
+                <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions" name="checkout.cart.item.renderers.bundle.actions.linked.product" as="actions">
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit" name="checkout.cart.item.renderers.bundle.actions.edit.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/edit.phtml"/>
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove" name="checkout.cart.item.renderers.bundle.actions.remove.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/remove.phtml"/>
+                </block>
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Fluid\LinkedCoverProduct\ViewModel\LinkedProduct</argument>
+                </arguments>
+            </block>
+            <block class="Magento\Checkout\Block\Cart\Item\Renderer" name="checkout.cart.item.renderers.virtual.linked" as="virtual" template="Fluid_LinkedCoverProduct::php-cart/item/default.phtml">
+                <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions" name="checkout.cart.item.renderers.virtual.actions.linked.product" as="actions">
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit" name="checkout.cart.item.renderers.virtual.actions.edit.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/edit.phtml"/>
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove" name="checkout.cart.item.renderers.virtual.actions.remove.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/remove.phtml"/>
+                </block>
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Fluid\LinkedCoverProduct\ViewModel\LinkedProduct</argument>
+                </arguments>
+            </block>
+            <block class="Magento\ConfigurableProduct\Block\Cart\Item\Renderer\Configurable" name="checkout.cart.item.renderers.configurable.linked" as="configurable" template="Fluid_LinkedCoverProduct::php-cart/item/default.phtml">
+                <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions" name="checkout.cart.item.renderers.configurable.actions.linked.product" as="actions">
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Edit" name="checkout.cart.item.renderers.configurable.actions.edit.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/edit.phtml"/>
+                    <block class="Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove" name="checkout.cart.item.renderers.configurable.actions.remove.linked.product" template="Magento_Checkout::php-cart/item/renderer/actions/remove.phtml"/>
+                </block>
+                <arguments>
+                    <argument name="viewModel" xsi:type="object">Fluid\LinkedCoverProduct\ViewModel\LinkedProduct</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+
+        <referenceBlock name="checkout.cart.item.renderers.default" remove="true"/>
+        <referenceBlock name="checkout.cart.item.renderers.simple" remove="true"/>
+        <referenceBlock name="checkout.cart.item.renderers.bundle" remove="true"/>
+        <referenceBlock name="checkout.cart.item.renderers.virtual" remove="true"/>
+        <referenceBlock name="checkout.cart.item.renderers.configurable" remove="true"/>
+    </body>
+</page>
+
+

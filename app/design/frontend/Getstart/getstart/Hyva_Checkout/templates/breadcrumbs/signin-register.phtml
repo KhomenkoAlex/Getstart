@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+use Hyva\Checkout\ViewModel\Breadcrumbs\SigninRegister;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+$viewModel = $viewModels->require(SigninRegister::class);
+?>
+<?php if ($viewModel->getCustomerSession()->isLoggedIn() === false): ?>
+<div>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/login')) ?>">
+        <?= $escaper->escapeHtml(__('Sign in')) ?>
+    </a>
+
+    <span class="separator px-0.5 sm:px-1 font-normal">/</span>
+
+    <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account/create')) ?>">
+        <?= $escaper->escapeHtml(__('Create an Account')) ?>
+    </a>
+</div>
+<?php endif ?>

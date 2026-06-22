@@ -1,0 +1,268 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Checkout\Model\Form\EntityFormInterface;
+use Hyva\Checkout\Magewire\Checkout\AddressView\MagewireAddressFormInterface;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Directory\Model\Country as CountryModel;
+use Magento\Directory\Model\Region as RegionModel;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var MagewireAddressFormInterface $magewire */
+/** @var CountryModel $country */
+/** @var RegionModel $region */
+/** @var Escaper $escaper */
+/** @var EntityFormInterface $form */
+
+$iconsViewModel = $viewModels->require(HeroiconsOutline::class);
+$form = $magewire->getPublicForm();
+$namespace = $form->getNamespace();
+$viewModel = $viewModels->require( Alex\NovaPoshta\ViewModel\NovaPoshta::class);
+$regions = $viewModel->getRegions();
+?>
+<div x-data="initNovaPoshta()">
+    <header class="section-title border-b border-mainBorder pb-1 mb-6">
+        <h2 class="text-xl font-semibold sm:text-h2">
+            <?= $escaper->escapeHtml(__('New Address')) ?>
+        </h2>
+    </header>
+
+    <form <?= /* @noEscape */ $form->renderAttributes($escaper) ?>
+          class="space-y-6 address-form"
+          x-data="hyva.formValidation($el)"
+          novalidate
+    >
+        <div class="grid grid-cols-12 gap-x-4">
+            <?= /** @noEscape */ $block->getChildHtml('address-form.before') ?>
+
+            <?php if ($form->hasFields()): ?>
+                <?php foreach ($form->getFields() as $field): ?>
+                    <?php if ($field->canRender()): ?>
+                        <?php /** @purge: md:col-span-3 md:col-span-6 md:col-span-9 md:col-span-12 */ ?>
+                        <div class="<?= $escaper->escapeHtmlAttr($field->renderWrapperClass(['col-span-12'])) ?>"
+                             <?= /* @noEscape */ $field->renderAttributes($escaper, 'wrapper') ?>
+                        >
+                            <?= /* @noEscape */ $field->render() ?>
+
+                            <?php if ($magewire->hasError($field->getId())): ?>
+                                <?= /** @noEscape */ $magewire->getError($field->getId()) ?>
+                            <?php endif ?>
+                        </div>
+                    <?php endif ?>
+                <?php endforeach ?>
+            <?php endif ?>
+
+            <?= /** @noEscape */ $block->getChildHtml('address-form.after') ?>
+        </div>
+
+        <div class="flex space-x-4 items-center">
+            <button type="button"
+                    class="btn btn-primary"
+                    x-on:click="validate().then(() => $wire.submit()).catch(() => {})"
+                    wire:loading.attr="disabled"
+            >
+                <?= $escaper->escapeHtml(__('Save')) ?>
+            </button>
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    x-on:click="window.hyva.modal.pop()"
+            >
+                <?= $escaper->escapeHtml(__('Cancel')) ?>
+            </button>
+        </div>
+    </form>
+
+    <div x-data="{value: ''}"
+         id="search-dropdown"
+         class="flex flex-col fixed mt-2 p-2.5 bg-mainColor2 rounded-3px w-[calc(100%-20px)] md:w-300px z-10"
+         :class="{ 'pointer-events-auto opacity-100' : isDropOpen, 'pointer-events-none opacity-0' : !isDropOpen, 'top-position' : isOnTop }"
+         :style="'left: ' + dropPositionLeft + '; ' + 'top:' + dropPositionTop + '; ' + 'bottom:' + dropPositionBottom + ';'">
+        <div class="search-field-holder mb-2 relative">
+            <input id="search-field"
+                   class="field block w-full form-input grow py-0.5 pl-7.5 mb-0"
+                   x-model="value"
+                   type="text">
+
+            <?= $iconsViewModel->getstartSearchwHtml(
+                "absolute left-2 top-1.5 text-mainBlack pointer-events-none",
+                15,
+                15
+            ) ?>
+        </div>
+        <div x-html="currentContent"
+             id="current-content"
+             class="flex flex-col nova-list bg-white rounded-3px max-h-200px overflow-auto"></div>
+    </div>
+
+    <script>
+        'use strict';
+        let test = '';
+        const checkoutFields = {
+                region: 'regionList',
+                city: 'cityList',
+                street: 'streetList'
+            },
+            saveTo = {
+                region: 'cityList',
+                city: 'streetList'
+            },
+            streetLabel = document.querySelector('.label-street span'),
+            searchField = document.getElementById('search-field'),
+            currentContentElement = document.getElementById('current-content'),
+            emptyText = '<div class="text-red-500 empty-note hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__("Nothing found")) ?></div>',
+            dropDownBlock = document.getElementById('search-dropdown'),
+            body = document.getElementById('html-body');
+
+        let novaContent = {
+                regionList: `<?php foreach ($regions as $region): ?>
+                    <div class="nova-item"
+                         x-show="$el.textContent.toLowerCase().startsWith(value.toLowerCase())"
+                         @click.prevent="getContent($event.target.dataset.code, $event.target.textContent, value = '')"
+                         data-code="<?= $escaper->escapeHtmlAttr($region['value']) ?>"><?= $region["label"] ?></div>
+                <?php endforeach ?>` + emptyText,
+                cityList: localStorage.getItem("cityList") || '<div class="underline hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__('Choose the region first')) ?></div>',
+                streetList: localStorage.getItem("streetList") || '<div class="underline hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__('Choose the city first')) ?></div>'
+            },
+            focusedField;
+
+        // Check shipping method
+        const warehouseShipping = 'novaposhta_warehouse_novaposhta_warehouse';
+        let ifWarehouseShipping = false;
+
+        const shippingMethod = (event) => {
+            const methodCode = event.detail.method;
+
+            if(methodCode === warehouseShipping) {
+                ifWarehouseShipping = true
+                streetLabel.innerHTML = '<?= $escaper->escapeHtml(__('Choose the office')) ?>'
+            } else {
+                ifWarehouseShipping = false
+            }
+        };
+        window.addEventListener('checkout:shipping:method-activate', event => shippingMethod(event));
+
+        function initNovaPoshta() {
+            return {
+                currentFieldType: '',
+                isOnTop: false,
+                isOnClick: false,
+                isDropOpen: false,
+                currentContent: '',
+                dropPositionTop: 'auto',
+                dropPositionBottom: 'auto',
+                dropPositionLeft: 0,
+
+                setContent(id, item) {
+                    if(ifWarehouseShipping) {
+                        focusedField = item;
+                        this.currentFieldType = id.replace('shipping-','');
+                        const listName = checkoutFields[this.currentFieldType];
+
+                        if (listName) {
+                            this.isDropOpen = true;
+                            this.currentContent = novaContent[listName];
+                            currentContentElement.innerHTML = this.currentContent;
+                            searchField.focus();
+                        }
+
+                        this.dropPosition(focusedField);
+                        onscroll = () => {this.dropPosition(focusedField)};
+                        onresize = () => {this.dropPosition(focusedField)};
+                    }
+                },
+
+                setValue(currentFieldType, textContent) {
+                    const currentElement = document.getElementById('shipping-' + currentFieldType);
+                    currentElement.value = textContent;
+                    currentElement.dispatchEvent(new Event('input'));
+                },
+
+                removeValue(id) {
+                    if(id === 'region') {
+                        this.setValue('city', '');
+                        this.setValue('street', '');
+                        novaContent[saveTo[id]] = "<div class='underline !cursor-auto'><?= $escaper->escapeHtml(__('Choose the region first')) ?></div>";
+                        novaContent['streetList'] = "<div class='underline !cursor-auto'><?= $escaper->escapeHtml(__('Choose the city first')) ?></div>";
+                        localStorage.setItem(saveTo[id], "");
+                        localStorage.setItem("streetList", "");
+                    } else if(id === 'city') {
+                        this.setValue('street', '');
+                        novaContent[saveTo[id]] = "<div class='underline !cursor-auto'><?= $escaper->escapeHtml(__('Choose the city first')) ?></div>";
+                        localStorage.setItem(saveTo[id], "");
+                    }
+                },
+
+                getContent(key, textContent) {
+                    const currentFieldType = this.currentFieldType;
+                    this.removeValue(currentFieldType);
+                    this.setValue(currentFieldType, textContent);
+
+                    if(saveTo[currentFieldType]) {
+                        novaContent[saveTo[currentFieldType]] = '<div class="text-mainColor1 hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__("Search...")) ?></div>';
+                        localStorage.setItem(saveTo[currentFieldType], "");
+                        window.fetch(`${BASE_URL}novaposhta/` + this.currentFieldType + `/save/` + this.currentFieldType + `/` + key)
+                            .then(response => response.text())
+                            .then(content => {
+                                if (content.length > 1) {
+                                    novaContent[saveTo[currentFieldType]] = content + emptyText;
+                                    localStorage.setItem(saveTo[currentFieldType], content + emptyText);
+                                } else {
+                                    novaContent[saveTo[currentFieldType]] = '<div class="text-red-500 hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__("No delivery to this area")) ?></div>';
+                                    localStorage.setItem(saveTo[currentFieldType], '<div class="text-red-500 hover:!bg-white !cursor-auto"><?= $escaper->escapeHtml(__("No delivery to this area")) ?></div>');
+                                }
+                            })
+                            .catch(console.error)
+                            .finally(() => {
+                                document.getElementById('shipping-' + saveTo[currentFieldType].replace(/List/g,'')).focus()}
+                            );
+                    }
+                },
+
+                dropPosition(element) {
+                    const targetBlock = document.getElementById('search-dropdown'),
+                        targetBlockHeight = targetBlock.offsetHeight,
+                        rect = element.getBoundingClientRect(),
+                        bottomSpace = window.innerHeight - rect.bottom;
+
+                    this.dropPositionLeft = rect.left + 'px';
+
+                    if(bottomSpace < targetBlockHeight) {
+                        this.isOnTop = true;
+                        this.dropPositionTop = 'auto';
+                        this.dropPositionBottom = window.innerHeight - rect.top + 'px';
+                    } else {
+                        this.isOnTop = false;
+                        this.dropPositionTop = rect.bottom + 'px';
+                        this.dropPositionBottom = 'auto';
+                    }
+                },
+
+                setClose(item) {
+                    if(ifWarehouseShipping) {
+                        !this.isOnClick && this.isDropOpen ? this.setOnClick(item) : '';
+                    }
+                },
+
+                setOnClick(item) {
+                    const someFunc = (e) => {
+                        if(e.target !== item && e.target !== dropDownBlock && !dropDownBlock.contains(e.target) || e.target.classList.contains('nova-item')) {
+                            this.isDropOpen = false;
+                            body.removeEventListener("click", someFunc);
+                            test = '';
+                        } else {
+                            this.isDropOpen = true;
+                        }
+                    };
+                    test !== item.id.replace('shipping-','') ? body.addEventListener("click", someFunc) : '';
+                    test = this.currentFieldType;
+                },
+            }
+        }
+    </script>
+</div>

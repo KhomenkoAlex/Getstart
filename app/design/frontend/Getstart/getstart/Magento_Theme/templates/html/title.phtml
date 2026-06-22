@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Theme\Block\Html\Title;
+
+/** @var Escaper $escaper */
+/** @var Title $block */
+
+$cssClass = $block->getCssClass() ? ' ' . $block->getCssClass() : 'text-3xl';
+$titleHtml = '';
+if (trim((string)$block->getPageHeading())) {
+    $titleHtml = '<span class="base" data-ui-id="page-title-wrapper" '
+        . $block->getAddBaseAttribute()
+        . '>'
+        . $escaper->escapeHtml($block->getPageHeading())
+        . '</span>';
+}
+?>
+<?php if ($titleHtml): ?>
+<div class="page-title-holder container flex flex-col md:flex-row flex-wrap mb-4.5 md:mb-8 font-semibold">
+    <h1 class="text-mob-xxl page-title title-font max-md:font-bold md:text-h2"
+        <?php if ($block->getId()): ?> id="<?= $escaper->escapeHtmlAttr($block->getId()) ?>" <?php endif; ?>>
+        <?= /* @noEscape */ $titleHtml ?>
+    </h1>
+    <?= $block->getChildHtml() ?>
+</div>
+<?php endif; ?>

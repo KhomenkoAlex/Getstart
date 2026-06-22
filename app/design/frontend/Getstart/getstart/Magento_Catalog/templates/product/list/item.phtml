@@ -1,0 +1,272 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Hyva\Theme\ViewModel\ProductCompare;
+use Hyva\Theme\ViewModel\ProductListItem;
+use Hyva\Theme\ViewModel\ProductPage;
+use Hyva\Theme\ViewModel\Wishlist;
+use Magento\Catalog\Block\Product\AbstractProduct;
+use Magento\Catalog\Helper\Output as CatalogOutputHelper;
+use Magento\Catalog\ViewModel\Product\OptionsData as ProductOptionsData;
+use Magento\Framework\Escaper;
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundHelper
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var AbstractProduct $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var ProductPage $productViewModel */
+$productViewModel = $viewModels->require(ProductPage::class);
+
+/** @var ProductListItem $productListItemViewModel */
+$productListItemViewModel = $viewModels->require(ProductListItem::class);
+
+/** @var CatalogOutputHelper $catalogOutputHelper */
+$catalogOutputHelper = $this->helper(CatalogOutputHelper::class);
+
+/** @var ProductCompare $compareViewModel */
+$compareViewModel = $viewModels->require(ProductCompare::class);
+/** @var Wishlist $wishlistViewModel */
+$wishlistViewModel = $viewModels->require(Wishlist::class);
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var HeroiconsSolid $heroiconsSolid */
+$heroiconsSolid = $viewModels->require(HeroiconsSolid::class);
+
+$productOptionsViewmodel = $viewModels->require(ProductOptionsData::class);
+
+/** @var Magento\Catalog\Model\Product $product */
+$product = $block->getData('product');
+$_product = $block->getProduct();
+$imageDisplayArea = $block->getData('image_display_area');
+$templateType = $block->getData('template_type');
+$viewMode = $block->getData('view_mode');
+$showDescription = $block->getData('show_description');
+$showAddToWishlist = $wishlistViewModel->isEnabled();
+$showAddToCompare = $compareViewModel->showInProductList();
+$viewIsGrid = $viewMode === 'grid';
+
+if (!$product) {
+    return '';
+}
+$productId = $product->getId();
+$options   = $productOptionsViewmodel->getOptionsData($product);
+$uniqueId = '_' . uniqid();
+
+$hideDetails       = $block->getData('hide_details') ?: false;
+$hideRatingSummary = $block->getData('hide_rating_summary') ?: false;
+
+$imageCustomAttributes = $product->getData('image_custom_attributes')
+    ?? $block->getData('image_custom_attributes')
+    ?? [];
+?>
+
+<?php if ($product->isSaleable()): ?>
+<form method="post"
+    action="<?= $escaper->escapeUrl($productViewModel->getAddToCartUrl($product, ['useUencPlaceholder' => true])) ?>"
+    class="item product bg-white product-item product_addtocart_form card card-interactive flex flex-col w-full rounded-3px overflow-hidden p-3
+           transition-all duration-300
+           border border-mainBorder
+           <?= $viewIsGrid ? '' : 'md:flex-row' ?>"
+    <?php if ($product->getOptions()): ?>
+    enctype="multipart/form-data"
+    <?php endif; ?>
+>
+    <?= /** @noEscape */ $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="product" value="<?= (int)$productId ?>"/>
+    <?php foreach ($options as $optionItem): ?>
+    <input type="hidden"
+           name="<?= $escaper->escapeHtml($optionItem['name']) ?>"
+           value="<?= $escaper->escapeHtml($optionItem['value']) ?>">
+    <?php endforeach; ?>
+    <?php else: ?>
+<div class="item product bg-white product-item product_addtocart_form card card-interactive flex flex-col w-full rounded-3px overflow-hidden p-3
+           transition-all duration-300
+           border border-mainBorder <?= $viewIsGrid ? '' : 'md:flex-row' ?>">
+<?php endif; ?>
+    <?php /* Product Image */ ?>
+    <div x-data="{ openInfo: '' }"
+         class="image-holder <?= $viewIsGrid ? '' : 'md:w-250px md:max-w-33% md:mb-0 md:mr-3.5' ?>"
+         :class="{ 'info-active' : openInfo == 'open', 'info-inactive' : openInfo == 'close' }">
+        <div class="relative mb-2 overflow-hidden rounded-3px">
+            <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>"
+                class="product photo relative product-item-photo block w-full"
+                tabindex="-1"
+            >
+                <?= $block->getImage($product, $imageDisplayArea)
+                    ->setTemplate('Magento_Catalog::product/list/image.phtml')
+                    ->setData('custom_attributes', $imageCustomAttributes)
+                    ->setProductId($productId)
+                    ->toHtml(); ?>
+            </a>
+
+            <?php
+                $oldSku = $_product->getResource()->getAttribute('sku')->getFrontend()->getValue($_product);
+                $brandLogo = $_product->getResource()->getAttribute('manufacturer')->getFrontend()->getValue($_product);
+            ?>
+
+            <?php if ($brandLogo): ?>
+                <?php
+                    $brandLogoText = strtolower(str_replace(" ", "-",$brandLogo));
+                    $brandLogoUrl = 'images/brands-logo/' . $brandLogoText . '-logo.png';
+                ?>
+                <div class="brand-logo absolute right-0 bottom-0 p-1 bg-white bg-opacity-80 max-w-33% pointer-events-none">
+                    <img class="max-h-45px"
+                         src="<?php echo $this->getViewFileUrl($brandLogoUrl); ?>" alt="<?= /* @noEscape */ $brandLogo; ?>">
+                </div>
+            <?php endif; ?>
+
+            <!-- TODO Max: вывести некоторые артибуты -->
+            <ul class="product-params absolute left-0 right-0 top-full h-full bg-white overflow-auto z-10
+                       transition-all duration-500
+                       !hidden
+                       <?= $viewIsGrid ? '' : 'md:hidden' ?>">
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Напруга:</strong> <span>12V</span></li>
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Потужність:</strong> <span>0.9kW</span></li>
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Напрям обертання:</strong> <span>CR</span></li>
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Кількість зубців:</strong> <span>10</span></li>
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Розмір кріплення фланця:</strong> <span>67.95mm</span></li>
+                <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Виліт бендикса:</strong> <span>18.55mm</span></li>
+            </ul>
+
+            <div class="absolute left-0 top-0 py-1.5 px-2.5 bg-white bg-opacity-80 font-bold">
+                <?= $escaper->escapeUrl($product->getSku()) ?>
+            </div>
+        </div>
+
+        <div class="flex justify-between mb-2">
+            <a href="#"
+               @click.prevent="openInfo != 'open' ? openInfo = 'open' : openInfo = 'close'"
+               aria-label="<?= $escaper->escapeHtmlAttr(__('Show more Info')) ?>"
+               title="<?= $escaper->escapeHtmlAttr(__('Show more Info')) ?>"
+               class="info-button rounded-full w-9 h-9 bg-mainColor2 p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack mr-2
+                      transition-all duration-300
+                      hover:text-white hover:bg-mainColor1
+                      !hidden
+                      <?= $viewIsGrid ? '' : 'md:hidden' ?>">
+                <?= $heroicons->getstartInfoHtml(
+                    'transition-transform transform duration-300 ease-in-out',
+                    16,
+                    16
+                ); ?>
+            </a>
+
+            <div class="flex">
+                <?php if ($showAddToWishlist): ?>
+                    <button x-data="initWishlist()"
+                            @click.prevent="addToWishlist(<?= (int)$productId ?>)"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+                            type="button"
+                            title="<?= $escaper->escapeHtmlAttr(__('Add to Wish List')) ?>"
+                            class="rounded-full w-9 h-9 bg-mainColor2 p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack
+                                   transition-all duration-300
+                                   hover:text-white hover:bg-mainColor1 ml-2">
+                        <?= $heroiconsSolid->heartHtml("w-5 h-5", 25, 25) ?>
+                    </button>
+                <?php endif; ?>
+                <?php if ($showAddToCompare): ?>
+                    <button x-data="initCompareOnProductList()"
+                            @click.prevent="addToCompare(<?= (int)$productId ?>)"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Compare')) ?>"
+                            type="button"
+                            title="<?= $escaper->escapeHtmlAttr(__('Add to Compare')) ?>"
+                            class="rounded-full w-9 h-9 bg-mainColor2 p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack ml-2
+                                   transition-all duration-300
+                                   hover:text-white hover:bg-mainColor1">
+                        <?= $heroicons->scaleHtml("w-5 h-5", 25, 25) ?>
+                    </button>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-info flex flex-col grow flex-1 bg-mainColor2 rounded-3px p-2.5">
+        <?php $productNameStripped = $block->stripTags($product->getName(), null, true); ?>
+        <div class="mb-3 text-left font-bold text-xl <?= $viewIsGrid ? '' : 'md:text-left' ?>">
+            <a class="product-item-link
+                      hover:underline"
+               href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                <?= /* @noEscape */ $catalogOutputHelper->productAttribute($product, $product->getName(), 'name') ?>
+            </a>
+        </div>
+
+        <?php if ($product->isAvailable() && !$hideDetails): ?>
+            <?= $block->getProductDetailsHtml($product) ?>
+        <?php endif; ?>
+
+        <?php if ($showDescription): ?>
+            <div class="mt-2 mb-1 items-center justify-center text-primary text-center <?= $viewIsGrid ? '' : 'md:text-left' ?>">
+                <?= /* @noEscape */ $productViewModel->getShortDescriptionForProduct($product) ?>
+            </div>
+        <?php endif; ?>
+
+        <script>
+            function initPriceBox_<?= /** @noEscape */ $uniqueId ?>()
+            {
+                return {
+                    updatePrice(priceData) {
+                        const regularPriceLabel = this.$root.querySelector('.normal-price .price-label');
+                        const regularPriceElement = this.$root.querySelector('.normal-price [data-price-type=finalPrice].price-wrapper .price');
+                        const basePriceElement = this.$root.querySelector('.normal-price [data-price-type=basePrice].price-wrapper .price');
+                        if (priceData.finalPrice.amount < priceData.oldPrice.amount) {
+                            regularPriceLabel.classList.add('hidden');
+                        } else {
+                            regularPriceLabel.classList.remove('hidden');
+                        }
+                        regularPriceElement.innerText = hyva.formatPrice(priceData.finalPrice.amount);
+                        basePriceElement && (basePriceElement.innerText = hyva.formatPrice(priceData.basePrice.amount));
+                    }
+                }
+            }
+        </script>
+
+        <div class="flex flex-wrap justify-between items-center mt-auto w-full">
+            <div class="py-1.5 pr-2.5"
+                 x-data="initPriceBox_<?= /** @noEscape */ $uniqueId ?>()"
+                 @update-prices-<?= (int)$productId ?>.window="updatePrice($event.detail);"
+            >
+                <?= /* @noEscape */ $productListItemViewModel->getProductPriceHtml($product) ?>
+            </div>
+
+            <?php if ($product->isSaleable()): ?>
+                <div class="flex items-start">
+                    <input class="form-input pl-2 pr-2 max-w-61px"
+                           name="qty"
+                           id="qty"
+                           value="1"
+                           aria-label="<?= $escaper->escapeHtml(__('Qty')) ?>"
+                           title="<?= $escaper->escapeHtml(__('Qty')) ?>"
+                           type="number" size="3" step="any" min="1">
+
+                    <button class="w-auto btn btn-primary justify-center ml-2 pl-3 pr-3"
+                            aria-label="<?= $escaper->escapeHtmlAttr(__('Add to Cart')) ?>"
+                    >
+                        <span>
+                            <?= $escaper->escapeHtml(__('Add to Cart')) ?>
+                        </span>
+                    </button>
+                </div>
+            <?php else: ?>
+                <div class="w-auto py-1.5 justify-center <?= $viewIsGrid ? 'mr-auto' : 'mr-auto md:mr-0' ?>">
+                    <?= $block->getChildBlock('stockstatus')->setData('product', $product)->toHtml() ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($addToBlock = $block->getChildBlock('addto')): ?>
+                <?= $addToBlock->setProduct($product)->getChildHtml() ?>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php if ($product->isSaleable()): ?>
+</form>
+<?php else: ?>
+</div>
+<?php endif; ?>

@@ -1,0 +1,120 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Checkout\Block\Cart\Coupon;
+use Magento\Framework\Escaper;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+
+/** @var Coupon $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+// We should use strlen function because coupon code could be "0", converted to bool will lead to false
+$hasCouponCode = (bool) strlen($block->getCouponCode() ?: "");
+?>
+<script>
+    function initCouponForm() {
+        return {
+            showCouponForm: <?= $hasCouponCode ? 1 : 0 ?>,
+            formData: {
+                coupon_code: '<?= $escaper->escapeJs($block->getCouponCode()) ?>',
+                remove: '<?= (int) $hasCouponCode ?>'
+            },
+            init(){
+                this.showCouponForm = JSON.parse(hyva.getBrowserStorage().getItem('hyva.showCouponForm'))
+            },
+            toggleShowCoupon(){
+                this.showCouponForm = !this.showCouponForm;
+
+                hyva.getBrowserStorage().setItem('hyva.showCouponForm', this.showCouponForm);
+
+                this.$nextTick(() => this.$refs.couponInput.select());
+            }
+        }
+    }
+</script>
+<div class="coupon-form"
+     x-data="initCouponForm()"
+>
+    <div class="mx-auto md:mx-0">
+        <div class="text-left">
+                <span @click="toggleShowCoupon()"
+                      class="inline-flex cursor-pointer select-none whitespace-nowrap underline hover:no-underline"
+                      id="discount-form-toggle"
+                >
+                    <span>
+                        <?= $escaper->escapeHtml(__('Apply Discount Code')) ?>
+                    </span>
+
+                    <?= $heroicons->wolvendeArrowBottomHtml(
+                        'w-3.75 h-2.5 mt-1.25 ml-3.5 md:mt-2 md:ml-4.75',
+                        15,
+                        10,
+                        [":class" => "{ 'rotate-180': showCouponForm, 'rotate-0': !showCouponForm }"]
+                    ); ?>
+                </span>
+        </div>
+        <div>
+            <form id="discount-coupon-form"
+                  class="my-4 card"
+                  x-show="showCouponForm"
+                  x-cloak
+                  action="<?= $escaper->escapeUrl($block->getUrl('checkout/cart/couponPost')) ?>"
+                  method="post"
+                  @submit.prevent="hyva.postCart($event.target)"
+            >
+                <?= $block->getBlockHtml('formkey') ?>
+
+                <div class="fieldset coupon">
+
+                    <input type="hidden" name="remove" id="remove-coupon" value="<?= (int) $hasCouponCode ?>"/>
+
+                    <div class="flex flex-col sm:flex-row gap-2 justify-center md:justify-start max-md:flex-wrap">
+
+                        <label for="coupon_code" class="label sr-only">
+                            <?= $escaper->escapeHtml(__('Enter discount code')) ?>
+                        </label>
+                        <div class="control max-md:w-full">
+                            <input type="text"
+                                   class="form-input disabled:opacity-75 disabled:bg-gray-100 disabled:pointer-events-none max-md:w-full"
+                                   id="coupon_code"
+                                   name="coupon_code"
+                                   value="<?= $escaper->escapeHtmlAttr($block->getCouponCode()) ?>"
+                                   x-model="formData.coupon_code"
+                                   x-ref="couponInput"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Enter discount code')) ?>"
+                                    <?php if ($hasCouponCode): ?>
+                                       disabled="disabled"
+                                    <?php else: ?>
+                                        required
+                                    <?php endif; ?>
+                            />
+                        </div>
+
+                        <div class="max-md:w-full">
+                            <?php if (!$hasCouponCode): ?>
+                            <div class="primary max-md:w-full">
+                                <button class="btn btn-primary max-md:w-full" type="submit" value="<?= $escaper->escapeHtmlAttr(__('Apply Discount')) ?>">
+                                    <span><?= $escaper->escapeHtml(__('Apply Discount')) ?></span>
+                                </button>
+                            </div>
+                            <?php else: ?>
+                                <div class="primary max-md:w-full max-md:mt-2">
+                                    <button type="submit" class="btn btn-primary max-md:w-full"
+                                            value="<?= $escaper->escapeHtmlAttr(__('Cancel Coupon')) ?>">
+                                        <?= $escaper->escapeHtml(__('Cancel Coupon')) ?>
+                                    </button>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

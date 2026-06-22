@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+
+use Hyva\Checkout\ViewModel\Breadcrumbs;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\View\Element\Template;
+
+$viewModel = $viewModels->require(Breadcrumbs::class);
+$config = $viewModel->getCheckoutConfig();
+?>
+<nav id="breadcrumbs"
+     class="items list-reset mb-3 py-1 flex flex-wrap justify-end sm:py-2">
+    <?php if ($config->hasSteps() && $config->isMultiStepper()): ?>
+        <?= $block->getChildHtml('hyva.checkout.breadcrumbs.waypoints') ?>
+    <?php endif ?>
+
+    <?= $block->getChildHtml('hyva.checkout.breadcrumbs.additional') ?>
+</nav>

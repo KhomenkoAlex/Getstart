@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var AbstractBlock $sectionBlock */
+/** @var Escaper $escaper */
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\AbstractBlock;
+
+?>
+<div class="flex pb-3 mb-4 md:flex-row border-b-2 border-mainBorder">
+    <h2 class="text-mob-xxl title-font font-semibold w-full md:text-h2">
+        <?= $sectionBlock->getTitle() ? $escaper->escapeHtml($sectionBlock->getTitle()) : '&nbsp;' ?>
+    </h2>
+</div>

@@ -1,0 +1,16 @@
+.contact-index-index {
+    .page-main {
+        @apply mt-3 mb-0 md:mb-12;
+
+        .container,
+        .columns {
+            @apply max-w-1262px;
+        }
+    }
+
+    address {
+        br {
+            @apply block;
+        }
+    }
+}

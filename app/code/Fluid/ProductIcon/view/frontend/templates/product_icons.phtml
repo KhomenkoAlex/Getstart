@@ -1,0 +1,87 @@
+<?php
+use Magento\Catalog\Block\Product\View;
+use Magento\Catalog\Model\Product;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\StoreConfig;
+use Fluid\ProductIcon\ViewModel\ProductIcon;
+
+
+/** @var View $block */
+/** @var Product $product */
+/** @var ViewModelRegistry $viewModels */
+/** @var ProductIcon $productIcon */
+
+$product = $block->getProduct();
+$productIconModel = $viewModels->require(ProductIcon::class);
+$productIcons = $productIconModel->getProductIcons($product, 'product_icon');
+$storeConfig = $viewModels->require(StoreConfig::class);
+$iconsWrapper = $storeConfig->getStoreConfig('fluid_product_labels/settings/image_wrapper');
+?>
+<div x-data="initProductIcons()" x-init="initIcons()" class=""></div>
+
+<script>
+    function initProductIcons () {
+        const imgWrapper = '<?= $iconsWrapper; ?>';
+        return {
+            iconsWrapper: imgWrapper ? imgWrapper : '#gallery',
+            iconsData: <?= json_encode($productIcons) ?>,
+            maxHeight: '60px',
+
+            initIcons() {
+                console.log(this.iconsData);
+                this.createImageWrappers(this.iconsData, this.iconsWrapper);
+            },
+
+            createImageWrappers(data, wrapperSelect) {
+                const wrapper = document.querySelectorAll(wrapperSelect);
+
+                for (const positionKey in data) {
+                    if (data.hasOwnProperty(positionKey)) {
+                        const imgWrapperHtml = document.createElement('div');
+                        imgWrapperHtml.className = `${positionKey} absolute flex w-auto z-10 py-2 px-1 top-0 left-0 hidden`;
+
+                        const objects = data[positionKey];
+                        for (let i = 0; i < objects.length; i++) {
+                            const imgNode = this.createAndApplyImages(objects[i]);
+                            imgWrapperHtml.appendChild(imgNode);
+                        }
+
+                        if (positionKey === 'top_right') {
+                            imgWrapperHtml.style.right = 0;
+                            imgWrapperHtml.style.left = 'auto';
+                        }
+
+                        if (positionKey === 'bottom_right') {
+                            imgWrapperHtml.style.right = 0;
+                            imgWrapperHtml.style.bottom = 0;
+                            imgWrapperHtml.style.left = 'auto';
+                            imgWrapperHtml.style.top = 'auto';
+                        }
+
+                        if (positionKey === 'bottom_left') {
+                            imgWrapperHtml.style.top = 'auto';
+                            imgWrapperHtml.style.bottom = 0;
+                        }
+
+                        if (wrapper.length > 0) {
+                            wrapper[0].style.position = 'relative';
+                            wrapper[0].appendChild(imgWrapperHtml);
+                        }
+                    }
+                }
+            },
+
+            createAndApplyImages(data) {
+                const {image, text} = data;
+                const imgHtml = document.createElement('img');
+
+                imgHtml.src = image;
+                imgHtml.alt = text;
+                imgHtml.style.maxHeight = this.maxHeight;
+                imgHtml.className = 'px-1';
+
+                return imgHtml;
+            }
+        }
+    }
+</script>

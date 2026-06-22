@@ -1,0 +1,51 @@
+{
+    "quote": {
+        "column": {
+            "warehouse_region": true,
+            "warehouse_city": true,
+            "warehouse_office": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "warehouse_region": true,
+            "warehouse_city": true,
+            "warehouse_office": true
+        }
+    },
+    "np_city": {
+        "column": {
+            "entity_id": true,
+            "city_id": true,
+            "ref": true,
+            "area": true,
+            "description": true,
+            "description_ru": true,
+            "updated_at": true
+        },
+        "index": {
+            "NP_CITY_AREA": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NP_CITY_CITY_ID_REF": true
+        }
+    },
+    "np_office": {
+        "column": {
+            "entity_id": true,
+            "ref": true,
+            "city_ref": true,
+            "description": true,
+            "description_ru": true,
+            "updated_at": true
+        },
+        "index": {
+            "NP_OFFICE_CITY_REF": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "NP_OFFICE_REF": true
+        }
+    }
+}

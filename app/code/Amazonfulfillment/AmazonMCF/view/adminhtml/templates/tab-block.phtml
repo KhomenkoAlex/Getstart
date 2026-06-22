@@ -1,0 +1,146 @@
+<?php
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+?>
+<?php
+/**
+ * @var $block \Magento\Theme\Block\Html\Title
+ */
+?>
+ <?php if (!empty($block->getActiveConnections())): ?>
+        <div class="card-custom row b4">
+            <div class="col">
+                <div class="card <?= $block->escapeHtml($block->checkCurrentPage('setup')); ?>">
+                    <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/setup/index')); ?>" class="card-header">
+                        <h3 class="page-sub-title"><?= $block->escapeHtml(__('1. Connect account')) ?>
+                            <?php if (empty($block->isConnected())):?>
+                                <span class="tick inactive"></span>
+                            <?php else: ?>
+                                <span class="tick active"></span>
+                            <?php endif;?>
+                        </h3>
+                        <span class="arrow right"></span>
+                    </a>
+                    <div class="card-body">
+                        <div class="col-left">
+                            <img 
+                            src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                'Amazonfulfillment_AmazonMCF::images/connection.svg'
+                            )); ?>'>
+                        </div>
+                        <div class="col-right">
+                            <p><?= $block->escapeHtml(__('Connect your Amazon account to your Magento store.')) ?></p>
+                            <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/setup/index')); ?>" 
+                            class="tooltip-center" data-title='<?= $block->escapeHtml(__("Account")) ?>' >
+                                <img 
+                                src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                    'Amazonfulfillment_AmazonMCF::images/link-sm.svg'
+                                )); ?>'>
+                                <?= $block->escapeHtml(__('Account')) ?>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card <?= $block->escapeHtml($block->checkCurrentPage('skumapping')); ?>">
+                    <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/skumapping/index')); ?>"
+                     class="card-header">
+                        <span class="arrow left"></span>
+                        <h3 class="page-sub-title"><?= $block->escapeHtml(__('2. SKU mapping')) ?></h3>
+                        <span class="arrow right"></span>
+                    </a>
+                    <div class="card-body">
+                        <div class="col-left">
+                            <img 
+                            src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                'Amazonfulfillment_AmazonMCF::images/mapping.svg'
+                            )); ?>'>
+                        </div>
+                        <div class="col-right">
+                            <p><?= $block->escapeHtml(__('Map your Magento SKUs to your Amazon SKUs.')) ?></p>
+                            <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/skumapping/index')); ?>" 
+                            class="tooltip-center" 
+                            data-title='<?= $block->escapeHtml(__("Map your Magento SKUs to your Amazon SKUs")) ?>' >
+                                <img 
+                                src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                    'Amazonfulfillment_AmazonMCF::images/SKU-Mapping-sm.svg'
+                                )); ?>'>
+                                <?= $block->escapeHtml(__('SKU mapping')) ?>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>            
+            <div class="col">
+                <div class="card <?= $block->escapeHtml($block->checkCurrentPage('shippingrate')); ?>">
+                    <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/shippingrate/index')); ?>" 
+                    class="card-header">
+                        <span class="arrow left"></span>
+                        <h3 class="page-sub-title"><?= $block->escapeHtml(__('3. Shipping rates')) ?></h3>
+                        <span class="arrow right"></span>
+                    </a>
+                    <div class="card-body">
+                        <div class="col-left">
+                            <img 
+                            src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                'Amazonfulfillment_AmazonMCF::images/shipping-rate.svg'
+                            )); ?>'>
+                        </div>
+                        <div class="col-right">
+                            <p><?= $block->escapeHtml(__(
+                                'Edit shipping rules based on ship speed.
+                                 When a customer makes a purchase at checkout, 
+                                 the customer will pay the MCF rate for 
+                                 the MCF items if no rules are enabled.'
+                            )) ?></p>
+                            <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/shippingrate/index')); ?>" 
+                            class="tooltip-center" data-title='<?= $block->escapeHtml(__("Shipping rate")) ?>'>
+                                <img 
+                                src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                    'Amazonfulfillment_AmazonMCF::images/shipping-rate-sm.svg'
+                                )); ?>'>
+                                <?= $block->escapeHtml(__('Shipping rates')) ?> 
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card  <?= $block->escapeHtml($block->checkCurrentPage('shipmentstatus')); ?>">
+                    <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/shipmentstatus/index')); ?>"
+                     class="card-header">
+                        <span class="arrow left"></span>
+                        <h3 class="page-sub-title"><?= $block->escapeHtml(__('4. Settings')) ?></h3>
+                    </a>
+                    <div class="card-body">
+                        <div class="col-left">
+                            <img 
+                            src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                'Amazonfulfillment_AmazonMCF::images/shipping-status.svg'
+                            )); ?>'>
+                        </div>
+                        <div class="col-right">
+                            <p>
+                                <?= $block->escapeHtml(__(
+                                    'Manage your Amazon MCF inventory sync,
+                                     order status sync and backup shipping settings here.'
+                                )) ?>
+                            </p>
+                            <a href="<?= $block->escapeHtml($block->getUrl('amazonmcf/shipmentstatus/index')); ?>"
+                             class="tooltip-center" data-title='<?= $block->escapeHtml(__("Settings")) ?>' >
+                                <img 
+                                src='<?= $block->escapeHtml($block->getViewFileUrl(
+                                    'Amazonfulfillment_AmazonMCF::images/shipping-status-sm.svg'
+                                )); ?>'>
+                                <?= $block->escapeHtml(__('Settings')) ?>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endif;
+    ?>

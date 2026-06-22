@@ -1,0 +1,17 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$itemOptions = $block->getData('item_options');
+?>
+<?php if ($itemOptions): ?>
+    <div class="item-options">
+        <?php foreach ($itemOptions as $index => $option): ?>
+            <p class="value <?= $escaper->escapeHtml($option['code']); ?>">
+                <?php if ($block->isSizeOption($option['code'])): ?>
+                    <?= $escaper->escapeHtml($option['label'] ?? ''); ?>
+                <?php endif; ?>
+                <?= /* @noEscape */ nl2br($escaper->escapeHtml($option['value'])); ?>
+            </p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>

@@ -1,0 +1,609 @@
+/* Home page */
+#html-body {
+    .home-slider {
+        [data-content-type="slider"] {
+            .carousel-nav {
+                @apply static m-0 transform-none;
+
+                .glider-dots {
+                    @apply absolute bottom-2 left-1/2 -translate-x-1/2;
+                }
+
+                .glider-prev,
+                .glider-next {
+                    @apply absolute top-1/2 -translate-y-1/2 w-8 h-16 z-10;
+                }
+
+                .glider-prev {
+                    @apply left-0;
+                }
+
+                .glider-next {
+                    @apply right-0;
+                }
+            }
+        }
+
+        &[data-content-type="row"][data-appearance="full-width"] {
+            > .row-full-width-inner {
+                @apply mb-0 p-0;
+            }
+        }
+
+        [data-content-type="slide"] {
+            .pagebuilder-slide-wrapper {
+                .pagebuilder-overlay {
+                    @apply max-md:p-4;
+
+                    &:not(.pagebuilder-poster-overlay) {
+                        @apply md:max-w-44% md:min-h-300px relative;
+
+                        .pagebuilder-collage-content {
+                            @apply z-10 relative;
+                        }
+
+                        &:before {
+                            @apply absolute skew-x-30 left-m87px top-0 h-full bg-mainColor3 w-[calc(100%+174px)] max-md:opacity-80;
+                            content: '';
+                        }
+                    }
+                }
+            }
+        }
+
+        .glider-contain {
+            @apply m-0 p-0;
+        }
+
+        .glider-slide {
+            @apply m-0;
+        }
+
+        h2 {
+            @apply m-0 text-h2 font-bold;
+        }
+    }
+
+    .pagebuilder-slide-button {
+        @apply transition-all duration-300;
+    }
+}
+
+.home-banner {
+    @apply text-white mb-6.75 md:mb-12.75 max-md:!min-h-339px max-md:!flex-row;
+
+    .row-full-width-inner {
+        @apply pt-9.25 pb-4.75 mb-0 md:pt-7.5 max-md:flex max-md:flex-col;
+    }
+
+    [data-content-type="text"] {
+        @apply px-10 mb-6 md:min-h-211px;
+    }
+
+    h2 {
+        @apply text-mob-xxl font-bold mb-1 md:mb-5 md:text-xxl md:font-semibold;
+    }
+
+    p {
+        @apply mb-3;
+    }
+
+    [data-content-type="buttons"] {
+        @apply m-0 max-md:mt-auto;
+
+        [data-content-type="button-item"] {
+            @apply m-0;
+
+            span {
+                @apply align-top;
+            }
+        }
+    }
+}
+
+.category-list {
+    @apply bg-mainColor2 mb-4 md:mb-6;
+
+    h2 {
+        @apply text-xl font-bold mb-2.5 md:mb-4 md:text-h2 md:font-semibold;
+    }
+
+    h3 {
+        @apply font-bold;
+
+        a {
+            @apply block p-2;
+        }
+    }
+
+    .row-full-width-inner {
+        @apply mb-0 !pb-3 !pt-3 md:!pb-7 md:!pt-5;
+    }
+
+    .pagebuilder-column-line {
+        @apply max-lg:flex-wrap -mx-2 !w-auto;
+    }
+
+    .pagebuilder-column {
+        @apply relative px-2 pb-4 max-lg:!w-1/3 pointer-events-none;
+        flex-basis: auto;
+
+        [data-content-type="text"] {
+            @apply absolute left-2.25 right-2.25 bottom-4.25 rounded-b-3px bg-white bg-opacity-80;
+        }
+
+        img {
+            @apply transition-transform duration-300;
+        }
+
+        &:hover {
+            [data-content-type="image"] {
+                @apply border-mainColor1;
+
+                img {
+                    @apply scale-110;
+                }
+            }
+
+            h3 {
+                a {
+                    @apply text-mainColor1;
+                }
+            }
+        }
+
+        > * {
+            @apply pointer-events-auto;
+        }
+    }
+
+    div {
+        &.pagebuilder-column {
+             @apply max-sm:!w-1/2;
+         }
+    }
+
+    [data-content-type="image"] {
+        @apply border rounded-3px !border-solid border-mainBorder bg-white min-h-50px h-full transition-all duration-300 overflow-hidden p-5%;
+    }
+}
+
+.cms-product-list {
+    h2 {
+        @apply text-xl font-bold mb-2.5 md:mb-4 md:text-h2 md:font-semibold;
+    }
+}
+
+.home-products {
+    @apply !mb-0 md:!mb-8 !p-0;
+
+    h2 {
+        @apply text-mob-xxl font-bold mb-3.25 md:mb-7.5 md:text-xxl md:font-semibold;
+    }
+
+    [data-content-type="image"] {
+        @apply mb-2.25 md:mb-8.5;
+    }
+
+    [data-content-type="text"] {
+        @apply md:pb-3.25;
+    }
+
+    h3 {
+        @apply text-xl font-semibold mb-2.25 md:text-h2 md:mb-3.75;
+    }
+
+    p {
+        @apply mb-2.5 md:mb-4.25;
+    }
+
+    .pagebuilder-column-group {
+        @apply md:-mx-3.5;
+    }
+
+    .pagebuilder-column-line {
+        @apply flex-wrap;
+    }
+
+    .pagebuilder-column {
+        @apply pb-5 md:px-2.75;
+    }
+
+    .pagebuilder-button-secondary {
+        span {
+            @apply align-top;
+        }
+    }
+
+    [data-content-type="buttons"] {
+        [data-content-type="button-item"] {
+            @apply m-0;
+        }
+    }
+}
+
+.info-block {
+    @apply !mb-7.5 !p-0 md:!mb-10;
+
+    h2 {
+        @apply text-xl font-bold mb-3.25 md:mb-8.75 md:text-h2 md:font-semibold;
+    }
+
+    .pagebuilder-column-group {
+        @apply rounded-5px overflow-hidden;
+    }
+
+    .pagebuilder-column-line {
+        @apply flex-wrap;
+    }
+
+    [data-content-type="image"] {
+        @apply max-h-400px;
+
+        img {
+            @apply max-h-full w-full object-cover;
+        }
+    }
+
+    .text-block {
+        @apply px-6 pb-4.25 pt-10.5 md:p-3.5 max-md:order-1;
+
+        [data-content-type="text"] {
+            @apply mx-auto pb-3 max-w-405px md:pb-5;
+        }
+
+        h3 {
+            @apply text-mob-xxl font-bold mb-3.75 md:font-semibold md:text-h2 md:mb-4.25;
+        }
+
+        p {
+            @apply mb-2 md:mb-4.25;
+        }
+    }
+
+    .logo-icon {
+        @apply pb-2.5 md:pb-5.75;
+
+        svg {
+            @apply inline-block max-md:w-30px max-md:h-auto;
+        }
+    }
+
+    [data-content-type="buttons"] {
+        @apply pb-4;
+
+        [data-content-type="button-item"] {
+            @apply m-0;
+        }
+    }
+
+    .pagebuilder-button-secondary {
+        span {
+            @apply align-top;
+        }
+    }
+}
+
+/*Brand list*/
+
+.brand-list {
+    h2 {
+        @apply text-xl font-bold mb-3.25 md:mb-8.75 md:text-h2 md:font-semibold;
+    }
+
+    .row-full-width-inner {
+        @apply py-0 mb-5 md:mb-7;
+    }
+
+    [data-content-type="slide"] {
+        .pagebuilder-slide-wrapper {
+            .pagebuilder-overlay {
+                @apply p-0;
+            }
+        }
+    }
+
+    [data-content-type="slider"] {
+        .carousel-nav {
+            @apply flex justify-between translate-x-0 m-0 top-0 bottom-0 left-0 right-0 pointer-events-none;
+
+            button {
+                @apply pointer-events-auto;
+
+                &:not(.disabled) {
+                     @apply hover:text-mainColor1;
+                 }
+            }
+        }
+    }
+
+    .glider-slide {
+        @apply m-0 px-3;
+
+        a {
+            @apply transition-all duration-300 hover:opacity-70;
+        }
+    }
+
+    .pagebuilder-column-line {
+        @apply flex flex-wrap justify-between items-center !w-auto -mx-2;
+    }
+
+    .pagebuilder-column {
+        @apply px-2 pb-4 !w-auto;
+        flex-basis: auto;
+    }
+}
+
+.promise-block {
+    @apply !m-0 !p-0;
+
+    h2 {
+        @apply text-mob-xxl font-bold mb-3.25 md:font-semibold md:text-h2 md:mb-12;
+    }
+
+    .pagebuilder-column-line {
+        @apply flex-wrap;
+    }
+
+    .pagebuilder-column {
+        @apply px-9 md:px-3.5 pb-8.5;
+    }
+
+    h3 {
+        @apply text-xl font-semibold mb-3 md:font-bold md:mb-5;
+    }
+
+    .image-block {
+        @apply text-mainColor1 mb-2 md:mb-7;
+    }
+
+    svg {
+        @apply inline-block max-md:max-w-50px max-md:h-auto;
+    }
+}
+
+/* Category pages */
+div.cms-category {
+    @apply m-0 p-0;
+}
+
+.category-title {
+    @apply pt-2.5 pb-2.75 md:pb-6 md:pt-6.75;
+
+    h2 {
+        @apply text-mob-xxl font-bold mb-1.25 md:font-semibold md:text-xxl;
+    }
+}
+
+.category-image {
+    @apply mb-6 md:mb-12.5;
+}
+
+.category-subtitle {
+    @apply text-xl font-semibold mb-3.25 md:mb-7.25 md:text-h2;
+}
+
+.product-box {
+    @apply bg-wolvendeSilver mb-5 px-2.5 pt-2.5 pb-5 md:mb-6.75 md:py-10;
+
+    .image-block {
+        @apply max-md:pb-6.25 max-md:order-first;
+    }
+
+    &.image-left {
+         @apply md:pl-5.5;
+
+        .image-block {
+            @apply lg:pl-12;
+        }
+    }
+
+    .pagebuilder-column-line {
+        @apply flex-wrap;
+    }
+
+    &.image-right {
+         @apply md:pr-5.5;
+
+        .image-block {
+            @apply lg:pr-12;
+        }
+    }
+
+    .text-block {
+        @apply md:p-3.5;
+
+        [data-content-type="text"] {
+            @apply mx-auto pb-0.5 max-w-470px md:pb-1.25;
+        }
+
+        h3 {
+            @apply text-xl font-semibold mb-2.25 md:text-h2 md:mb-5;
+        }
+
+        p {
+            @apply mb-4.75 md:mb-6;
+        }
+    }
+
+    .logo-icon {
+        @apply pb-2 md:pb-5.75;
+
+        svg {
+            @apply inline-block max-md:w-30px max-md:h-auto;
+        }
+    }
+
+    [data-content-type="buttons"] {
+        @apply md:pb-4;
+
+        [data-content-type="button-item"] {
+            @apply m-0;
+        }
+    }
+
+    .pagebuilder-button-secondary {
+        span {
+            @apply align-top;
+        }
+    }
+}
+
+/* CMS pages */
+
+.cms-our-story-,
+.cms-delivery-returns,
+.cms-privacy-policy,
+.cms-terms-of-service,
+.cms-cookie-policy,
+.cms-refund-policy {
+    .breadcrumbs {
+        display: none;
+    }
+
+    #maincontent {
+        @apply mt-3.25 mb-0 md:mt-13.5 md:mb-10.5;
+
+        .container {
+            @apply max-w-1262px;
+        }
+
+        [data-content-type="row"] {
+            &[data-appearance="contained"] {
+                 @apply max-w-1262px;
+             }
+
+            > div {
+                @apply m-0 p-0;
+            }
+        }
+
+        p {
+            @apply mb-4.5;
+        }
+
+        ul {
+            @apply pl-3.75 list-disc;
+
+            li {
+                @apply mb-4.5;
+            }
+        }
+    }
+}
+
+/* Global pages */
+.page-main {
+
+}
+
+.table-row-items > div.table-row-item {
+    @apply bg-container-darker;
+
+    &:nth-child(2n + 1) {
+        @apply bg-container-lighter;
+    }
+}
+
+
+/* CMS pages */
+.cms-page-view {
+    .top-container {
+        @apply mb-3;
+    }
+
+    .page-title-holder {
+        @apply mb-3;
+    }
+
+    [data-content-type="row"] {
+        > div {
+            @apply m-0 p-0;
+        }
+    }
+
+    #maincontent {
+        .category-list {
+            h3 {
+                @apply text-base m-0;
+
+                a {
+                    @apply no-underline;
+                }
+            }
+        }
+
+        h3 {
+            @apply text-xl font-semibold mb-2.25 md:mb-3.25 md:text-mob-xxl;
+        }
+
+        h4 {
+            @apply text-base font-semibold mb-2.25 md:mb-3.25 md:text-xl;
+        }
+
+        p {
+            @apply mb-3;
+        }
+
+        a {
+            @apply underline hover:no-underline;
+        }
+
+        ul {
+            @apply list-disc pl-4;
+
+            li {
+                @apply mb-3;
+            }
+        }
+    }
+
+    .delivery-regions,
+    .delivery-terms {
+        @apply mb-4;
+    }
+
+    .delivery-regions {
+        @apply text-sm;
+    }
+
+    .qr-code {
+        @apply max-w-200px max-sm:mx-auto;
+    }
+}
+
+/* Brand pages */
+
+.brand-title {
+    @apply mb-5;
+
+    &[data-content-type="row"] {
+        > div {
+            @apply mb-0 py-5;
+        }
+    }
+
+    .brand-logo {
+        @apply !w-200px max-w-1/3 border-r-2 border-mainBorder pr-3 sm:pr-5;
+        flex-basis: auto;
+    }
+
+    .brand-description {
+        @apply !w-auto flex-1 pl-3 sm:pl-5;
+
+        h2 {
+            @apply text-xl font-bold mb-2 md:text-mob-xxl;
+        }
+
+        p {
+            @apply mb-1;
+        }
+
+        [data-content-type="text"] {
+            > * {
+                @apply last-of-type:!mb-0;
+            }
+        }
+    }
+}

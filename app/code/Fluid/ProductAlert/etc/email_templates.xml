@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="catalog_productalert_email_stock_template" label="Stock Alert" file="stock_alert.html" type="html"
+              module="Fluid_ProductAlert" area="frontend"/>
+</config>

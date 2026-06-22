@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var AddressView $addressView */
+/** @var Escaper $escaper */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Hyva\Checkout\ViewModel\Checkout\AddressView;
+
+$addressView = $viewModels->require(AddressView\AddressViewBilling::class);
+?>
+<div>
+    <?= /* @noEscape */ $addressView->renderView() ?>
+
+    <?php if (! $addressView->isVirtual()): ?>
+        <div class="flex items-start mb-6 mt-2 p-4 bg-mainColor2 rounded-3px"
+             wire:target="billingAsShipping"
+             wire:loading.class="opacity-25"
+        >
+            <label class="inline-flex" for="billing-as-shipping">
+                <input id="billing-as-shipping"
+                       class="mt-0.75"
+                       name="billing-as-shipping"
+                       type="checkbox"
+                       wire:model="billingAsShipping"
+                       wire:loading.attr="disabled"
+                />
+
+                <span class="ml-2 text-gray-700 font-bold hover:cursor-pointer">
+                    <?= $escaper->escapeHtml(__('My billing and shipping address are the same')) ?>
+                </span>
+            </label>
+        </div>
+    <?php endif ?>
+</div>

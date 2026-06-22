@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Checkout\Block\Cart\Item\Renderer\Actions\Remove;
+use Magento\Framework\Escaper;
+
+/** @var Remove $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+
+/** @var HeroiconsSolid $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+?>
+<a href="#"
+   @click.prevent='hyva.postForm(<?= /* @noEscape */ $block->getDeletePostJson() ?>)'
+   x-data="{}"
+   class="action action-delete transition-all min-w-24px
+          flex justify-center items-center
+          hover:text-mainColor1"
+   title="<?= $escaper->escapeHtml(__('Remove item')) ?>"
+   aria-label="<?= $escaper->escapeHtml(__('Remove item')) ?>"
+>
+    <?= $heroicons->wolvendeTrashHtml('max-md:w-4.25 max-md:h-4.25', 18, 20); ?>
+    <span class="sr-only"><?= $escaper->escapeHtml(__('Remove item')) ?></span>
+</a>

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <head>
+        <title>My Alerts</title>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <container name="customer.my.alerts.wrapper" htmlTag="div" htmlClass="customer-alerts-wrapper">
+                <container name="customer.my.alerts.left"/>
+                <container name="customer.my.alerts.right" htmlTag="div" htmlClass="product-stock-alert-list">
+                    <block name="customer.my.alerts.stock" class="Fluid\ProductAlert\Block\Customer\Stock"
+                           template="Fluid_ProductAlert::customer/stock.phtml" cacheable="false">
+                        <arguments>
+                            <argument name="view_model" xsi:type="object">Fluid\ProductAlert\ViewModel\Stock</argument>
+                        </arguments>
+                    </block>
+                </container>
+            </container>
+        </referenceContainer>
+        <referenceBlock name="breadcrumbs">
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">dashboard</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="link" xsi:type="string">customer/account</item>
+                    <item name="title" xsi:type="string" translate="true">My Account</item>
+                    <item name="label" xsi:type="string" translate="true">My Account</item>
+                </argument>
+            </action>
+            <action method="addCrumb">
+                <argument name="crumbName" xsi:type="string">my-alerts</argument>
+                <argument name="crumbInfo" xsi:type="array">
+                    <item name="title" xsi:type="string" translate="true">My Alerts</item>
+                    <item name="label" xsi:type="string" translate="true">My Alerts</item>
+                </argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

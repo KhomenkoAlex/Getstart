@@ -1,0 +1,184 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\Navigation;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var Navigation $viewModelNavigation */
+$viewModelNavigation = $viewModels->require(Navigation::class);
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var HeroiconsSolid $heroiconsSolid */
+$heroiconsSolid = $viewModels->require(HeroiconsSolid::class);
+
+$uniqueId = '_' . uniqid();
+
+// Order is important here: 1. build the menu data, 2. then set the cache tags from the view model identities
+$menuItems = $viewModelNavigation->getNavigation(4);
+$menuLinksViewModel = $block->getMenuLinksViewModel();
+$block->setData('cache_tags', $viewModelNavigation->getIdentities());
+
+?>
+<div x-data="initMenuDesktop<?= $escaper->escapeHtml($uniqueId) ?>()"
+     class="z-30 order-2 sm:order-1 lg:order-2 lg:min-w-menu navigation hidden lg:block"
+>
+    <!-- desktop -->
+    <div x-ref="nav-desktop"
+         class="hidden lg:block lg:min-h-0">
+        <nav
+            class="w-full flex justify-between
+            w-auto min-h-0 transition-display"
+        >
+            <div class="mr-5 level-0"
+                 @mouseenter="hoverMenuActiveId = 'main-category'"
+                 @mouseleave="hoverMenuActiveId = 0"
+            >
+                <span class="flex items-center block text-md">
+                    <a class="w-full text-xl font-bold transition-border-color border-b-4 border-transparent pt-3 pb-2.5 hover:border-mainColor1 level-0"
+                       href="#"
+                       title="<?= $escaper->escapeHtml(__('Products catalog')); ?>"
+                       aria-label="<?= $escaper->escapeHtml(__('Products catalog')); ?>"
+                       :class="{
+                                'border-mainColor1' : hoverMenuActiveId === 'main-category'
+                            }">
+                        <span class="flex-1"><?= $escaper->escapeHtml(__('Products catalog')); ?></span>
+
+                        <?= $heroicons->chevronDownHtml('inline-block pl-1.5 ml-auto', 23, 17); ?>
+                    </a>
+                </span>
+
+                <div
+                    class="absolute flex left-0 top-full z-10 hidden shadow-lg bg-white w-full"
+                    :class="{
+                                'hidden' : hoverMenuActiveId !== 'main-category',
+                                'block' : hoverMenuActiveId === 'main-category'
+                            }">
+                    <div class="bg-mainColor2 py-2 min-w-200px max-w-300px">
+                        <?php foreach ($menuItems as $index => $menuItem): ?>
+                            <div class="level-0 transition-all duration-300"
+                                <?php if ($index === array_key_first($menuItems)): ?>
+                                    x-data="{ firstItem: '<?= /* @noEscape */ (string) $index ?>' }"
+                                <?php else: ?>
+                                    x-data="{ firstItem: '' }"
+                                <?php endif; ?>
+                                 @mouseenter="hoverPanelActiveId = '<?= /* @noEscape */ (string) $index ?>'"
+                                 :class="{
+                                    'bg-white' : !hoverPanelActiveId && firstItem === '<?= /* @noEscape */ (string) $index ?>' || hoverPanelActiveId === '<?= /* @noEscape */ (string) $index ?>'
+                                }">
+                                <span class="flex items-center text-md">
+                                    <a class="flex items-center transition-all w-full text-base font-bold border-transparent px-3 py-2 level-0"
+                                       href="<?= $escaper->escapeUrl($menuItem['url']) ?>"
+                                       title="<?= $escaper->escapeHtmlAttr($menuItem['name']) ?>"
+                                       aria-label="<?= $escaper->escapeHtmlAttr($menuItem['name']) ?>"
+                                       >
+                                        <?php if ($escaper->escapeHtml($menuItem['image'])): ?>
+                                            <div class="max-w-40px mr-3 rounded-3px overflow-hidden">
+                                                <img src="<?= $escaper->escapeHtml($menuItem['image']) ?>"
+                                                     alt="<?= $escaper->escapeHtmlAttr($menuItem['name']) ?>"
+                                                     title="<?= $escaper->escapeHtmlAttr($menuItem['name']) ?>" />
+                                            </div>
+                                        <?php endif; ?>
+
+                                        <span class="flex-1"><?= $escaper->escapeHtml($menuItem['name']) ?></span>
+
+                                        <?php if (!empty($menuItem['childData'])): ?>
+                                            <?= $heroicons->chevronRightHtml('inline-block pl-1.5 ml-auto', 23, 17); ?>
+                                        <?php endif; ?>
+                                    </a>
+                                </span>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+
+                        <?php foreach ($menuItems as $index => $menuItem): ?>
+                            <?php if (!empty($menuItem['childData'])): ?>
+                                <div
+                                    class="hidden flex-1 px-6 py-4"
+                                    style="columns: 3;"
+                                    <?php if ($index === array_key_first($menuItems)): ?>
+                                        x-data="{ firstItem: '<?= /* @noEscape */ (string) $index ?>' }"
+                                    <?php else: ?>
+                                        x-data="{ firstItem: '' }"
+                                    <?php endif; ?>
+                                    @mouseenter="hoverPanelActiveId = '<?= /* @noEscape */ (string) $index ?>'"
+                                    :class="{
+                                    'hidden' : !hoverPanelActiveId && !firstItem || hoverPanelActiveId && hoverPanelActiveId !== '<?= /* @noEscape */ (string) $index ?>',
+                                    'block' : !hoverPanelActiveId && firstItem === '<?= /* @noEscape */ (string) $index ?>' || hoverPanelActiveId === '<?= /* @noEscape */ (string) $index ?>'
+                                }">
+                                    <?php foreach ($menuItem['childData'] as $subMenuItem): ?>
+                                    <div class="px-3 py-1 my-1 first:mt-0 overflow-hidden">
+                                        <a href="<?= $escaper->escapeUrl($subMenuItem['url']) ?>"
+                                           title="<?= $escaper->escapeHtmlAttr($subMenuItem['name']) ?>"
+                                           class="hover:underline"
+                                        >
+                                            <strong class="text-base">
+                                                <?= $escaper->escapeHtml($subMenuItem['name']) ?>
+                                            </strong>
+                                        </a>
+
+                                        <div class="">
+                                            <?php foreach ($subMenuItem['childData'] as $subSubMenuItem): ?>
+                                                <div class="mt-1">
+                                                    <a href="<?= $escaper->escapeUrl($subSubMenuItem['url']) ?>"
+                                                       title="<?= $escaper->escapeHtmlAttr($subSubMenuItem['name']) ?>"
+                                                       class="hover:underline"
+                                                    >
+                                                        <span class="text-base">
+                                                            <?= $escaper->escapeHtml($subSubMenuItem['name']) ?>
+                                                        </span>
+                                                    </a>
+                                                </div>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </div>
+            </div>
+
+            <?php foreach ($menuLinksViewModel->getMenuLinks() as $menuLink) : ?>
+                <div class="relative mr-5 level-0">
+                    <span class="flex items-center block text-md">
+                        <a class="w-full text-xl font-bold transition-border-color border-b-4 border-transparent pt-3 pb-2.5 hover:border-mainColor1 level-0"
+                           href="<?= $menuLink->getUrl(); ?>"
+                           title="<?= $escaper->escapeHtml(__($menuLink->getTitle())); ?>"
+                        >
+                            <?= $escaper->escapeHtml(__($menuLink->getTitle())); ?>
+                        </a>
+                    </span>
+                </div>
+            <?php endforeach; ?>
+        </nav>
+    </div>
+</div>
+<script>
+    'use strict';
+
+    const initMenuDesktop<?= $escaper->escapeHtml($uniqueId) ?> = () => {
+        return {
+            firstActive: true,
+            hoverMenuActiveId: null,
+            hoverPanelActiveId: null,
+            setActiveMenu(menuNode) {
+                Array.from(menuNode.querySelectorAll('a')).filter(link => {
+                    return link.href === window.location.href.split('?')[0];
+                }).map(item => {
+                    item.classList.add('border-mainColor1');
+                    item.closest('div.level-0') &&
+                    item.closest('div.level-0').querySelector('a.level-0').classList.add('border-mainColor1');
+                });
+            }
+        }
+    }
+</script>

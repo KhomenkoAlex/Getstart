@@ -1,0 +1,18 @@
+form,
+fieldset {
+    .field.field-error {
+        .required {
+            .form-input {
+                @apply border-red-500;
+            }
+        }
+    }
+
+    .field.field-success {
+        .required {
+            .form-input {
+                @apply border-green-500;
+            }
+        }
+    }
+}

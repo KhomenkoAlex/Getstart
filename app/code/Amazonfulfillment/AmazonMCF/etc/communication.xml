@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
+    <topic name="amazonmcf.queue.mapping" request="string">
+        <handler name="processMappingToQueue"  type="Amazonfulfillment\AmazonMCF\Model\Queue\Consumer" method="process" />
+    </topic>
+    <topic name="amazonmcf.queue.mapping-automap" request="string">
+        <handler name="processMappingAutomapToQueue"  type="Amazonfulfillment\AmazonMCF\Model\Queue\ConsumerAutomap" method="process" />
+    </topic>
+    <topic name="amazonmcf.queue.mapping-inventory" request="string">
+        <handler name="processMappingInventoryToQueue"  type="Amazonfulfillment\AmazonMCF\Model\Queue\ConsumerInventory" method="process" />
+    </topic>
+</config>

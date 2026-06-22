@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Theme\Block\Html\Footer;
+use Magento\Framework\Escaper;
+
+/** @var Footer $block */
+/** @var Escaper $escaper */
+?>
+
+<span><?= $escaper->escapeHtml($block->getCopyright()) ?></span>

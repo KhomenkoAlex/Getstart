@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var ProductPage $productViewModel */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductPage;
+use Magento\Framework\Escaper;
+
+$productViewModel = $viewModels->require(ProductPage::class);
+$product = $productViewModel->getProduct();
+
+?>
+<div class="flex pb-3 mb-4 md:flex-row border-b-2 border-mainBorder">
+    <h2 class="text-mob-xxl title-font font-semibold w-full md:text-h2">
+        <?= $escaper->escapeHtml(__('Description')) ?>
+    </h2>
+</div>

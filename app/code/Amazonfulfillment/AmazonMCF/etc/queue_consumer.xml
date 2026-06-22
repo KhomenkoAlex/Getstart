@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/consumer.xsd">
+    <consumer name="amazonmcf.queue.mapping"
+              queue="amazonmcf.queue.mapping"
+              connection="db"
+              maxMessages="5000"
+              consumerInstance="Magento\Framework\MessageQueue\Consumer"
+              handler="Amazonfulfillment\AmazonMCF\Model\Queue\Consumer::process"/>
+    <consumer name="amazonmcf.queue.mapping-automap"
+              queue="amazonmcf.queue.mapping-automap"
+              connection="db"
+              maxMessages="5000"
+              consumerInstance="Magento\Framework\MessageQueue\Consumer"
+              handler="Amazonfulfillment\AmazonMCF\Model\Queue\ConsumerAutomap::process"/>
+    <consumer name="amazonmcf.queue.mapping-inventory"
+              queue="amazonmcf.queue.mapping-inventory"
+              connection="db"
+              maxMessages="5000"
+              consumerInstance="Magento\Framework\MessageQueue\Consumer"
+              handler="Amazonfulfillment\AmazonMCF\Model\Queue\ConsumerInventory::process"/>
+</config>

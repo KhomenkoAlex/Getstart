@@ -1,0 +1,17 @@
+#customer-login-container,
+#customer-create-account,
+#customer-account-forgotpassword {
+    @apply flex flex-col justify-between gap-5;
+
+    .form-input {
+        @apply w-full;
+    }
+
+    @screen md {
+        @apply flex-row;
+    }
+}
+
+#password-strength-meter-container {
+    @apply bg-white w-full px-1.75 py-0.75;
+}

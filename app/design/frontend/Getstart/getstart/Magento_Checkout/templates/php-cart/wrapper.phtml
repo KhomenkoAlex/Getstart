@@ -1,0 +1,34 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Checkout\Block\Cart;
+use Magento\Framework\Escaper;
+
+/** @var Cart $block */
+/** @var Escaper $escaper */
+?>
+
+<div class="w-full mb-6 clearfix">
+    <div class="w-full bg-mainColor2 lg:w-cart-aside float-left mb-2.5 top-80px rounded-3px p-5
+                md:p-4 md:float-right md:order-2
+                lg:sticky
+                xl:mb-0">
+        <div class="flex pb-3 ">
+            <h2 class="text-xl w-full md:text-mob-xxl font-bold">
+                <?= $escaper->escapeHtml(__('Order Summary')) ?>
+            </h2>
+        </div>
+        <?= $block->getChildHtml('cart.summary') ?>
+    </div>
+    <div class="w-full lg:w-cart-main float-left lg:order-1 lg:pr-5">
+        <?= $block->getChildHtml('form_before') ?>
+        <?= $block->getChildHtml('cart-items') ?>
+        <?= $block->getChildHtml('checkout_cart_widget') ?>
+    </div>
+    <?php if ($block->getChildHtml('cart.discount')): ?>
+        <div class="w-full lg:w-cart-main lg:pr-5">
+            <?= $block->getChildHtml('cart.discount') ?>
+        </div>
+    <?php endif ?>
+</div>

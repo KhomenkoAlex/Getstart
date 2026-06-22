@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+   <acl>
+     <resources>
+        <resource id="Magento_Backend::admin">
+           <resource id="Amazonfulfillment_AmazonMCF::amazonmcf" title="Amazon MCF" sortOrder="10" >
+              <resource id="Amazonfulfillment_AmazonMCF::setup" title="Setup" sortOrder="50" />
+              <resource id="Amazonfulfillment_AmazonMCF::sku_mapping" title="SKU mapping" sortOrder="100" />
+              <resource id="Amazonfulfillment_AmazonMCF::shipping_rate" title="Shipping rates" sortOrder="200"/>
+              <resource id="Amazonfulfillment_AmazonMCF::shipmentstatus" title="Settings" sortOrder="250"/>
+              <resource id="Amazonfulfillment_AmazonMCF::help" title="Help" sortOrder="300"/>
+              <resource id="Amazonfulfillment_AmazonMCF::log" title="Logs" sortOrder="350"/>
+           </resource>
+        </resource>
+     </resources>
+   </acl>
+</config>

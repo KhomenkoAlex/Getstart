@@ -1,0 +1,86 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Image;
+use Magento\Wishlist\Model\Item;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+
+/** @var ViewModelRegistry $viewModels */
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var HeroiconsSolid $heroiconsSolid */
+$heroiconsSolid = $viewModels->require(HeroiconsSolid::class);
+
+/** @var Image $block */
+/** @var Escaper $escaper */
+
+/** @var Item $item */
+$item = $block->getItem();
+$product = $item->getProduct();
+$_product = $product;
+?>
+
+<div x-data="{ openInfo: '' }"
+     class="image-holder"
+     :class="{ 'info-active' : openInfo == 'open', 'info-inactive' : openInfo == 'close' }">
+    <div class="relative mb-2 overflow-hidden rounded-3px">
+        <a class="product photo relative product-item-photo block w-full" tabindex="-1"
+           href="<?= $escaper->escapeUrl($block->getProductUrl($item)) ?>"
+           title="<?= $escaper->escapeHtmlAttr($product->getName()) ?>">
+            <?= $block->getImage($block->getProductForThumbnail($item), 'wishlist_thumbnail')->toHtml() ?>
+        </a>
+
+        <?php
+            $oldSku = $_product->getResource()->getAttribute('sku')->getFrontend()->getValue($_product);
+            $brandLogo = $_product->getResource()->getAttribute('manufacturer')->getFrontend()->getValue($_product);
+        ?>
+
+        <?php if ($brandLogo): ?>
+            <?php
+                $brandLogoText = strtolower(str_replace(" ", "-",$brandLogo));
+                $brandLogoUrl = 'images/brands-logo/' . $brandLogoText . '-logo.png';
+            ?>
+            <div class="brand-logo absolute right-0 bottom-0 p-1 bg-white bg-opacity-80 max-w-33% pointer-events-none">
+                <img class="max-h-45px"
+                     src="<?php echo $this->getViewFileUrl($brandLogoUrl); ?>" alt="<?= /* @noEscape */ $brandLogo; ?>">
+            </div>
+        <?php endif; ?>
+
+        <!-- TODO Max: вывести некоторые артибуты -->
+        <ul class="product-params absolute left-0 right-0 top-full h-full bg-white overflow-auto z-10
+                   transition-all duration-500
+                   !hidden">
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Напруга:</strong> <span>12V</span></li>
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Потужність:</strong> <span>0.9kW</span></li>
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Напрям обертання:</strong> <span>CR</span></li>
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Кількість зубців:</strong> <span>10</span></li>
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Розмір кріплення фланця:</strong> <span>67.95mm</span></li>
+            <li class="flex justify-between py-2 px-3 odd:bg-mainColor2"><strong class="pr-3">Виліт бендикса:</strong> <span>18.55mm</span></li>
+        </ul>
+
+        <?php if ($oldSku): ?>
+            <div class="absolute left-0 top-0 py-1.5 px-2.5 bg-white bg-opacity-80 font-bold">
+                <?= $oldSku;?>
+            </div>
+        <?php endif; ?>
+    </div>
+
+    <div class="flex justify-between mb-2">
+        <a href="#"
+           title="<?= $escaper->escapeHtmlAttr(__('Show more Info')) ?>"
+           @click.prevent="openInfo != 'open' ? openInfo = 'open' : openInfo = 'close'"
+           class="info-button rounded-full w-9 h-9 bg-mainColor2 p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack mr-2
+                  transition-all duration-300
+                  hover:text-white hover:bg-mainColor1
+                  !hidden">
+            <?= $heroicons->getstartInfoHtml(
+                'transition-transform transform duration-300 ease-in-out',
+                16,
+                16
+            ); ?>
+        </a>
+    </div>
+</div>

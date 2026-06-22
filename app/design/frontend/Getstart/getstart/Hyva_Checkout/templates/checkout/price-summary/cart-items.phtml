@@ -1,0 +1,153 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var FormatterViewModel $formatterViewModel */
+/** @var ViewModelRegistry $viewModels */
+/** @var HeroiconsOutline $icons */
+/** @var CartItems $magewire */
+/** @var CartItemsViewModel $cartItemsViewModel */
+
+use Hyva\Checkout\Magewire\Checkout\PriceSummary\CartItems;
+use Hyva\Checkout\ViewModel\Checkout\PriceSummary\CartItems as CartItemsViewModel;
+use Hyva\Checkout\ViewModel\Checkout\Formatter as FormatterViewModel;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+$icons = $viewModels->require(HeroiconsOutline::class);
+$formatterViewModel = $viewModels->require(FormatterViewModel::class);
+$cartItemsViewModel = $viewModels->require(CartItemsViewModel::class);
+
+$quoteItems = $magewire->getQuoteItemData();
+?>
+<div x-data="{ expand: $wire.expand }">
+    <?php if ($quoteItems): ?>
+        <header>
+            <button type="button"
+                    class="flex items-center justify-between w-full
+                           mb-4
+                           font-bold
+                           focus:outline-none
+                           hover:text-mainColor1"
+                    x-on:click="expand = ! expand"
+                    x-bind:title="expand ? '<?= $escaper->escapeHtml(__('Hide items')) ?>' : '<?= $escaper->escapeHtml(__('Show items')) ?>'"
+            >
+                <div class="flex relative">
+                    <?= $icons->wolvendeCartHtml(
+                        "w-5 h-5 sm:h-30px sm:w-30px hover:text-mainColor1",
+                        30,
+                        30
+                    ) ?>
+
+                    <span class="absolute
+                                 top-0
+                                 right-0
+                                 border-2
+                                 border-mainBlack
+                                 text-mainBlack
+                                 px-1
+                                 pt-0.75
+                                 pb-1.25
+                                 -mt-5
+                                 -mr-4
+                                 text-xs
+                                 font-semibold
+                                 min-w-24px
+                                 leading-none
+                                 text-center
+                                 uppercase
+                                 transform
+                                 -translate-x-1
+                                 translate-y-1/2
+                                 rounded-full
+                                 bg-white block"
+                    >
+                        <?= /* @noEscape */ count($quoteItems) ?>
+                    </span>
+                </div>
+
+                <span :class="{ 'transform rotate-180': expand }">
+                    <?= $icons->chevronDownHtml('w-4 h-4', 16, 16) ?>
+                </span>
+            </button>
+        </header>
+
+        <div class="cart-items mt-4 border-t border-mainBorder"
+             x-show="expand"
+             x-cloak
+        >
+            <div class="flex flex-col h-full space-y-6 my-4">
+                <div class="relative grid gap-6 sm:gap-8">
+                    <?php foreach ($quoteItems as $item): ?>
+                        <div class="flex gap-4">
+                            <div class="flex-none relative">
+                                <img src="<?= $escaper->escapeUrl($item['thumbnail']) ?>"
+                                     width="75"
+                                     height="75"
+                                     alt="<?= $escaper->escapeHtmlAttr($item['name']) ?>"
+                                     loading="lazy"
+                                     class="rounded-3px"
+                                />
+
+                                <span class="absolute
+                                             top-0
+                                             right-0
+                                             border-2
+                                             border-mainBlack
+                                             text-mainBlack
+                                             px-1
+                                             pt-0.75
+                                             pb-1.25
+                                             -mt-5
+                                             -mr-4
+                                             text-xs
+                                             font-semibold
+                                             min-w-24px
+                                             leading-none
+                                             text-center
+                                             uppercase
+                                             transform
+                                             -translate-x-1
+                                             translate-y-1/2
+                                             rounded-full
+                                             bg-white block"
+                                >
+                                    <?= /* @noEscape */ $item['qty'] ?>
+                                </span>
+                            </div>
+
+                            <div class="flex-grow space-y-2">
+                                <div class="flex gap-4 md:gap-0 justify-between flex-col md:flex-row">
+                                    <div class="product-title">
+                                        <p class="font-bold">
+                                            <?= $escaper->escapeHtml($item['name']) ?>
+                                        </p>
+
+                                        <p class="text-sm">
+                                            <?= $escaper->escapeHtml($item['sku']) ?>
+                                        </p>
+                                    </div>
+
+                                    <div class="product-price">
+                                        <span>
+                                            <?= /* @noEscape */ $formatterViewModel->currency($item['price']) ?>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <?php $optionsRenderer = $cartItemsViewModel->getProductOptionsRenderer($block, $item['product_type']) ?>
+                                <?php if ($optionsRenderer): ?>
+                                    <?= /* @noEscape */ $optionsRenderer->setData('quote_item', $item)->toHtml() ?>
+                                <?php endif ?>
+                            </div>
+                        </div>
+                    <?php endforeach ?>
+                </div>
+            </div>
+        </div>
+    <?php endif ?>
+</div>

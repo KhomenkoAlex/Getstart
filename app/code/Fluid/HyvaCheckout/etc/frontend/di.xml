@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Hyva\Checkout\Model\Form\EntityFormFieldFactory">
+        <arguments>
+            <argument name="customFields" xsi:type="array">
+                <item name="reward_update_notification" xsi:type="string">Fluid\HyvaCheckout\Model\Form\EntityField\EavEntityAddress\RewardPointsAttributeField</item>
+                <item name="reward_warning_notification" xsi:type="string">Fluid\HyvaCheckout\Model\Form\EntityField\EavEntityAddress\RewardPointsAttributeField</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

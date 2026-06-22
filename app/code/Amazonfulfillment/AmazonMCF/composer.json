@@ -1,0 +1,17 @@
+{
+    "name": "amazonfulfillment/amazonmcf",
+    "description": "Enables connection to Amazon Multi-Channel Fulfillment account.",  
+    "type": "magento2-module",
+    "version": "1.0.2",
+    "license": [
+        "OSL-3.0"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Amazonfulfillment\\AmazonMCF\\": ""
+        }
+    }
+}

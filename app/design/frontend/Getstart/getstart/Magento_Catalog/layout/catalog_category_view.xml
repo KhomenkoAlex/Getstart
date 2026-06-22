@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="2columns-left" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="catalog_list_item" />
+    <body>
+        <referenceContainer name="main.content">
+            <container name="category.view.top" htmlTag="div" htmlId="category-view-top" htmlClass="category-top" before="-">
+                <container name="category.view.top.container" htmlTag="div" htmlClass="container" before="-"/>
+            </container>
+            <container name="category.view.bottom" htmlTag="div" htmlId="category-view-bottom" htmlClass="category-bottom" after="category.view.container"/>
+        </referenceContainer>
+
+        <move element="page.main.title" destination="category.view.top.container"/>
+        <move element="category.image" destination="category.view.top.container" before="-"/>
+        <move element="category.description" destination="category.view.bottom"/>
+    </body>
+</page>

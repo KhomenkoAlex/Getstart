@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Hyva\Theme\ViewModel\Store;
+use Hyva\Theme\ViewModel\StoreSwitcher;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Store\ViewModel\SwitcherUrlProvider;
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsSolid $heroiconsSolid */
+$heroiconsSolid = $viewModels->require(HeroiconsSolid::class);
+
+/** @var SwitcherUrlProvider $switcherUrlProvider */
+$switcherUrlProvider = $viewModels->require(SwitcherUrlProvider::class);
+
+/** @var Store $storeViewModel */
+$storeViewModel = $viewModels->require(Store::class);
+
+/** @var StoreSwitcher $storeSwitcherViewModel */
+$storeSwitcherViewModel = $viewModels->require(StoreSwitcher::class);
+
+$currentStore = $storeSwitcherViewModel->getStore();
+?>
+<?php if (count($storeSwitcherViewModel->getStores()) > 1): ?>
+    <div x-data="{ open: false }"
+         class="ml-auto"
+    >
+        <div class="relative inline-block text-left">
+            <button @click.prevent="open = !open"
+                    @click.outside="open = false"
+                    @keydown.window.escape="open=false"
+                    type="button"
+                    class="inline-flex items-center w-full py-1 focus:outline-none hover:text-iconHover"
+                    aria-haspopup="true"
+                    aria-expanded="true"
+            >
+                <?= $escaper->escapeHtml($currentStore->getName()) ?>
+                <?= $heroiconsSolid->chevronDownHtml("flex self-center h-5 w-5 -mr-1 ml-2", 25, 25) ?>
+            </button>
+            <nav x-cloak=""
+                 x-show="open"
+                 class="absolute text-mainBlack right-0 top-full w-36 overflow-auto origin-top-left rounded-3px shadow-lg bg-container-lighter">
+                <div role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                <?php foreach ($storeSwitcherViewModel->getStores() as $lang): ?>
+                    <?php if ($lang->getId() != $storeViewModel->getStoreId()): ?>
+                        <a href="<?= $escaper->escapeUrl($switcherUrlProvider->getTargetStoreRedirectUrl($lang)) ?>"
+                           class="transition-all block px-4 py-1.5 hover:bg-testColor"
+                        >
+                            <?= $escaper->escapeHtml($lang->getName()) ?>
+                        </a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+                </div>
+            </nav>
+        </div>
+    </div>
+<?php endif; ?>

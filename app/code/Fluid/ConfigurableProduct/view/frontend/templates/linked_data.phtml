@@ -1,0 +1,138 @@
+<?php
+/**
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\ConfigurableProduct\Block\Product\View\Type\Configurable $block
+ */
+?>
+
+<script>
+    let isSalableSubProducts = {};
+
+    function schemaJson() {
+        const initStructuredData = function (data) {
+            const name = document.getElementById('product-name').textContent;
+            if (!name) {
+                return;
+            }
+
+            const url = new URL(document.URL);
+            const params = new URLSearchParams(url.hash.split('#').pop());
+            const attributes = Object.fromEntries(params.entries());
+
+            function deepEqual(x, y) {
+                const ok = Object.keys, tx = typeof x, ty = typeof y;
+                return x && y && tx === 'object' && tx === ty ? (
+                    ok(x).length === ok(y).length &&
+                    ok(x).every(key => deepEqual(x[key], y[key]))
+                ) : (x === y);
+            }
+
+            const productId = Object.keys(data.index).find(key => deepEqual(data.index[key], attributes));
+
+            if (!productId) {
+                return;
+            }
+
+            const description = document.getElementById('product-description').textContent;
+            const sku = data.sku[productId];
+            const image = data.images[productId] ? data.images[productId].map(function (image) {
+                return image.full.split('?').shift();
+            }) : document.getElementById('main-product-photo').getAttribute('src')
+
+            const currency = document.querySelectorAll('[property="product:price:currency"]')[0].getAttribute('content') || "GBP";
+
+            const finalPrice = data.optionPrices[productId].finalPrice.amount;
+            const metaTag = document.querySelector('meta[property="product:price:amount"]');
+            metaTag.content = finalPrice;
+
+            const availability = document.getElementById('product-availability').textContent;
+            console.log(availability);
+
+            const json = {
+                "@context": "https://schema.org/",
+                "@type": "Product",
+                "name": name,
+                "image": image,
+                "description": description,
+                "sku": sku,
+                "offers": {
+                    "@type": "Offer",
+                    "priceCurrency": currency,
+                    "price": finalPrice,
+                    "itemCondition": "https://schema.org/NewCondition",
+                    "availability": availability
+                }
+            };
+
+            const script = document.createElement('script');
+            script.setAttribute('type', 'application/ld+json');
+            script.textContent = JSON.stringify(json);
+            document.head.appendChild(script);
+        };
+
+        const productId = <?= $escaper->escapeJs($block->getProduct()->getId()) ?>;
+
+        fetch(
+            window.BASE_URL + 'catalog/configurable/jsonconfig/?id=' + productId,
+            {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            }
+        )
+        .then(response => response.json())
+        .then(data => {
+            const topLevelKey = Object.keys(data.salable)[0];
+            isSalableSubProducts = Object.keys(data.out_of_stock).length > 0 ?
+                {[topLevelKey]: findDifferences(data.salable[topLevelKey], data.out_of_stock[topLevelKey])} :
+                data.salable;
+            initStructuredData(data);
+            setSalable();
+        });
+    } schemaJson();
+
+    function findDifferences(salable, out_of_stock) {
+        const diff = {};
+
+        for (let key in salable) {
+            if (typeof out_of_stock[key] === 'undefined') {
+                diff[key] = salable[key];
+            } else if (typeof salable[key] === 'object' && typeof out_of_stock[key] === 'object') {
+                const nestedDiff = findDifferences(salable[key], out_of_stock[key]);
+                if (Object.keys(nestedDiff).length > 0) {
+                    diff[key] = nestedDiff;
+                }
+            }
+        }
+
+        return diff;
+    }
+
+    function setSalable() {
+        function waitForElm(selector) {
+            return new Promise(resolve => {
+                if (document.querySelector(selector)) {
+                    return resolve(document.querySelector(selector));
+                }
+
+                const observer = new MutationObserver(mutations => {
+                    if (document.querySelector(selector)) {
+                        resolve(document.querySelector(selector));
+                        observer.disconnect();
+                    }
+                });
+
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            });
+        }
+
+        waitForElm('.option-box').then(() => {
+            const getAttributeId = Object.keys(isSalableSubProducts)[0],
+                getOptionId = Object.keys(isSalableSubProducts[getAttributeId]);
+            getOptionId.forEach(element => document.getElementById('option-' + getAttributeId + '-' + element).classList.add('is-saleable'));
+        });
+    }
+</script>

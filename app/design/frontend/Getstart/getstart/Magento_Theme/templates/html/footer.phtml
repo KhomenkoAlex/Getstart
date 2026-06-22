@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+?>
+<div class="body-font">
+    <div class="container px-2.5 pt-3 pb-3.25 mx-auto text-center md:pt-5 sm:px-5">
+        <?= $block->getBlockHtml('form.subscribe') ?>
+    </div>
+
+    <div class="bg-footerGray1 text-white">
+        <div class="container p-0 pb-5 flex flex-wrap order-first sm:px-5 sm:py-5">
+            <?php foreach ($block->getChildNames() as $childName): ?>
+                <?= $childName !== 'footer-copyright' && $childName !== 'form.subscribe' && $childName !== 'footer_cards' ? $block->getBlockHtml($childName) : '' ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</div>
+
+<div class="bg-footerGray2 brightness-110 text-white">
+    <div class="container flex items-center justify-between py-2.5 px-5 mx-auto
+                max-md:flex-wrap">
+        <div class="text-base mr-3
+                    max-md:w-full max-md:mr-0 max-md:mb-2 max-md:text-center">
+            <?= $block->getChildHtml('copyright') ?>
+        </div>
+
+        <div class="max-md:w-full max-md:text-center">
+            <?= $block->getChildHtml('footer_cards') ?>
+        </div>
+    </div>
+</div>

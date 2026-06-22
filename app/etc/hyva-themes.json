@@ -1,0 +1,19 @@
+{
+    "extensions": [
+        {
+            "src": "vendor\/hyva-themes\/magento2-theme-module\/src"
+        },
+        {
+            "src": "vendor\/magewirephp\/magewire\/src"
+        },
+        {
+            "src": "vendor\/hyva-themes\/magento2-hyva-checkout\/src"
+        },
+        {
+            "src": "vendor\/hyva-themes\/magento2-hyva-checkout-paypal\/src"
+        },
+        {
+            "src": "vendor\/mollie\/magento2-hyva-checkout\/src\/Mollie_HyvaCheckout"
+        }
+    ]
+}

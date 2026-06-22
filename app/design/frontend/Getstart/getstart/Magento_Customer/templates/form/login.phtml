@@ -1,0 +1,150 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\Customer\LoginButton;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\HeroiconsSolid;
+use Hyva\Theme\ViewModel\ReCaptcha;
+use Magento\Customer\Block\Form\Login;
+use Magento\Framework\Escaper;
+
+/** @var Escaper $escaper */
+/** @var Login $block */
+/** @var LoginButton $loginButtonViewModel */
+/** @var ViewModelRegistry $viewModels */
+/** @var ReCaptcha $recaptcha */
+/** @var HeroiconsOutline $heroiconsoutline */
+/** @var HeroiconsSolid $heroiconssolid */
+
+$heroiconsoutline = $viewModels->require(HeroiconsOutline::class);
+$heroiconssolid = $viewModels->require(HeroiconsSolid::class);
+$loginButtonViewModel = $viewModels->require(LoginButton::class);
+
+// Do not replace this with $viewModels->require(ReCaptcha::class); that might break the dependency
+// on the Magento_ReCaptchaCustomer module
+$recaptcha = $block->getData('viewModelRecaptcha');
+?>
+<div class="w-full md:w-1/2 card">
+    <div aria-labelledby="block-customer-login-heading">
+        <form class="form form-login"
+              action="<?= $escaper->escapeUrl($block->getPostActionUrl()) ?>"
+              method="post"
+              x-data="initCustomerLoginForm()"
+              @submit.prevent="submitForm()"
+              id="customer-login-form">
+            <?= $block->getBlockHtml('formkey') ?>
+            <fieldset class="fieldset login">
+                <legend class="w-full mb-0">
+                    <h2 class="text-xl font-bold mb-2.25 md:mb-3.25 md:text-mob-xxl">
+                        <?= $escaper->escapeHtml(__('Registered client')) ?>
+                    </h2>
+                </legend>
+                <div class="py-5 px-7 bg-mainColor2 rounded-3px">
+                    <div class="mb-5.25 md:mb-4.25">
+                        <?= $escaper->escapeHtml(
+                            __('If you have an account, sign in with your email address.')
+                        ) ?>
+                    </div>
+                    <div class="field email required">
+                        <label class="label" for="email"><span><?= $escaper->escapeHtml(__('Email')) ?></span></label>
+                        <div class="control">
+                            <input name="login[username]"
+                                   class="form-input w-full"
+                                   required
+                                   value="<?= $escaper->escapeHtmlAttr($block->getUsername()) ?>"
+                                <?php if ($block->isAutocompleteDisabled()): ?>
+                                    autocomplete="off"
+                                <?php endif; ?>
+                                   id="email"
+                                   type="email"
+                                   title="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"/>
+                        </div>
+                    </div>
+                    <div class="field password required">
+                        <label for="pass" class="label"><span><?= $escaper->escapeHtml(__('Password')) ?></span></label>
+                        <div class="control flex items-center">
+                            <div x-on:click="showPassword = !showPassword"
+                                 class="show-password cursor-pointer p-2 -ml-9 order-1"
+                                 :title="showPassword ? '<?= $escaper->escapeJs(__('Hide Password')) ?>' : '<?= $escaper->escapeJs(__('Show Password')) ?>'"
+                                 :aria-label="showPassword ? '<?= $escaper->escapeJs(__('Hide Password')) ?>' : '<?= $escaper->escapeJs(__('Show Password')) ?>'"
+                            >
+                                <template x-if="!showPassword">
+                                    <?= $heroiconssolid->eyeHtml('w-5 h-5'); ?>
+                                </template>
+                                <template x-if="showPassword">
+                                    <?= $heroiconssolid->eyeOffHtml('w-5 h-5'); ?>
+                                </template>
+                            </div>
+                            <input name="login[password]"
+                                   class="form-input w-full"
+                                   required
+                                   :type="showPassword ? 'text' : 'password'"
+                                <?php if ($block->isAutocompleteDisabled()): ?>
+                                    autocomplete="off"
+                                <?php endif; ?>
+                                   id="pass"
+                                   title="<?= $escaper->escapeHtmlAttr(__('Password')) ?>"/>
+                        </div>
+                    </div>
+
+                    <?= $recaptcha ? $recaptcha->getInputHtml(ReCaptcha::RECAPTCHA_FORM_ID_CUSTOMER_LOGIN) : '' ?>
+                    <?= $block->getChildHtml('form_additional_info') ?>
+                    <div class="actions-toolbar flex items-center">
+                            <button type="submit" class="btn btn-primary mr-3 md:mr-6 min-w-0 disabled:opacity-75" name="send"
+                                <?php if ($loginButtonViewModel->disabled()): ?> disabled="disabled" data-recaptcha-btn<?php endif; ?>
+                            >
+                                <span><?= $escaper->escapeHtml(__('Sign In')) ?></span></button>
+                            <a class="underline hover:no-underline" href="<?= $escaper->escapeUrl(
+                                $block->getForgotPasswordUrl()
+                            ) ?>"><span><?= $escaper->escapeHtml(__('Forgot Your Password?')) ?></span>
+                            </a>
+                    </div>
+
+                    <div class="pt-3.5 px-0.5"><?= $escaper->escapeHtml(__('* Required Fields')) ?></div>
+
+                    <div>
+                        <template x-if="displayErrorMessage">
+                            <p class="text-red flex items-center">
+                                <span class="inline-block w-8 h-8 mr-3">
+                                    <?= $heroiconsoutline->exclamationCircleHtml(); ?>
+                                </span>
+                                <template x-for="errorMessage in errorMessages">
+                                    <span x-html="errorMessage"></span>
+                                </template>
+                            </p>
+                        </template>
+                    </div>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+    <div class="w-full">
+        <?= $recaptcha ? $recaptcha->getLegalNoticeHtml(ReCaptcha::RECAPTCHA_FORM_ID_CUSTOMER_LOGIN) : '' ?>
+    </div>
+    <script>
+        function initCustomerLoginForm() {
+            return {
+                errors: 0,
+                hasCaptchaToken: 0,
+                showPassword: false,
+                displayErrorMessage: false,
+                errorMessages: [],
+                setErrorMessages(messages) {
+                    this.errorMessages = [messages]
+                    this.displayErrorMessage = this.errorMessages.length
+                },
+                submitForm() {
+                    // do not rename $form, the variable is the expected name in the recaptcha output
+                    const $form = document.querySelector('#customer-login-form');
+                    <?= $recaptcha ? $recaptcha->getValidationJsHtml(ReCaptcha::RECAPTCHA_FORM_ID_CUSTOMER_LOGIN) : '' ?>
+
+                    if (this.errors === 0) {
+                        $form.submit();
+                    }
+                }
+            }
+        }
+    </script>
+</div>

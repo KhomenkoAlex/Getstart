@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote" resource="default" engine="innodb">
+        <column xsi:type="text" name="warehouse_region" nullable="true" comment="Warehouse Region"/>
+        <column xsi:type="text" name="warehouse_city" nullable="true" comment="Warehouse City"/>
+        <column xsi:type="text" name="warehouse_office" nullable="true" comment="Warehouse Office"/>
+    </table>
+    <table name="sales_order" resource="default" engine="innodb">
+        <column xsi:type="text" name="warehouse_region" nullable="true" comment="Warehouse Region"/>
+        <column xsi:type="text" name="warehouse_city" nullable="true" comment="Warehouse City"/>
+        <column xsi:type="text" name="warehouse_office" nullable="true" comment="Warehouse Office"/>
+    </table>
+    <table name="np_city" resource="default" engine="innodb" comment="Nova Poshta City Table">
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="int" name="city_id" padding="10" unsigned="true" nullable="false" comment="City ID"/>
+        <column xsi:type="varchar" name="ref" nullable="true" length="125" comment="Ref"/>
+        <column xsi:type="varchar" name="area" nullable="true" length="125" comment="Area"/>
+        <column xsi:type="varchar" name="description" nullable="true" length="125" comment="Description"/>
+        <column xsi:type="varchar" name="description_ru" nullable="true" length="125" comment="Description Ru"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="true" comment="Update time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="NP_CITY_AREA" indexType="hash">
+            <column name="area"/>
+        </index>
+        <constraint xsi:type="unique" referenceId="NC_UNIQUE">
+            <column name="city_id"/>
+            <column name="ref"/>
+        </constraint>
+    </table>
+    <table name="np_office" resource="default" engine="innodb" comment="Nova Poshta Office Table">
+        <column xsi:type="int" name="entity_id" padding="10" unsigned="true" nullable="false" identity="true"
+                comment="Entity ID"/>
+        <column xsi:type="varchar" name="ref" nullable="true" length="125" comment="Ref"/>
+        <column xsi:type="varchar" name="city_ref" nullable="true" length="125" comment="Ref"/>
+        <column xsi:type="varchar" name="description" nullable="true" length="125" comment="Description"/>
+        <column xsi:type="varchar" name="description_ru" nullable="true" length="125" comment="Description Ru"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="true" comment="Update time"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="NP_OFFICE_CITY_REF" indexType="hash">
+            <column name="city_ref"/>
+        </index>
+        <constraint xsi:type="unique" referenceId="NC_UNIQUE">
+            <column name="ref"/>
+        </constraint>
+    </table>
+</schema>

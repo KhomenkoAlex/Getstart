@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="admin-1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="main.top">
+            <referenceBlock class="Amazonfulfillment\AmazonMCF\Block\Adminhtml\Title" name="page.title" template="Amazonfulfillment_AmazonMCF::title.phtml"/>
+        </referenceContainer>
+        <referenceContainer name="header">
+            <block class="Amazonfulfillment\AmazonMCF\Block\Adminhtml\Index" name="amazonmcf-tabs" after="-" template="Amazonfulfillment_AmazonMCF::tab-block.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

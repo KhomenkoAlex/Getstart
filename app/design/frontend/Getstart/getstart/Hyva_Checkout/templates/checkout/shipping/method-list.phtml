@@ -1,0 +1,105 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var ViewModel $viewModel */
+/** @var ShippingMethodInterface $method */
+/** @var Magewire $magewire */
+/** @var Escaper $escaper */
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Checkout\ViewModel\Checkout\Formatter as FormatterViewModel;
+use Hyva\Checkout\ViewModel\Checkout\Shipping\MethodList as ViewModel;
+use Hyva\Checkout\Magewire\Checkout\Shipping\MethodList as Magewire;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Quote\Api\Data\ShippingMethodInterface;
+
+$viewModel = $viewModels->require(ViewModel::class);
+$formatterViewModel = $viewModels->require(FormatterViewModel::class);
+
+$methods = $viewModel->getList();
+?>
+
+<?= $block->getChildHtml("shipping.note") ?>
+
+<div id="shipping-methods">
+    <?php if ($methods): ?>
+        <script>
+            window.addEventListener('checkout:step:loaded', () => {
+                if('<?= $escaper->escapeJs($magewire->method) ?>' && document.getElementById('shipping-method-list')) {
+                    window.dispatchEvent(new CustomEvent('checkout:shipping:method-activate', { detail: { method: '<?= $escaper->escapeJs($magewire->method) ?>'} }))
+                }
+
+                const isShippingChecked = document.querySelector('#shipping-method-list [type="radio"]:checked') === null;
+                const targetShipping = document.getElementById('shipping-method-novaposhta_warehouse');
+
+                if(isShippingChecked) {
+                    targetShipping.click();
+                }
+            }, { once: true })
+        </script>
+
+        <ol id="shipping-method-list" class="flex flex-col">
+            <?php foreach ($methods as $method): ?>
+                <?php if ($method->getAvailable()): ?>
+                    <?php $methodCode = $escaper->escapeHtml($method->getMethodCode()) ?>
+                    <?php $methodCodeAttr = $escaper->escapeHtmlAttr($method->getMethodCode()) ?>
+                    <?php $methodCarrierCode = $escaper->escapeHtmlAttr($method->getCarrierCode()) ?>
+
+                    <li id="shipping-method-option-<?= /* @noEscape */ $methodCode ?>"
+                         class="flex gap-x-4 mb-4 last:mb-0 items-center <?= $magewire->method === $methodCarrierCode . '_' . $methodCodeAttr ? 'active' : 'inactive' ?>"
+                         wire:key="<?= /* @noEscape */ $methodCodeAttr ?>"
+                         x-data="{ disabled: <?= ! $method->getErrorMessage() ? 'false' : 'true' ?> }"
+                    >
+                        <input type="radio"
+                               id="shipping-method-<?= /* @noEscape */ $methodCodeAttr ?>"
+                               name="shipping-method-option"
+                               value="<?= $escaper->escapeHtmlAttr($methodCarrierCode . '_' . $methodCodeAttr) ?>"
+                               wire:model="method"
+                               x-bind:disabled="disabled"
+                               class="relative disabled:opacity-25"
+                        />
+
+                        <div class="flex-1 space-y-2">
+                            <label class="flex flex-1 cursor-pointer justify-between gap-x-4"
+                                   for="shipping-method-<?= /* @noEscape */ $methodCodeAttr ?>"
+                            >
+                                <div class="flex-1 text-gray-700 font-bold break-all">
+                                    <?= $escaper->escapeHtml($method->getMethodTitle() ?: __('Unknown')) ?>
+                                </div>
+
+                                <div class="text-right hidden">
+                                    <?= /** @noEscape */ $formatterViewModel->currency($method->getPriceInclTax()) ?>
+                                </div>
+                            </label>
+
+                            <?php if ($method->getErrorMessage()): ?>
+                                <div role="alert" class="messages w-full">
+                                    <p class="message error mb-0">
+                                        <?= $escaper->escapeHtml(__($method->getErrorMessage())) ?>
+                                    </p>
+                                </div>
+                            <?php endif ?>
+
+                            <?php if ($viewModel->isCurrentShippingMethod($method, $magewire->method)): ?>
+                                <?php if ($viewModel->hasAdditionalView($block, $method)): ?>
+                                    <?php $html = $viewModel->getAdditionalViewBlock($block, $method)->toHtml() ?>
+                                    <?php if (! empty($html)): ?>
+                                        <div id="<?= /* @noEscape */ 'shipping-method-view-' . $methodCodeAttr ?>"
+                                             class="w-full mt-4"
+                                        >
+                                            <?= /* @noEscape */ $html ?>
+                                        </div>
+                                    <?php endif ?>
+                                <?php endif ?>
+                            <?php endif ?>
+                        </div>
+                    </li>
+                <?php endif ?>
+            <?php endforeach ?>
+        </ol>
+    <?php endif ?>
+</div>

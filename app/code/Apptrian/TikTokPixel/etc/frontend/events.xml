@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category  Apptrian
+ * @package   Apptrian_TikTokPixel
+ * @author    Apptrian
+ * @copyright Copyright (c) Apptrian (http://www.apptrian.com)
+ * @license   http://www.apptrian.com/license Proprietary Software License EULA
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="checkout_cart_add_product_complete">
+        <observer name="apptrian_tiktokpixel_checkout_cart_add_product_complete" instance="Apptrian\TikTokPixel\Observer\AddToCart" />
+    </event>
+    <event name="wishlist_product_add_after">
+        <observer name="apptrian_tiktokpixel_wishlist_product_add_after" instance="Apptrian\TikTokPixel\Observer\AddToWishlist" />
+    </event>
+    <event name="controller_action_postdispatch_checkout_index_index">
+        <observer name="apptrian_tiktokpixel_controller_action_postdispatch_checkout_index_index" instance="Apptrian\TikTokPixel\Observer\Checkout" />
+    </event>
+    <event name="checkout_onepage_controller_success_action">
+        <observer name="apptrian_tiktokpixel_checkout_onepage_controller_success_action" instance="Apptrian\TikTokPixel\Observer\CheckoutSuccess" />
+    </event>
+    <event name="customer_register_success">
+        <observer name="apptrian_tiktokpixel_customer_register_success" instance="Apptrian\TikTokPixel\Observer\CustomerRegister" />
+    </event>
+    <event name="customer_session_init">
+        <observer name="apptrian_tiktokpixel_customer_session_init" instance="Apptrian\TikTokPixel\Observer\CustomerInit" />
+    </event>
+    <event name="catalog_controller_product_init_after">
+        <observer name="apptrian_tiktokpixel_catalog_controller_product_init_after" instance="Apptrian\TikTokPixel\Observer\ProductInit" />
+    </event>
+    <event name="catalog_controller_category_init_after">
+        <observer name="apptrian_tiktokpixel_catalog_controller_category_init_after" instance="Apptrian\TikTokPixel\Observer\CategoryInit" />
+    </event>
+    <event name="controller_front_send_response_before">
+        <observer name="apptrian_tiktokpixel_controller_front_send_response_before" instance="Apptrian\TikTokPixel\Observer\FpcPage" />
+    </event>
+</config>

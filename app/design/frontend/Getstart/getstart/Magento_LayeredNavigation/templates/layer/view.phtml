@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\LayeredNavigation\Block\Navigation;
+
+// phpcs:disable Generic.Files.LineLength.TooLong
+
+/** @var Navigation $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+<?php if ($block->canShowBlock()): ?>
+    <div class="block border border-mainBorder rounded-3px p-2 pl-3.5 mt-4
+                md:border-0 md:py-0 md:px-0 md:my-6 md:rounded-none"
+         x-data="initLayeredNavigation()"
+         x-init="checkIsMobileResolution()"
+         @resize.window.debounce="checkIsMobileResolution()"
+         @visibilitychange.window.debounce="checkIsMobileResolution()"
+    >
+        <div class="block-title flex items-center justify-between"
+             @click="blockOpen = !blockOpen"
+        >
+            <span class="text-md text-xl md:text-2xl font-semibold">
+                <?= $escaper->escapeHtml(__('Shop By')) ?>
+            </span>
+            <span class="py-1 px-1 rounded border border-mainBorder hidden"
+                  :class="{ 'block' : isMobile, 'hidden': !isMobile }">
+                <?= $heroicons->chevronDownHtml(
+                    'transition-transform transform duration-300 ease-in-out',
+                    20,
+                    20,
+                    [":class" => "{ 'rotate-180': blockOpen }"]
+                ); ?>
+            </span>
+        </div>
+        <div class="block-content filter-content pt-3 hidden md:block" :class="{ 'hidden' : isMobile && !blockOpen }">
+            <?= $block->getChildHtml('state') ?>
+            <?php foreach ($block->getFilters() as $filter): ?>
+                <?php if ($filter->getItemsCount()): ?>
+                    <div class="filter-option card border-b  border-mainBorder last:border-0" x-data="{ open: false }"
+                         :class="{ 'pb-2': open }">
+                        <div
+                            class="filter-options-title select-none flex justify-between py-2 items-center cursor-pointer border-mainBorder
+                                   transition-colors duration-300
+                                   hover:text-mainColor1"
+                            :class="{ 'border-b': open }"
+                            @click="open = !open">
+                            <span class="title text-base md:text-xl font-semibold">
+                                <?= $escaper->escapeHtml(__($filter->getName())) ?>
+                                </span>
+                            <span class="">
+                                <?= $heroicons->chevronDownHtml(
+                                    'transition-transform transform duration-300 ease-in-out',
+                                    20,
+                                    20,
+                                    [":class" => "{ 'rotate-180': open }"]
+                                ); ?>
+                            </span>
+                        </div>
+                        <template x-if="open">
+                            <div class="filter-options-content pt-2">
+                                <?= /* @noEscape */ $block->getChildBlock('renderer')->render($filter) ?>
+                            </div>
+                        </template>
+                    </div>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <script>
+        function initLayeredNavigation() {
+            return {
+                isMobile: false,
+                blockOpen: false,
+                checkIsMobileResolution() {
+                    this.isMobile = window.matchMedia('(max-width: 767px)').matches;
+                }
+            }
+        }
+    </script>
+<?php endif; ?>

@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+
+<div class="carousel-nav">
+    <button
+        aria-label="<?= $escaper->escapeHtml(__('Previous')) ?>"
+        title="<?= $escaper->escapeHtml(__('Previous')) ?>"
+        class="flex justify-center items-center
+               bg-white bg-opacity-80
+               transition-all duration-300
+               glider-prev w-35px sm:w-45px text-mainBlack h-full outline-none pointer-events-auto
+               focus:outline-none hidden">
+        <?= $heroicons->chevronLeftHtml(
+            "transition-all duration-300 w-25px h-25px sm:w-33px sm:h-33px",
+            33,
+            33
+        ) ?>
+    </button>
+    <div role="tablist" class="glider-dots select-none flex flex-wrap mx-1 justify-center p-0 focus:outline-none"></div>
+    <button
+        aria-label="<?= $escaper->escapeHtml(__('Next')) ?>"
+        title="<?= $escaper->escapeHtml(__('Next')) ?>"
+        class="flex justify-center items-center
+               bg-white bg-opacity-80
+               transition-all duration-300
+               glider-next w-35px sm:w-45px text-mainBlack h-full outline-none pointer-events-auto
+               focus:outline-none hidden">
+        <?= $heroicons->chevronRightHtml(
+            "transition-all duration-300 w-25px h-25px sm:w-33px sm:h-33px",
+            33,
+            33
+        ) ?>
+    </button>
+</div>

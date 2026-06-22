@@ -1,0 +1,23 @@
+
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\BlockCache;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var BlockCache $blockCacheViewModel */
+$blockCacheViewModel = $viewModels->require(BlockCache::class);
+?>
+
+<div class="relative w-full bg-mainColor2 text-mainBlack">
+    <div class="container relative flex w-full pr-5 pl-2.5 mx-auto mt-0 items-center
+                md:px-5
+                lg:justify-between
+                max-lg:hidden">
+        <?php echo $block->getChildHtml();?>
+
+        <?php $block->setData('cache_tags', $blockCacheViewModel->collectBlockChildrenCacheTags($block));?>
+    </div>
+</div>

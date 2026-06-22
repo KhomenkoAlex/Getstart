@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      layout="checkout"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="hyva.checkout.breadcrumbs" remove="true" />
+        <referenceBlock name="header-content">
+            <block
+                class="Magento\Customer\Block\Account\Customer"
+                name="header.customer"
+                as="customer"
+                template="Magento_Customer::header/customer-menu.phtml"
+            />
+            <block class="Magento\Customer\Block\Account\Customer" name="authentication-popup"
+                   as="authentication-popup" template="Magento_Customer::account/authentication-popup.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

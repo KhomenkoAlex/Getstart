@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <carriers>
+            <amazonshipping>
+                <active>1</active>
+                <title>Amazon Multi-Channel Fulfillment</title>
+                <model>Amazonfulfillment\AmazonMCF\Model\Carrier\Amazonshipping</model>
+            </amazonshipping>
+        </carriers>
+        <amazonfulfillment>
+            <amazonmcf>
+                <midurl>https://app.prod.m2.mcf-connector.com/admin/v1/</midurl>
+                <applicationid>amzn1.sp.solution.de7d46ce-825e-490c-8389-ac49f62be9bf</applicationid>
+            </amazonmcf>
+        </amazonfulfillment>
+        <mcforder>
+            <general>
+                <enable>1</enable>
+                <amcf_order_status_cron>0 * * * *</amcf_order_status_cron>
+            </general>
+        </mcforder>
+    </default>
+</config>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles" />
+    <update handle="amazon_header"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="Amazonfulfillment\AmazonMCF\Block\Adminhtml\Index" name="amazonmcf-index" template="Amazonfulfillment_AmazonMCF::index.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

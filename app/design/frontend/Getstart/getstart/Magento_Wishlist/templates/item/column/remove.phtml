@@ -1,0 +1,26 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Remove;
+use Magento\Framework\Escaper;
+
+/** @var Remove $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+?>
+
+<a href="#"
+   data-role="remove"
+   @click.prevent='hyva.postForm(<?= /* @noEscape */ $block->getItemRemoveParams($block->getItem()) ?>)'
+   aria-label="<?= $escaper->escapeHtmlAttr(__('Remove Item')) ?>"
+   title="<?= $escaper->escapeHtmlAttr(__('Remove Item')) ?>"
+   class="rounded-full w-9 h-9 bg-white p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack
+          transition-all duration-300
+          hover:text-white hover:bg-mainColor1 ml-2">
+        <?= $heroicons->wolvendeTrashHtml('', 18, 20); ?>
+    <span class="sr-only"><?= $escaper->escapeHtml(__('Remove item')) ?></span>
+</a>

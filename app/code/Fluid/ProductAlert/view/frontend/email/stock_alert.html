@@ -1,0 +1,21 @@
+<!--@subject {{trans "Your item is now available!"}} @-->
+<!--@vars {
+"var alertGrid|raw":"Alert Data Grid",
+"var customerName":"Customer Name",
+"template config_path=\"design\/email\/footer_template\"":"Email Footer Template",
+"template config_path=\"design\/email\/header_template\"":"Email Header Template"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<div class="stock-alert">
+    <div class="row center">
+        <p class="greeting">{{trans "Hi %name" name=$customerName}}</p>
+    </div>
+    <div class="row center">
+        <p class="uppercase">{{trans "Great news!"}}</p>
+    </div>
+    {{var alertGrid|raw}}
+</div>
+
+{{template config_path="design/email/footer_template"}}

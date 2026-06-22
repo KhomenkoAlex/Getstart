@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Fluid\MenuLink\Api\Data\MenuLinkInterface" type="Fluid\MenuLink\Model\MenuLink"/>
+    <preference for="Fluid\MenuLink\Api\MenuLinkRepositoryInterface" type="Fluid\MenuLink\Model\MenuLinkRepository"/>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="menu_link_listing_listing_data_source" xsi:type="string">MenuLinkGridCollection</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="MenuLinkGridCollection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">fluid_menu_link</argument>
+            <argument name="resourceModel" xsi:type="string">Fluid\MenuLink\Model\ResourceModel\MenuLink</argument>
+        </arguments>
+    </virtualType>
+    <type name="Fluid\MenuLink\Controller\Adminhtml\Index\Save">
+        <arguments>
+            <argument name="entityTypeInfo" xsi:type="array">
+                <item name="product" xsi:type="array">
+                    <item name="repository" xsi:type="object">Magento\Catalog\Api\ProductRepositoryInterface\Proxy</item>
+                    <item name="load_entity_method" xsi:type="string">getById</item>
+                </item>
+                <item name="category" xsi:type="array">
+                    <item name="repository" xsi:type="object">Magento\Catalog\Api\CategoryRepositoryInterface\Proxy</item>
+                    <item name="load_entity_method" xsi:type="string">get</item>
+                </item>
+                <item name="page" xsi:type="array">
+                    <item name="repository" xsi:type="object">Magento\Cms\Api\PageRepositoryInterface\Proxy</item>
+                    <item name="load_entity_method" xsi:type="string">getById</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

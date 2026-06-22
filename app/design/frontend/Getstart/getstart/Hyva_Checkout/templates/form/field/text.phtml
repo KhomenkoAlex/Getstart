@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var EntityFieldInterface $field */
+/** @var ViewModelRegistry $viewModels */
+/** @var Escaper $escaper */
+/** @var MagewireFormComponent $magewire */
+
+/** @Tailwind md:w-1/4 md:w-2/4 md:w-3/4 md:w-4/4 mb-2 */
+
+use Hyva\Checkout\Model\Form\EntityFieldInterface;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magewirephp\Magewire\Component\Form as MagewireFormComponent;
+
+$field = $block->getData('field');
+$form = $block->getData('form_name');
+?>
+<div class="block <?= /* @noEscape */ $field->isRequired() ? 'required' : 'not-required' ?>">
+    <?php if (($field->hasAncestor() && $field->getAncestor()->getId() !== $field->getId() && $field->getName()) || ! $field->hasAncestor() && $field->getName()): ?>
+        <label class="mb-2.5"
+               for="<?= $escaper->escapeHtmlAttr($field->getName()) ?>">
+            <span>
+                <?= $escaper->escapeHtml(__($field->getLabel())) ?>
+            </span>
+        </label>
+    <?php endif ?>
+
+    <?= /* @noEscape */ $field->getRenderer()->renderBefore($field, $form) ?>
+
+    <?php if ($field->hasRelatives()): ?>
+        <div class="group space-y-2 <?= $escaper->escapeHtmlAttr('group-' . $field->getId()) ?>">
+    <?php endif ?>
+
+    <div class="flex relative items-center gap-1.5">
+        <input class="<?= $escaper->escapeHtmlAttr($field->getClass(['block w-full form-input grow'])) ?>"
+               <?php if ($field->hasAttributes()): ?>
+                    <?= /* @noEscape */ $field->renderAttributes() ?>
+               <?php endif ?>
+        />
+
+        <?php if ($field->hasTooltip()): ?>
+            <?= /* @noEscape */ $field->getRenderer()->renderTooltip($field) ?>
+        <?php endif ?>
+    </div>
+
+    <?php if ($field->hasRelatives()): ?>
+        <?php foreach ($field->getRelatives() as $child): ?>
+            <?= /* @noEscape */ $child->render($form, $child) ?>
+        <?php endforeach ?>
+    <?php endif ?>
+
+    <?php if ($field->hasRelatives()): ?>
+        </div>
+    <?php endif ?>
+
+    <?= /* @noEscape */ $field->getRenderer()->renderAfter($field, $form) ?>
+</div>

@@ -1,0 +1,35 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+
+/** @var ViewModelRegistry $viewModels */
+/** @var \Alex\NovaPoshta\ViewModel\NovaPoshta $viewModel */
+
+$order = $block->getOrder();
+$viewModel = $viewModels->require( Alex\NovaPoshta\ViewModel\NovaPoshta::class);
+
+?>
+<?php if ($order) : ?>
+    <section class="admin__page-section order-additional-information">
+        <div class="admin__page-section-title">
+            <strong class="title"><?php echo /* @escapeNotVerified */ __('Additional Information'); ?></strong>
+        </div>
+        <div id="<?php echo $block->getHtmlId() ?>"
+             class="admin__page-section-content order-additional-information-container">
+            <div class="admin__page-section-item order-information">
+                <div class="admin__page-section-item-content">
+                    <table class="admin__table-secondary order-information-table">
+                        <tr>
+                            <th>Warehouse Region</th>
+                            <td><?php echo $viewModel->getRegionByRef($order->getWarehouseRegion()); ?></td>
+                            <th>Warehouse City</th>
+                            <td><?php echo $viewModel->getCityByRef($order->getWarehouseCity()); ?></td>
+                            <th>Warehouse Office</th>
+                            <td><?php echo $order->getWarehouseOffice(); ?></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>

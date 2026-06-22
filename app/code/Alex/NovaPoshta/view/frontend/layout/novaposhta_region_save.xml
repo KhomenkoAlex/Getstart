@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <container name="root">
+        <block class="Alex\NovaPoshta\Block\City" name="novaposhta_city.content" template="Alex_NovaPoshta::city_options.phtml">
+<!--            <arguments>-->
+<!--                <argument name="cache_lifetime" xsi:type="number">7200</argument>-->
+<!--            </arguments>-->
+        </block>
+    </container>
+</layout>

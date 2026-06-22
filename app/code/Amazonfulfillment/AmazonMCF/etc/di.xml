@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Copyright © 2022 Amazon. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- log collection-->
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\McfLogSearchResultInterface" type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\McfLogInterface" type="Amazonfulfillment\AmazonMCF\Model\Data\McfLog"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\McfLogRepositoryInterface" type="Amazonfulfillment\AmazonMCF\Model\McfLogRepository"/>
+
+    <type name="Amazonfulfillment\AmazonMCF\Model\ResourceModel\McfLog\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">mcf_log</argument>
+            <argument name="eventPrefix" xsi:type="string"></argument>
+            <argument name="eventObject" xsi:type="string"></argument>
+            <argument name="resourceModel" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\McfLog</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <!--data provider name which used in grid ui component file -->
+                <item name="mcf_log_listing_data_source" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\McfLog\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- sku map collection-->
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\SkuMappingSearchResultInterface" type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\SkuMappingInterface" type="Amazonfulfillment\AmazonMCF\Model\Data\SkuMapping"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\SkuMappingRepositoryInterface" type="Amazonfulfillment\AmazonMCF\Model\SkuMappingRepository"/>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="amcf_sku_map_grid_listing_data_source" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\SkuMapping\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amazonfulfillment\AmazonMCF\Model\ResourceModel\SkuMapping\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">catalog_product_entity</argument>
+            <argument name="eventPrefix" xsi:type="string">skumapping_collection</argument>
+            <argument name="eventObject" xsi:type="string">skumapping_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\SkuMapping</argument>
+        </arguments>
+    </type>
+    <!-- More Sku Grid Collection-->
+  <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="amcf_more_sku_grid_listing_data_source" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\MoreSkuMapping\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+     <type name="Amazonfulfillment\AmazonMCF\Model\ResourceModel\MoreSkuMapping\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">catalog_product_entity</argument>
+            <argument name="eventPrefix" xsi:type="string">more_skumapping_collection</argument>
+            <argument name="eventObject" xsi:type="string">more_skumapping_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\SkuMapping</argument>
+        </arguments>
+    </type>
+    <!-- inventory sync info-->
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\InventorySyncinfoSearchResultInterface" type="Magento\Framework\Api\SearchResults"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\InventorySyncinfoInterface" type="Amazonfulfillment\AmazonMCF\Model\Data\InventorySyncinfo"/>
+    <preference for="Amazonfulfillment\AmazonMCF\Api\InventorySyncinfoRepositoryInterface" type="Amazonfulfillment\AmazonMCF\Model\InventorySyncinfoRepository"/>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="mcf_inventory_syncinfo_grid_listing_data_source" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\InventorySyncinfo\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amazonfulfillment\AmazonMCF\Model\ResourceModel\InventorySyncinfo\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">mcf_inventory_sync_info</argument>
+            <argument name="eventPrefix" xsi:type="string">inventorysyncinfo_collection</argument>
+            <argument name="eventObject" xsi:type="string">inventorysyncinfo_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\InventorySyncinfo</argument>
+        </arguments>
+    </type>
+
+    <!-- sync info-->
+    <preference for="Amazonfulfillment\AmazonMCF\Api\SyncinfoRepositoryInterface" type="Amazonfulfillment\AmazonMCF\Model\SyncinfoRepository" />
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\SyncinfoInterface" type="Amazonfulfillment\AmazonMCF\Model\Data\Syncinfo" />
+    <preference for="Amazonfulfillment\AmazonMCF\Api\Data\SyncinfoSearchResultInterface" type="Magento\Framework\Api\SearchResults" />
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="mcf_inventory_syncinfo_grid_listing_data_source" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\Syncinfo\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Amazonfulfillment\AmazonMCF\Model\ResourceModel\Syncinfo\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">mcf_sync_info</argument>
+            <argument name="eventPrefix" xsi:type="string">syncinfo_collection</argument>
+            <argument name="eventObject" xsi:type="string">syncinfo_grid_collection</argument>
+            <argument name="resourceModel" xsi:type="string">Amazonfulfillment\AmazonMCF\Model\ResourceModel\Syncinfo</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Shipping\Model\Shipping">
+        <plugin disabled="false" name="shipping_method_management" sortOrder="10"
+            type="Amazonfulfillment\AmazonMCF\Plugin\ApplyShipping"/>
+    </type>
+    <preference for="Magento\Shipping\Block\Tracking\Popup" type="Amazonfulfillment\AmazonMCF\Block\Tracking\Popup" />
+    <type name="Amazonfulfillment\AmazonMCF\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Amazonfulfillment\AmazonMCF\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">Amazonfulfillment_AmazonMCF_Log</argument>
+            <argument name="handlers"  xsi:type="array">
+                <item name="system" xsi:type="object">Amazonfulfillment\AmazonMCF\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

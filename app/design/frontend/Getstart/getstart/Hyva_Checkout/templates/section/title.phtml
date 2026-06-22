@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+use Magento\Framework\View\Element\Template;
+use Magento\Framework\Escaper;
+?>
+<?php if ($block->hasData('title')): ?>
+    <header class="title-block pb-4.25">
+        <h2 class="text-xl font-semibold sm:text-h2">
+            <?= $escaper->escapeHtml($block->getData('title')) ?>
+        </h2>
+    </header>
+<?php endif ?>

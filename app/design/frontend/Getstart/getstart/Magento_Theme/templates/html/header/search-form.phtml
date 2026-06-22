@@ -1,0 +1,130 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Magento\Search\Helper\Data as SearchHelper;
+
+// phpcs:disable Magento2.Templates.ThisInTemplate.FoundHelper
+
+/** @var Escaper $escaper */
+/** @var Template $block */
+/** @var SearchHelper $helper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+$helper = $this->helper(SearchHelper::class);
+?>
+<script>
+    'use strict';
+
+    function initMiniSearch() {
+        return {
+            minSearchLength: <?= (int) $helper->getMinQueryLength() ?>,
+            suggestions: [],
+            suggest() {
+                const search = this.$refs.searchInput;
+                if (search.value.length >= this.minSearchLength) {
+                    search.setCustomValidity('');
+                    search.reportValidity();
+                    this.fetchSuggestions(search.value);
+                } else {
+                    this.suggestions = [];
+                }
+            },
+            fetchSuggestions(term) {
+                fetch(
+                    window.BASE_URL + 'search/ajax/suggest?' + new URLSearchParams({q: term}),
+                    {
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    }
+                )
+                .then(response => response.json())
+                .then(result => this.suggestions = result);
+            },
+            search(term) {
+                const search = this.$refs.searchInput;
+                term = term || search.value;
+                if (term.length < this.minSearchLength) {
+                    search.setCustomValidity('<?= $escaper->escapeJs(
+                        __('Minimum Search query length is %1', $helper->getMinQueryLength())
+                    ) ?>');
+                    search.reportValidity();
+                } else {
+                    search.setCustomValidity('');
+                    search.value = term;
+                    this.$refs.form.submit();
+                }
+            },
+            focusElement(element) {
+                if (element && element.nodeName === "DIV") {
+                    element.focus();
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        }
+    }
+</script>
+<div class="text-mainBlack" x-data="initMiniSearch()">
+     <form class="flex relative form minisearch" id="search_mini_form" x-ref="form" @submit.prevent="search()"
+          action="<?= $escaper->escapeUrl($helper->getResultUrl()) ?>" method="get">
+        <label class="hidden" for="search" data-role="minisearch-label">
+            <span><?= $escaper->escapeHtml(__('Search')) ?></span>
+        </label>
+        <input id="search"
+               x-ref="searchInput"
+               type="search"
+               autocomplete="off"
+               name="<?= $escaper->escapeHtmlAttr($helper->getQueryParamName()) ?>"
+               value="<?= /** @noEscape */ $helper->getEscapedQueryText() ?>"
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Search entire store here...')) ?>"
+               maxlength="<?= $escaper->escapeHtmlAttr($helper->getMaxQueryLength()) ?>"
+               class="form-input grow flex-1 rounded-r-none px-4 py-2 text-base leading-normal transition appearance-none text-grey-800
+                focus:outline-none focus:border-transparent
+                lg:text-xl
+                max-md:px-3 max-md:py-1.5"
+               @focus.once="suggest"
+               @input.debounce.300="suggest"
+               @keydown.arrow-down.prevent="focusElement($el.querySelector('[tabindex]'))"
+        />
+         <template x-if="suggestions.length > 0">
+             <div class="w-full absolute border border-inputBorder overflow-hidden rounded-3px z-10 left top-full leading-normal transition appearance-none text-grey-800 flex flex-col -mt-1px">
+                 <template x-for="suggestion in suggestions">
+                     <div class="flex justify-between px-3 py-2 bg-container-lighter even:bg-container cursor-pointer
+                                 hover:bg-container-darker"
+                          tabindex="0"
+                          @click="search(suggestion.title)"
+                          @keydown.enter="search(suggestion.title)"
+                          @keydown.arrow-up.prevent="
+                              focusElement($event.target.previousElementSibling) || $refs.searchInput.focus()
+                          "
+                          @keydown.arrow-down.prevent="focusElement($event.target.nextElementSibling)"
+                     >
+                         <span x-text="suggestion.title"></span>
+                         <span x-text="suggestion.num_results"></span>
+                     </div>
+                 </template>
+             </div>
+         </template>
+        <button type="submit"
+                title="<?= $escaper->escapeHtml(__('Search')) ?>"
+                class="action search btn btn-yellow px-4 py-2 rounded-l-none
+                       max-md:px-2.5 max-md:py-1.5"
+                aria-label="<?= $escaper->escapeHtml(__('Search')) ?>"
+        >
+            <?= $heroicons->getstartSearchwHtml(
+                "w-22px h-22px lg:h-25px lg:w-25px text-mainBlack",
+                22,
+                22
+            ) ?>
+        </button>
+    </form>
+</div>

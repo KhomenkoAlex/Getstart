@@ -1,0 +1,13 @@
+<?php
+/** @var \Alex\NovaPoshta\Block\Office $block */
+    $city = $block->getData('city');
+    $officeOptions = $block->getOfficeOptions($city);
+?>
+
+<?php foreach ($officeOptions as $officeOption): ?>
+    <div class="nova-item"
+         x-show="$el.textContent.toLowerCase().includes(value.toLowerCase())"
+         :class="{'order-first': value && $el.textContent.toLowerCase().includes('№' + value.toLowerCase())}"
+         @click.prevent="getContent($event.target.dataset.code, $event.target.textContent, value = '')"
+         data-code="<?=$officeOption['Ref']; ?>"><?= $block->getDescription($officeOption); ?></div>
+<?php endforeach;?>

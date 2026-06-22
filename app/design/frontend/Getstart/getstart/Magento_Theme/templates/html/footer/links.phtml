@@ -1,0 +1,146 @@
+<?php
+
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Hyva\Theme\ViewModel\Customer;
+use Hyva\Theme\ViewModel\StoreConfig;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var Customer $customer */
+$customer = $viewModels->require(Customer::class);
+/** @var StoreConfig $storeConfig */
+$storeConfig = $viewModels->require(StoreConfig::class);
+$storePhoneNumber = $storeConfig->getStoreConfig('general/store_information/phone') ?? '';
+$storeEmail = $storeConfig->getStoreConfig('trans_email/ident_general/email') ?? '';
+?>
+
+<div x-data="{open:false}" class="w-full sm:max-w-1/4 sm:w-250px sm:pr-3.5">
+    <h4 class="font-bold uppercase text-base relative
+               sm:text-xl sm:mb-5
+               max-sm:border-b max-sm:border-white max-sm:cursor-pointer max-sm:select-none max-sm:pt-4.5 max-sm:pb-4.5 max-sm:pl-2.5 max-sm:pr-8"
+        @click.prevent="open = open ? false : true">
+        <?= $escaper->escapeHtml(__('Information')) ?>
+
+        <span class="absolute top-17px right-2.5 sm:hidden"
+              :class="open ? 'rotate-180' : ''">
+            <?= $heroicons->chevronDownHtml(
+                '',
+                24,
+                24
+            ); ?>
+        </span>
+    </h4>
+
+    <div class="footer-list
+                sm:!block
+                max-sm:border-b max-sm:border-white max-sm:px-3 max-sm:py-3.75"
+         x-show="open">
+        <?= $block->getChildHtml('footer_info'); ?>
+    </div>
+</div>
+
+<div x-data="{open:false}" class="w-full sm:max-w-1/4 sm:w-250px sm:pr-3.5">
+    <h4 class="font-bold uppercase text-base relative
+               sm:text-xl sm:mb-5
+               max-sm:border-b max-sm:border-white max-sm:cursor-pointer max-sm:select-none max-sm:pt-4.5 max-sm:pb-4.5 max-sm:pl-2.5 max-sm:pr-8"
+        @click.prevent="open = open ? false : true">
+        <?= $escaper->escapeHtml(__('Contacts')) ?>
+
+        <span class="absolute top-17px right-2.5 sm:hidden"
+              :class="open ? 'rotate-180' : ''">
+            <?= $heroicons->chevronDownHtml(
+                '',
+                24,
+                24
+            ); ?>
+        </span>
+    </h4>
+
+    <div class="footer-list
+               sm:!block
+               max-sm:border-b max-sm:border-white max-sm:px-3 max-sm:py-3.75"
+        x-show="open">
+        <ul>
+            <?php if ($storePhoneNumber): ?>
+                <li class="mb-2">
+                    <?= $heroicons->phoneHtml("w-5 h-5 inline mr-1", 25, 25) ?>
+                    <a class="hover:underline" href="tel:<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                        <?= $escaper->escapeHtml($storePhoneNumber); ?>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($storePhoneNumber): ?>
+                <li class="mb-2">
+                    <?= $heroicons->telegramHtml("w-5 h-5 inline mr-1", 21, 21) ?>
+                    <a class="hover:underline"
+                       title="<?= $escaper->escapeHtml(__('Contact us in Telegram')) ?>"
+                       href="//t.me/+38<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                        <?= $escaper->escapeHtml(__('Contact in Telegram')) ?>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($storePhoneNumber): ?>
+                <li class="mb-2">
+                    <?= $heroicons->viberHtml("w-5 h-5 inline mr-1", 21, 21) ?>
+                    <a class="hover:underline"
+                       title="<?= $escaper->escapeHtml(__('Contact us in Viber')) ?>"
+                       href="viber://chat?number=+38<?= $escaper->escapeHtmlAttr(preg_replace("/[^0-9+]/", "", $storePhoneNumber)) ?>">
+                        <?= $escaper->escapeHtml(__('Contact in Viber')) ?>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <li class="mb-2">
+                <?= $heroicons->mailHtml("w-5 h-5 inline mr-1", 25, 25) ?>
+                <a class="inline hover:underline"
+                   href="mailto:<?= $escaper->escapeHtmlAttr($storeEmail); ?>">
+                    <?= $escaper->escapeHtml($storeEmail); ?>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<div x-data="{open:false}" class="w-full sm:max-w-1/4 sm:w-250px sm:pr-3.5">
+    <h4 class="font-bold uppercase text-base relative
+               sm:text-xl sm:mb-5
+               max-sm:border-b max-sm:border-white max-sm:cursor-pointer max-sm:select-none max-sm:pt-4.5 max-sm:pb-4.5 max-sm:pl-2.5 max-sm:pr-8"
+        @click.prevent="open = open ? false : true">
+        <?= $escaper->escapeHtml(__('Working hours')) ?>
+
+        <span class="absolute top-17px right-2.5 sm:hidden"
+              :class="open ? 'rotate-180' : ''">
+            <?= $heroicons->chevronDownHtml(
+                '',
+                24,
+                24
+            ); ?>
+        </span>
+    </h4>
+
+    <div class="footer-list
+               sm:!block
+               max-sm:border-b max-sm:border-white max-sm:px-3 max-sm:py-3.75"
+         x-show="open">
+        <?= $block->getChildHtml('footer_work'); ?>
+    </div>
+</div>
+
+<div class="ml-auto w-full px-2.5 text-center sm:text-right sm:max-w-1/4 max-sm:pt-6 sm:px-0 sm:w-auto">
+    <h4 class="mb-5.5 font-bold uppercase text-base sm:text-xl">
+        <?= $escaper->escapeHtml(__('Social links')) ?>
+    </h4>
+
+    <div class="flex justify-center sm:justify-start">
+        <?= $block->getChildHtml('footer_social'); ?>
+    </div>
+</div>

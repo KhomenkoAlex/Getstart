@@ -1,0 +1,62 @@
+<?php
+
+
+// phpcs:disable Generic.Files.LineLength
+
+/** @var \Fluid\ProductAlert\Block\Customer\Stock $block */
+
+/** @var \Fluid\ProductAlert\ViewModel\Stock $viewModel */
+/** @var \Magento\ProductAlert\Model\Stock $stock */
+/** @var \Magento\Catalog\Model\Product $simple */
+/** @var \Magento\Catalog\Model\Product $product */
+/** @var \Magento\Catalog\Model\Product $configurable */
+/** @var \Magento\Framework\Escaper $escaper */
+$viewModel = $block->getData('view_model');
+$items = $block->getItems();
+?>
+<h2><?= $block->escapeHtml(__('My Product Alerts')); ?></h2>
+<?php if ($items): ?>
+    <ul>
+        <?php foreach ($items as $stock): ?>
+            <?php
+            $simple = $stock->getData('product');
+            $configurable = $stock->getData('configurable');
+            $product = $configurable ?? $simple;
+            ?>
+            <li>
+                <div class="product-item-info">
+                    <a href="<?= $escaper->escapeUrl($product->getProductUrl()); ?>"
+                       title="<?= $escaper->escapeHtmlAttr($product->getName()); ?>" class="product photo">
+                        <?= $viewModel->getImage($product, 'product_small_image', ['class' => 'photo image'])->toHtml(); ?>
+                    </a>
+                    <div class="product details product-item-details">
+                        <strong class="product name product-item-name">
+                            <a class="product-item-link"
+                               href="<?= $escaper->escapeUrl($product->getProductUrl()); ?>"
+                               title="<?= $escaper->escapeHtmlAttr($product->getName()); ?>"
+                            ><?= $escaper->escapeHtml($product->getName()); ?></a>
+                        </strong>
+                        <?= $viewModel->getItemOptionsHtml($simple, $configurable); ?>
+                        <?php if ($simple->isSalable()): ?>
+                            <span class="stock-status in-stock">
+                                <?= $escaper->escapeHtml(__('In Stock')); ?>
+                            </span>
+                        <?php endif; ?>
+                        <div class="price-and-delete-wrapper">
+                            <?= $viewModel->getProductPriceHtml($simple); ?>
+                            <div class="delete-link-wrapper">
+                                <a href="<?= $escaper->escapeUrl($block->getProductUnsubscribeUrl($simple->getId())); ?>"
+                                   data-post="<?=$escaper->escapeHtmlAttr($block->getUnsubscribeActionJsonOptions((int) $simple->getId())); ?>"
+                                   class="delete action"
+                                >
+                                    <span><?= $escaper->escapeHtml(__('Delete')); ?></span>
+                                </a>
+                            </div>
+                        </div>
+                        <a href="<?= $escaper->escapeUrl($product->getProductUrl()); ?>" class="product-arrow-link"></a>
+                    </div>
+                </div>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>

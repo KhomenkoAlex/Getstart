@@ -1,0 +1,33 @@
+<?php
+
+use Magento\Catalog\Block\Product\AbstractProduct;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Fluid\ProductIcon\ViewModel\ProductIcon;
+
+
+/** @var AbstractProduct $block */
+/** @var ViewModelRegistry $viewModels */
+/** @var ProductIcon $productIcon */
+
+$product = $block->getData('product');
+$productIconModel = $viewModels->require(ProductIcon::class);
+$productIconsData = $productIconModel->getProductIcons($product, 'product_icon');
+?>
+
+<?php foreach ($productIconsData as $fieldName => $item) : ?>
+    <?php if ($fieldName === 'top_right') : ?>
+        <div class="absolute w-auto z-10 flex top-0 right-0">
+    <?php elseif ($fieldName === 'top_left') : ?>
+        <div class="absolute w-auto z-10 py-2 px-1 top-0 left-0">
+    <?php elseif ($fieldName === 'bottom_right') : ?>
+        <div class="absolute w-auto z-10 py-2 px-1 bottom-0 right-0">
+    <?php else : ?>
+        <div class="absolute w-auto z-10 py-2 px-1 bottom-0 left-0">
+    <?php endif; ?>
+        <?php foreach ($item as $icon) : ?>
+            <img class="product-icon w-auto" style="max-width: 136px" alt="<?= $icon['text']; ?>" src="<?= $icon['image']; ?>" />
+        <?php endforeach; ?>
+    </div>
+<?php endforeach; ?>
+
+

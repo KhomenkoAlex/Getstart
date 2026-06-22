@@ -1,0 +1,41 @@
+<?php
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HeroiconsOutline;
+use Magento\Framework\Escaper;
+use Magento\Wishlist\Block\Customer\Wishlist\Item\Column\Edit;
+use Magento\Wishlist\Model\Item;
+
+/** @var Edit $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+
+/** @var HeroiconsOutline $heroicons */
+$heroicons = $viewModels->require(HeroiconsOutline::class);
+
+/** @var Item $item */
+$item = $block->getItem();
+$product = $item->getProduct();
+
+// The product url contains a hash with selected product options
+// We're going to use that hash
+$productUrl = $block->getProductUrl($item);
+$urlHash = explode('#', $productUrl);
+// it would be nicer if we would one day extend the getItemConfigureUrl instead
+$configureUrl = $block->getItemConfigureUrl($item);
+
+// we add the hash from productUrl to the configureUrl
+$editProductUrl = $configureUrl . (count($urlHash) > 1 ? '#' . $urlHash[1] : '');
+?>
+
+<?php if ($product->isVisibleInSiteVisibility()): ?>
+    <a class="rounded-full w-9 h-9 bg-white p-0 border-0 inline-flex shrink-0 items-center justify-center text-mainBlack
+              transition-all duration-300
+              hover:text-white hover:bg-mainColor1 ml-2"
+       aria-label="<?= $escaper->escapeHtml(__('Edit')) ?>"
+       title="<?= $escaper->escapeHtml(__('Edit')) ?>"
+       href="<?= $escaper->escapeUrl($editProductUrl) ?>">
+        <?= $heroicons->wolvendePencilHtml('', 22, 22); ?>
+        <span class="sr-only"><?= $escaper->escapeHtml(__('Edit')) ?></span>
+    </a>
+<?php endif ?>

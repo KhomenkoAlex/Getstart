@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+use Magento\Catalog\Block\Product\View;
+
+/** @var View $block */
+
+$product = $block->getProduct();
+?>
+<section class="body-font">
+    <div class="flex lg:flex-row flex-col items-center pb-5 md:pb-10">
+        <div class="flex flex-wrap order-first w-full border border-mainBorder rounded-3px p-3">
+            <?= $block->getChildHtml('product.media') ?>
+
+            <div class="flex flex-1 flex-wrap product-info-holder order-2 bg-mainColor2 rounded-3px px-2 py-4">
+                <?= $block->getChildHtml('product.info') ?>
+                <?= $block->getChildHtml('product.additional.info') ?>
+                <div class="w-full mx-auto mt-auto max-w-650px">
+                    <?= $block->getChildHtml('benefits_block') ?>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section>
+    <?= $block->getChildHtml('product_options_wrapper_bottom') ?>
+</section>
+
+<?= $block->getChildHtml('product.info.details'); ?>
+
+<section>
+    <?= $block->getChildHtml('related') ?>
+    <?= $block->getChildHtml('upsell') ?>
+    <?= $block->getChildHtml('review_list') ?>
+    <?= $block->getChildHtml('review_form') ?>
+</section>
